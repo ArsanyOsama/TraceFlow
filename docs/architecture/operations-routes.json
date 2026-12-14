@@ -1,0 +1,328 @@
+[
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/catalog/{kind}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\CatalogController@index",
+    "middleware": [
+      "api",
+      "identity",
+      "role:operator,manager,quality"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/catalog/{kind}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\CatalogController@store",
+    "middleware": [
+      "api",
+      "identity",
+      "role:manager"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT",
+    "uri": "api/catalog/{kind}/{id}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\CatalogController@update",
+    "middleware": [
+      "api",
+      "identity",
+      "role:manager"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/catalog/{kind}/{id}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\CatalogController@destroy",
+    "middleware": [
+      "api",
+      "identity",
+      "role:manager"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/compensations",
+    "name": null,
+    "action": "App\\Http\\Controllers\\MovementController@compensate",
+    "middleware": [
+      "api",
+      "identity",
+      "role:manager"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/dispatches",
+    "name": null,
+    "action": "App\\Http\\Controllers\\DispatchController@index",
+    "middleware": [
+      "api",
+      "identity",
+      "role:operator,manager"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/dispatches",
+    "name": null,
+    "action": "App\\Http\\Controllers\\DispatchController@store",
+    "middleware": [
+      "api",
+      "identity",
+      "role:operator,manager"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/dispatches/{id}/{action}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\DispatchController@transition",
+    "middleware": [
+      "api",
+      "identity",
+      "role:operator,manager"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/holds",
+    "name": null,
+    "action": "App\\Http\\Controllers\\QualityGatewayController@hold",
+    "middleware": [
+      "api",
+      "identity",
+      "role:quality",
+      "service"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/holds/{id}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\QualityGatewayController@status",
+    "middleware": [
+      "api",
+      "identity",
+      "role:quality",
+      "service"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/holds/{id}/release",
+    "name": null,
+    "action": "App\\Http\\Controllers\\QualityGatewayController@release",
+    "middleware": [
+      "api",
+      "identity",
+      "role:quality",
+      "service"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/identity/introspect",
+    "name": null,
+    "action": "App\\Http\\Controllers\\IdentityController@me",
+    "middleware": [
+      "api",
+      "identity",
+      "service"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/identity/login",
+    "name": null,
+    "action": "App\\Http\\Controllers\\IdentityController@login",
+    "middleware": [
+      "api",
+      "throttle:10,1"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/identity/logout",
+    "name": null,
+    "action": "App\\Http\\Controllers\\IdentityController@logout",
+    "middleware": [
+      "api",
+      "identity"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/identity/me",
+    "name": null,
+    "action": "App\\Http\\Controllers\\IdentityController@me",
+    "middleware": [
+      "api",
+      "identity"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/identity/password",
+    "name": null,
+    "action": "App\\Http\\Controllers\\IdentityController@password",
+    "middleware": [
+      "api",
+      "identity"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/movements",
+    "name": null,
+    "action": "App\\Http\\Controllers\\MovementController@index",
+    "middleware": [
+      "api",
+      "identity",
+      "role:operator,manager"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/receipts",
+    "name": null,
+    "action": "App\\Http\\Controllers\\InventoryController@receive",
+    "middleware": [
+      "api",
+      "identity",
+      "role:operator,manager"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/returns",
+    "name": null,
+    "action": "App\\Http\\Controllers\\QualityGatewayController@verifyReturn",
+    "middleware": [
+      "api",
+      "identity",
+      "role:quality",
+      "service"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/stock",
+    "name": null,
+    "action": "App\\Http\\Controllers\\InventoryController@index",
+    "middleware": [
+      "api",
+      "identity",
+      "role:operator,manager,quality"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/trace/{batch}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\QualityGatewayController@trace",
+    "middleware": [
+      "api",
+      "identity",
+      "role:quality",
+      "service"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/transfers",
+    "name": null,
+    "action": "App\\Http\\Controllers\\MovementController@transfer",
+    "middleware": [
+      "api",
+      "identity",
+      "role:operator,manager"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/users",
+    "name": null,
+    "action": "App\\Http\\Controllers\\IdentityController@users",
+    "middleware": [
+      "api",
+      "identity",
+      "role:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/users",
+    "name": null,
+    "action": "App\\Http\\Controllers\\IdentityController@createUser",
+    "middleware": [
+      "api",
+      "identity",
+      "role:admin"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT",
+    "uri": "api/users/{id}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\IdentityController@updateUser",
+    "middleware": [
+      "api",
+      "identity",
+      "role:admin"
+    ],
+    "path": null
+  }
+]

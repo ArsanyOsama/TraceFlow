@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,text=ink,>=Stealth,
+box/.style={draw=teal!85!ink,fill=mint,rounded corners=2pt,text width=3cm,minimum height=.8cm,align=center},
+act/.style={draw=teal!85!ink,fill=mint,rounded corners=5pt,text width=3.3cm,minimum height=.7cm,align=center},
+decision/.style={draw=amber!80!ink,fill=sand,diamond,aspect=2.6,text width=2cm,inner sep=1pt,align=center},
+uc/.style={draw=teal,fill=mint,ellipse,text width=3.5cm,minimum height=.8cm,align=center},
+arr/.style={->,draw=ink,thick},ret/.style={->,draw=slate,dashed},assoc/.style={draw=ink},
+lab/.style={font=\scriptsize,fill=white,inner sep=1pt,align=center},
+note/.style={draw=slate,fill=paper,text width=5cm,inner sep=4pt,align=left}]
+\draw[slate!40](-0.2999999999999998,-.2)rectangle(6.3,9.4);\node[font=\bfseries]at(3,9.05){Quality officer};
+\draw[slate!40](6.7,-.2)rectangle(13.3,9.4);\node[font=\bfseries]at(10,9.05){Quality subsystem};
+\draw[slate!40](13.7,-.2)rectangle(20.3,9.4);\node[font=\bfseries]at(17,9.05){Operations subsystem};
+
+\fill[ink](3,8.5)circle(.1);\node[act](create)at(3,7.4){Create batch case + reason};\node[act](pending)at(10,7.4){Persist BLOCKING intent; send same-ID hold command};
+\node[act](block)at(17,7.4){Batch lock: hold + release affected allocations + commit};
+\node[decision](ack)at(10,5.3){Confirmed committed?};\node[act](wait)at(3,5.3){Remain BLOCKING; show unconfirmed protection};
+\node[act](active)at(10,3.25){Mark ACTIVE; trace cutoff; recipient follow-up};\node[act](return)at(17,3.25){Post verified returns into QUARANTINE};
+\node[act](close)at(10,1.2){Resolve/close coordination; hold release is a separate command};
+\draw[arr](3,8.4)--(create);\draw[arr](create)--(pending);\draw[arr](pending)--(block);\draw[arr](block.south)--(17,5.3)--(ack.east);
+\draw[arr](ack)--node[lab,above]{[timeout/unknown]}(wait);\draw[arr](wait.west)--(-.15,5.3)--(-.15,8.1)--(10,8.1)--(pending.north);
+\draw[arr](ack)--node[lab,right]{[yes]}(active);\draw[arr](active)--node[lab,above]{[verified return]}(return);\draw[arr](return.south)--(17,1.2)--(close.east);\draw[arr](active)--node[lab,right]{[no return needed]}(close);
+\draw[ink,fill=white](10,0)circle(.16);\fill[ink](10,0)circle(.09);\draw[arr](close)--(10,.18);
+
+\end{tikzpicture}

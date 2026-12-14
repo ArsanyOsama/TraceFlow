@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,text=ink,>=Stealth,
+box/.style={draw=teal!85!ink,fill=mint,rounded corners=2pt,text width=3cm,minimum height=.8cm,align=center},
+act/.style={draw=teal!85!ink,fill=mint,rounded corners=5pt,text width=3.3cm,minimum height=.7cm,align=center},
+decision/.style={draw=amber!80!ink,fill=sand,diamond,aspect=2.6,text width=2cm,inner sep=1pt,align=center},
+uc/.style={draw=teal,fill=mint,ellipse,text width=3.5cm,minimum height=.8cm,align=center},
+arr/.style={->,draw=ink,thick},ret/.style={->,draw=slate,dashed},assoc/.style={draw=ink},
+lab/.style={font=\scriptsize,fill=white,inner sep=1pt,align=center},
+note/.style={draw=slate,fill=paper,text width=5cm,inner sep=4pt,align=left}]
+
+\draw[ink,rounded corners](0,0)rectangle(12.6,8.8);\fill[ink](0,7.8)rectangle(12.6,8.8);\node[text=white,font=\bfseries]at(6.3,8.3){TraceFlow | Operations / Quality};
+\node[box,text width=3cm]at(2.1,6.6){Stock / expiry\\Receipts / dispatch};\node[box,text width=3cm]at(6.4,6.6){Cases / trace\\Follow-up / returns};\node[box,text width=2.4cm,fill=sand]at(10.6,6.6){BLOCKING\\not yet confirmed};
+\draw[ink](.6,3)rectangle(12,5.6);\node[align=left,text width=10.5cm]at(6.3,4.3){Batch / location / on-hand / reserved / eligible\\Hold and expiry shown separately\\{}[Trace destination] [Verified return] [Request release]};
+\node[note,text width=10cm]at(6.3,1.4){Release/closure require reason and confirmation. Display current stock and historical dispatch cutoff separately. Report errors as errors, not zero quantities.};
+\draw[ink,rounded corners](14,0)rectangle(20.1,8.8);\node[font=\bfseries]at(17.05,8.2){Mobile warehouse};
+\node[box,text width=4.5cm]at(17.05,6.6){Scan QR / manual batch ID};\node[box,text width=4.5cm]at(17.05,4.8){Product / lot / expiry\\Location / quantity};
+\node[box,text width=4.5cm]at(17.05,2.9){Post receipt / confirm dispatch};\node[align=center,text width=4.8cm]at(17.05,1){Pending response: keep request ID\\Confirmed result: show movement ID\\No protected stock claim while pending};
+
+\end{tikzpicture}

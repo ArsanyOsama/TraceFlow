@@ -1,0 +1,2238 @@
+TraceFlow — Phase 2 Engineering Kickoff
+Our objective should be to maximize the Software Engineering project grade, not simply build the most sophisticated application possible.
+
+Given that you have multiple projects and discussions this week, limited Codex usage, and an already completed Phase 1, I recommend treating TraceFlow as a 48–72-hour engineering sprint, with a strict scope, reusable components, course-aligned implementation, and a complete discussion-ready submission.
+
+Unlike TrustSignal, where we focused heavily on product functionality and advanced web features, TraceFlow should demonstrate our ability to engineer software systematically: from requirements and UML models to architecture, implementation, testing and maintainability.
+
+The advantage is that your Phase 1 SRS already provides a substantial foundation. We should improve it, not restart it.
+1. What the grading rubric actually rewards
+The Phase 2 rubric gives us a relatively clear strategy for maximizing marks. SW Project Grading Rubric-phase 2 (1).pdf
+
+Core assessed marks12
+Explicit bonus opportunities+6
+The listed Phase 2 items add up to 18 marks including bonuses, despite the rubric header stating 20 marks. The remaining discrepancy requires TA clarification.
+Phase 2 requirement	Marks
+Updated sequence diagrams and SSDs	1
+System architecture and architectural patterns	1
+Implementation class diagram with MVC	2
+At least five working and tested modules	3
+Test-case tables, manual execution and recorded video	2
+Individual discussion	3
+Core total	12
+The rubric also explicitly requires Jira, an updated IEEE SRS matching the final system, and frontend designs using HTML and Bootstrap. Missing the frontend submission incurs a one-mark penalty.
+Bonus marks
+Two or more design patterns
++2
+Documentation, object and communication diagrams
++1
+GitHub usage
++1
+Responsive mobile and desktop design
++1
+Professional printed poster
++1
+We should target every explicitly listed bonus opportunity. None requires an LLM, an expensive API, a complex cloud architecture or advanced machine learning.
+
+Additional features may impress the examiner, but these six bonus marks are directly supported by the rubric. They should come first.
+2. Audit of our existing idea
+TraceFlow — Batch Inventory & Recall Coordination
+TraceFlow
+Every batch. Every movement. Accounted for.
+A connected inventory and quality management platform for packaged-food distributors.Warehouse Operations
+Inventory, receipts, transfers, allocation and dispatch.
+Quality & Recall
+Batch holds, impact tracing, returns and recall coordination.
+Your submitted SRS defines two independently runnable Laravel applications, with a web interface and Android-first mobile client. Warehouse Operations owns stock, while Quality & Recall owns cases and coordinates with Operations through authenticated APIs. document (3).pdf
+
+
+This is significantly better than a generic inventory CRUD application because it contains actual business logic and interactions between subsystems.
+My evaluation of the concept
+These are my qualitative assessments, not grades assigned by your TA.
+Software Engineering course relevance
+10/10
+Opportunity to demonstrate UML
+10/10
+Business logic depth
+9/10
+Architectural justification
+9/10
+Demonstration potential
+9/10
+Commercial differentiation
+7/10
+Ease of implementation
+6/10
+Feasibility in 2–3 days
+6/10
+Verdict: Keep TraceFlow. Do not change the idea.
+
+The main weakness is not the concept; it is implementation complexity relative to the available time.
+
+The existing Phase 1 baseline already contains 30 functional requirements, nine non-functional requirements, eight detailed use cases, a substantial database model and 39 acceptance conditions. We should reuse this work as our engineering specification rather than spend another day inventing requirements.
+3. Proposed final product scope
+I recommend organizing the existing requirements into eight demonstrable modules. This exceeds the five-module minimum without inventing unnecessary functionality.
+Module	Functionality	Priority
+M01 — Identity	Authentication, users, roles and permissions	Critical
+M02 — Catalog	Products, suppliers, destinations and locations	Critical
+M03 — Inventory	Receive batches, stock lookup, transfers and corrections	Critical
+M04 — Dispatch	FEFO allocation, cancellation and dispatch	Critical
+M05 — Quality cases	Create cases, apply holds and prevent unsafe dispatch	Critical
+M06 — Recall tracing	Identify affected shipments and destinations	Critical
+M07 — Recovery	Follow-ups, verified returns, quarantine, closure and release	High
+M08 — Reporting	Stock reports, recall reports and audit trail	High
+The web and mobile interfaces are clients of these modules, not separate business modules.
+The signature feature: Recall impact coordination
+This should be the centerpiece of the project demonstration.
+Illustrative demo scenario using synthetic inventory data, not actual system results.
+During the demonstration, we receive 100 units of a product, dispatch 60 units to two retailers, then discover a quality issue with the batch.
+
+TraceFlow should immediately demonstrate the distinction between the remaining 40 units being blocked in the warehouse and the previously dispatched 60 units requiring recall follow-up.
+
+Then we verify a return into quarantine and demonstrate that neither closing the case nor receiving a return automatically makes unsafe stock available.
+
+That single scenario demonstrates inventory management, business rules, subsystem integration, permissions, state transitions, database consistency and testing.
+
+It is much more academically valuable than adding a generic chatbot.
+4. Engineering architecture — the LEGO approach
+This is where I want us to be particularly careful. The code should be something that all seven members can understand, modify and defend, not something that only Codex understands.
+Technology stack
+I recommend retaining the existing Phase 1 technology choices.
+Layer	Technology	Reason
+Backend	PHP + Laravel	Native MVC structure
+Frontend	Blade + HTML + Bootstrap	Explicit rubric alignment
+Styling	CSS variables + Bootstrap	Easy manual editing
+Interactivity	Vanilla JavaScript	Avoid unnecessary frontend complexity
+Database	PostgreSQL	Transactions, integrity and batch locking
+Mobile	Flutter	Already specified in Phase 1
+API	REST + JSON	Clear subsystem communication
+Unit and feature testing	PHPUnit	Integrated Laravel testing
+UML	PlantUML / Draw.io	Editable diagram sources
+Project management	Jira	Mandatory rubric requirement
+Version control	GitHub	Explicit bonus requirement
+I would not introduce React, Next.js, Kubernetes, Redis, a message broker or a new programming language for this project unless the existing repository genuinely requires one.
+System architecture
+Proposed implementation of the existing two-subsystem design, with layered MVC within each application.
+We will demonstrate three architectural concepts:
+- MVC: Separates models, views and controllers, as explicitly required by the rubric.
+- Layered architecture: Separates presentation, business logic and persistence.
+- Client-server architecture: Web and mobile clients communicate with independently runnable backend applications.
+These correspond directly to the architectural pattern material in Lecture 8. Lect 8.pdf
+
+Code organization
+The following is a proposed structure, subject to an audit of the repository that already exists.
+TraceFlow/
+│
+├── operations/
+│   ├── app/
+│   │   ├── Models/
+│   │   ├── Http/Controllers/
+│   │   ├── Http/Requests/
+│   │   ├── Services/
+│   │   └── Policies/
+│   ├── resources/views/
+│   ├── database/
+│   ├── routes/
+│   └── tests/
+│
+├── quality/
+│   ├── app/
+│   ├── resources/views/
+│   ├── database/
+│   ├── routes/
+│   └── tests/
+│
+├── mobile/
+│   └── lib/
+│       ├── models/
+│       ├── screens/
+│       ├── services/
+│       └── widgets/
+│
+├── docs/
+│   ├── srs/
+│   ├── uml/
+│   ├── architecture/
+│   ├── testing/
+│   ├── discussion/
+│   └── poster/
+│
+├── README.md
+└── AGENTS.md
+How the LEGO blocks work
+ReceiveStockController
+Receives the request
+ReceiptRequest
+Validates input
+ReceiptService
+Executes the business rules
+Batch + Movement models
+Represent persistent domain objects
+Database transaction
+Commits everything or rolls back
+For example, the controller should look conceptually like this:
+public function store(ReceiptRequest $request)
+{
+    $receipt = $this->receiptService->receive(
+        $request->validated(),
+        $request->user()
+    );
+
+    return redirect()
+        ->route('receipts.show', $receipt->id);
+}
+The controller doesn't need to understand every stock calculation or database operation. Those belong to ReceiptService.
+Rules Codex must follow
+Rule	Purpose
+One clear responsibility per class	Understandability
+Meaningful class and method names	Easy discussion
+Small, readable methods	Easy manual changes
+No unnecessary abstraction layers	Avoid overengineering
+No business logic inside Blade views	Preserve MVC
+Centralized business rules	Avoid duplication
+Explicit validation and transactions	Reliability
+Reusable UI components	Maintainability
+Class diagram names match actual code	UML traceability
+Comments explain why, not obvious syntax	Learning and defense
+I also want a CODE_MAP.md that explains where every important feature lives, so you can immediately find the relevant file during the discussion.
+5. Design patterns — securing the two bonus marks
+The important discovery in your Lecture 9 material is that we do not need to introduce random design patterns from outside the syllabus.
+
+The lecture specifically covers Singleton, Immutable, Delegation, Abstraction-Occurrence and Observer patterns.
+
+I recommend implementing three, with the first two as the primary bonus evidence.
+01 — Abstraction-Occurrence
+
+A Product contains shared information, while each Batch represents a particular occurrence with its own lot number, expiry and receipt history.
+Excellent domain fit; minimal implementation cost.
+02 — Delegation
+
+The dispatch service delegates stock selection to a reusable FEFO allocator rather than duplicating allocation calculations.
+Clear responsibilities, code reuse and easy live demonstration.
+03 — Immutable
+
+A historical trace snapshot is represented by an object whose state cannot change after construction. A new snapshot must be created rather than modifying historical values.
+Additional pattern evidence with a direct business justification.
+Observer could also be used for post-commit notifications, but I would keep it optional. Critical hold enforcement and mandatory audit writes should not depend on a notification listener that could fail.
+
+We should document each implemented pattern using the lecture's pattern description format, including its context, problem, solution and consequences.
+6. Fixing our Phase 1 use-case model
+Your existing UCD-01 on physical page 16 of the SRS contains the eight high-level use cases and subsystem boundaries. The issue is that several independent user goals are grouped together, and the diagram doesn't explicitly model the required include and extend relationships.
+
+We should create a revised general diagram and detailed subsystem diagrams rather than overcrowd the original.
+
+According to Lecture 4, include is used for shared behavior, while extend describes conditional or alternative behavior. Lect 4(1).pdf
+
+Base use case	Relationship	Related use case
+Receive batch	«include»	Validate receipt details
+Reserve stock	«include»	Allocate stock using FEFO
+Dispatch request	«include»	Recheck stock eligibility
+Confirm batch hold	«include»	Apply Operations hold
+Generate recall impact	«include»	Retrieve historical dispatches
+Record verified return	«include»	Validate return quantity
+Enter batch ID manually	«extend»	Identify batch, when manual identification is selected
+Reconcile uncertain hold	«extend»	Confirm batch hold, when the response is uncertain
+These are candidate relationships; Codex must check each one against the detailed use-case flows and extension points.
+
+Important: we must not model case closure as automatically including hold release. The existing requirements explicitly separate those decisions. Similarly, reserving stock and dispatching stock are separate actions, not necessarily one atomic use case.
+
+We should also retain the original UC-01–08 identifiers as traceability references, while introducing more detailed sub-use-case IDs where necessary.
+
+The Phase 2 rubric specifically mentions updating the previous grade if errors are resolved. This makes correcting Phase 1 worthwhile before building new features.
+7. Course coverage strategy
+I want TraceFlow to serve as a practical demonstration of nearly the entire Software Engineering I course, rather than just the minimum project requirements.
+Course material	TraceFlow evidence
+Lecture 0 — Introduction	Software quality attributes and maintainability
+Lectures 1–2 — Software processes	Hybrid incremental development, Kanban, Jira
+Lecture 3 — Requirements engineering	Updated SRS, FRs, NFRs, validation and traceability
+Lecture 4 — Use cases and activities	Corrected UML, business rules and workflows
+Lectures 5–6 — Class modeling	Classes, encapsulation, associations and multiplicities
+Lecture 7 — Interaction modeling	SSDs, sequences, object, package and communication diagrams
+Lecture 8 — Architectural patterns	MVC, layered and client-server architecture
+Lecture 9 — Design patterns	Abstraction-Occurrence, Delegation and Immutable
+Lecture 10 — Testing	Verification, validation, unit and integration testing
+Lecture 11 — Testing techniques	Black-box, white-box and boundary-value testing
+UML to Code tutorial	Direct mapping of classes, relationships and messages to implementation
+The UML-to-Code tutorial is particularly important because it explicitly demonstrates how relationships and sequence messages translate into actual class fields, constructors and methods. Although its examples use Java, we can apply the same object-oriented principles in PHP. Software Engineering I - UML to Code Implementation.pdf
+
+The complete UML deliverables
+UML production checklist
+0/13
+[ ] General use-case diagram
+Revise Phase 1
+[ ] Detailed subsystem use-case diagrams
+Add
+[ ] Activity diagrams
+Update
+[ ] Domain class diagrams
+Update
+[ ] Implementation MVC class diagrams
+Required
+[ ] System sequence diagrams
+Update
+[ ] Detailed sequence diagrams
+Update
+[ ] ERD and database specification
+Update
+[ ] Architecture diagrams
+Required
+[ ] Object diagram
+Bonus
+[ ] Communication diagram
+Bonus
+[ ] Package diagram
+Additional
+[ ] State machine diagram
+Update
+Every final diagram should be supplied in an editable source format alongside its rendered version.
+
+Do not generate diagrams as decorative images. They must accurately reflect the implemented system.
+8. Additional features worth implementing
+We already have substantial business functionality. The additional features should primarily improve the demonstration and usability without making the source code harder to understand.
+Interactive recall impact visualization
+
+Visualize affected stock, destinations and recovery quantities.
+Demo value: Very highEffort: Low–Medium
+QR batch labels and scanning
+
+Connect physical printed labels to the mobile workflow; already in the SRS.
+Demo value: Very highEffort: Medium
+Expiry intelligence dashboard
+
+Show expired, near-expiry, held and available inventory.
+Demo value: HighEffort: Low
+Printable recall report
+
+Generate a professional report from actual database records.
+Demo value: HighEffort: Low
+Audit timeline
+
+Display attributable business actions chronologically.
+Demo value: HighEffort: Low
+Guided demo dataset
+
+Reproduce a complete inventory and recall scenario reliably.
+Demo value: Very highEffort: Low
+Hold failure and retry demonstration
+
+Prove that subsystem communication failures don't falsely confirm protection.
+Demo value: Very highEffort: Medium
+These are subjective effort and value estimates.
+What about AI and LLMs?
+For this particular project, I recommend excluding them.
+
+TraceFlow's existing SRS explicitly excludes AI forecasting. Introducing AI now means updating requirements, diagrams, architecture, tests and potentially the justification for the entire feature.
+
+Unlike TrustSignal, where AI-assisted scam analysis has a natural purpose, TraceFlow's distinguishing feature is deterministic and reliable inventory coordination.
+
+We should demonstrate that our system works correctly even when something goes wrong.
+9. Testing strategy
+This is potentially one of the strongest parts of our discussion because your course devotes two lectures and a practical section to testing.
+
+We should demonstrate more than whether buttons work.
+Test scenario	Expected result
+Receive 100 units	Stock increases by exactly 100
+Receive zero or negative quantity	Rejected
+Reserve more than available	Rejected without partial reservation
+Two eligible batches	Earliest eligible expiry selected
+Dispatch held stock	Rejected
+Duplicate receipt request	Only one stock movement
+Hold response timeout	Case remains BLOCKING until reconciled
+Return more than shipped	Rejected
+Verified return	Stock enters quarantine
+Close unresolved case	Rejected
+Close resolved case	Hold remains enforced
+Unauthorized role attempts release	Access denied
+Example: Boundary-value analysis
+Verified return test simulator
+Shipped35
+Already returned10
+Remaining25
+Requested return quantity25 units
+0
+25
+35
+Expected: Accepted
+25 units may be received into quarantine.
+Illustration of the business rule, not an executed test against the actual application.
+We test the boundary values around the valid interval: 0, 1, 2, 24, 25 and 26.
+
+This gives us a straightforward example of equivalence partitioning and boundary-value analysis from Lecture 11. Lect 11.pdf
+
+Proposed testing deliverables
+Deliverable	Target
+Automated unit tests	Core business rules
+Feature and integration tests	Database, APIs and subsystem coordination
+Manual test-case table	All assessed modules
+Acceptance traceability	Existing AC-01–39
+Coverage report	Actual measured results
+Defect log	Actual discovered and resolved defects
+Recorded test execution	Mandatory rubric evidence
+User acceptance walkthrough	Documented feedback if performed
+We must never invent passed tests, performance measurements or test coverage. Everything included in the final report must be supported by execution evidence.
+10. Visual identity and art direction
+I want this project to have its own identity, distinct from TrustSignal.
+
+Where TrustSignal has a digital intelligence aesthetic, TraceFlow should feel like a professional industrial logistics and quality-control platform.
+Proposed creative direction: Chain of Custody
+From movement to accountability.
+Inventory operations. Quality assurance. Connected recovery.
+Color system
+Petrol
+#102D36
+Teal
+#258F80
+Amber
+#F4B65A
+Mist
+#F2F5F4
+Typography
+Trace. Track. Resolve.
+Inter or Manrope for interfaces and headings. Monospaced type for batch IDs and technical data.Visual language
+Inventory
+Traceability
+Protection
+This is a preliminary visual direction, not the final logo.
+
+The interface should prioritize information density, clear stock status, professional tables, readable dashboards and restrained motion.
+Dashboard concept
+TraceFlow
+Operations workspace
+Overview
+Inventory
+Dispatch
+Recalls
+Reports
+Audit
+Inventory overview
+On-hand2,480
+On hold40
+Active cases2
+Stock by statusAvailable
+Reserved
+Expiring
+Held
+Recent batchesTF-1042
+Held
+TF-1043
+Available
+TF-1044
+Reserved
+Proposed dashboard layout with illustrative data.
+11. Professional poster
+Since the poster represents an entire bonus mark, we should treat it as an assessed deliverable rather than decoration.
+
+I recommend an A1 portrait poster, subject to the TA's printing requirements.
+ECU / Faculty of CIS
+CSC3201
+TraceFlow
+Batch Inventory & Recall Coordination
+Every batch. Every movement. Accounted for.
+01 / THE PROBLEM
+
+Fragmented stock records make it difficult to identify and isolate affected batches.
+02 / THE SOLUTION
+
+Connected warehouse operations and quality coordination.
+03 / SYSTEM ARCHITECTURE
+04 / SYSTEM IN ACTION
+Warehouse dashboard
+Recall workspace
+05 / ENGINEERING HIGHLIGHTS
+
+MVC · FEFO · Batch holds · QR · Design patterns · Testing
+06 / TECHNOLOGY STACK
+
+Laravel / Bootstrap / PostgreSQL / Flutter
+Team members • Instructor • Repository QR code
+Proposed poster composition. Actual screenshots, team details and measured results will replace placeholders.We should produce the poster after the UI is implemented so it contains genuine system screenshots. Its source should remain editable, with a print-ready PDF as the final delivery.
+12. Execution roadmap — 48–72 hours
+The rubric states a project examination date of December 23, 2026. We should aim to finish much earlier than that, given your other academic commitments.
+1. Gate 0 — Audit and baseline
+   Estimated effort: 1–2 hoursInspect existing files, Git status, Phase 1 documents, course material, installed technologies and previous Codex decisions. Produce a discrepancy report and prioritized backlog.
+2. Gate 1 — Foundation
+   Estimated effort: 3–5 hoursDatabase migrations, seeders, identity, subsystem communication, shared UI components and responsive layouts.
+3. Gate 2 — Operations implementation
+   Estimated effort: 5–7 hoursCatalog, receipts, transfers, stock balances, FEFO allocation, cancellation and dispatch.
+4. Gate 3 — Quality implementation
+   Estimated effort: 5–7 hoursCases, holds, impact tracing, follow-ups, verified returns, quarantine and release.
+5. Gate 4 — Integration and bonus features
+   Estimated effort: 4–6 hoursAndroid workflows, QR, reports, responsive design and design-pattern verification.
+6. Gate 5 — Verification and delivery
+   Estimated effort: 4–6 hoursTests, final UML, SRS synchronization, GitHub evidence, Jira, poster, screenshots, test videos and discussion preparation.
+These are provisional engineering-effort estimates, not a guarantee that everything can be completed within that window. The existing repository status will determine whether this is realistic.
+Team allocation
+We have seven members according to the submitted SRS, so I suggest the following provisional division.
+Member	Primary ownership
+Arsany	Architecture, integration and final acceptance
+Philopateer	Warehouse and inventory
+Mina	Dispatch and allocation
+Kerolos	Quality and recall
+Reem	Frontend, responsiveness and visual consistency
+Shahd Mohamed	UML and SRS synchronization
+Shahd Ashry	Testing, Jira and evidence collection
+This is a proposed assignment rather than an assessment of each member's technical abilities.
+
+Everyone should also receive a discussion guide covering the whole system, not only their own assigned module.
+13. Conserving Codex usage
+Given your usage limits and other projects, I would avoid the approach of sending one prompt for every small feature.
+
+Instead, we should have one master engineering kickoff prompt, followed by a small number of continuation prompts.
+Codex session	Work package
+1	Audit, repair baseline, setup and core implementation
+2	Remaining modules, subsystem integration and mobile
+3	Tests, bug fixes, UML, documentation and poster
+4	Final independent acceptance audit, if needed
+The exact number of sessions depends on usage limits and repository condition.
+
+Codex should maintain these persistent files so it doesn't need to rediscover the project in every interaction:
+AGENTS.md
+PROJECT_STATE.md
+ENGINEERING_BLUEPRINT.md
+DECISIONS.md
+REQUIREMENTS_TRACEABILITY.md
+CODE_MAP.md
+TEST_EVIDENCE.md
+SUBMISSION_CHECKLIST.md
+The most important file will be PROJECT_STATE.md, containing the current gate, completed functionality, unresolved issues, next action and last verified test results.
+
+That allows a short continuation prompt instead of repeating thousands of tokens of project context.
+14. Decisions I recommend locking in
+Blueprint approval
+Uncheck anything you want to reconsider before we construct the final Codex prompt.[x] Project concept
+Retain TraceFlow and preserve the Phase 1 baseline.
+[x] Technology stack
+Laravel, Blade, Bootstrap, PostgreSQL and Flutter.
+[x] Architecture
+Two connected business subsystems with layered MVC.
+[x] Scope
+Eight demonstrable modules; prioritize existing requirements.
+[x] Design patterns
+Abstraction-Occurrence, Delegation and Immutable.
+[x] Bonus strategy
+Target all six explicitly listed bonus marks.
+[x] Visual identity
+Industrial logistics — petrol, teal and amber.
+[x] AI features
+Exclude AI and LLM features from this release.
+[x] Code quality
+Readable, modular, course-aligned LEGO-style implementation.
+[x] Delivery
+Local-first, reproducible demo and complete academic submission.
+Additional changes or constraintsThe poster design will be printed and they said it will be 90*100 with some requirements like profs name of the course , dean name, team names and ID ig and logos of uni and fucaluty and main content
+Confirm blueprint and prepare Codex prompt
+15. What I still need before implementation
+You have already provided the most important academic documents:
+Course lectures 0–11
+Tutorials and UML-to-Code material
+Phase 1 grading rubric
+Phase 2 grading rubric
+Existing 24-page TraceFlow SRS
+Team member information
+Existing requirements and architectural decisions
+There are only a few things that remain unverified:
+- The actual repository location and implementation status.
+- The complete historical context of the Plan Phase 1 project concept Codex chat. My retrieval did not recover that exact conversation reliably, so I used your submitted TraceFlow SRS as the authoritative baseline.
+- Any additional verbal instructions from the TA, particularly about mobile requirements, Phase 1 grade recovery and the marking discrepancy.
+- The actual installed development environment and Jira/GitHub setup.
+You don't need to manually gather all of these right now. We can instruct Codex to discover the repository and inspect the university course directory at:
+D:\ECUjourney\ECU\Year 3\Sem 5\Software Engineering
+I cannot inspect your local D: drive directly from this conversation, but the Codex session with local workspace access can perform that audit.
+
+We should make the initial audit a mandatory first gate in the master prompt, protecting existing work and preventing an unnecessary rebuild.
+Final recommendation
+Keep TraceFlow, preserve Phase 1, repair the UML, implement the agreed architecture, target all six explicit bonus marks, and create one excellent end-to-end demonstration.
+
+Our goal is not merely to show that we built an application. It is to show that we can justify why we designed it this way, demonstrate that it works, explain its source code, prove its correctness and modify it confidently in front of the examiner.
+
+That is the strongest possible direction for this particular course, while respecting your time and limited Codex usage.
+  
+Proceed with the TraceFlow engineering blueprint. Approved decisions:
+Project concept: Retain TraceFlow and preserve the Phase 1 baseline.
+Technology stack: Laravel, Blade, Bootstrap, PostgreSQL and Flutter.
+Architecture: Two connected business subsystems with layered MVC.
+Scope: Eight demonstrable modules; prioritize existing requirements.
+Design patterns: Abstraction-Occurrence, Delegation and Immutable.
+Bonus strategy: Target all six explicitly listed bonus marks.
+Visual identity: Industrial logistics — petrol, teal and amber.
+AI features: Exclude AI and LLM features from this release.
+Code quality: Readable, modular, course-aligned LEGO-style implementation.
+Delivery: Local-first, reproducible demo and complete academic submission.
+Decisions to reconsider:
+None
+Additional constraints: The poster design will be printed and they said it will be 90*100 with some requirements like profs name of the course , dean name, team names and ID ig and logos of uni and fucaluty and main content
+Prepare the complete optimized Codex master prompt.
+TraceFlow — Master Codex Engineering Prompt
+Blueprint approved. Scope locked. Ready for engineering kickoff.
+
+We will continue from your existing “Plan Phase 1 project concept” Codex conversation in the Software Project folder, rather than starting a new conversation. This should preserve previous decisions, project files and implementation context while reducing unnecessary token consumption.
+
+I've incorporated the additional poster requirements into the blueprint.
+Final execution configuration
+Decision	Approved specification
+Project	TraceFlow — Batch Inventory & Recall Coordination
+Development approach	Hybrid incremental Agile, Kanban and selected XP practices
+Architecture	Two connected subsystems with layered MVC
+Backend	Laravel
+Frontend	Blade, HTML, Bootstrap, CSS, JavaScript
+Database	PostgreSQL
+Mobile	Flutter
+Modules	8
+Design patterns	3
+Explicit bonus target	All 6 marks
+Poster	90 × 100 cm, print-ready
+AI integration	Excluded
+Delivery	Local-first, reproducible and discussion-ready
+Target completion	2–3 days, subject to repository readiness
+The poster will include the university and faculty logos, dean's name, course instructors, team names and IDs, project content, architectural diagrams and real application screenshots.
+
+I am treating 90 cm wide × 100 cm high as the provisional orientation. Codex should verify the official dimensions, dean's name, instructor details and branding assets rather than inventing them.
+1. Complete master prompt
+Copy the entire prompt below into the existing Plan Phase 1 project concept Codex conversation.
+TRACEFLOW — MASTER ENGINEERING KICKOFF AND FULL PROJECT DELIVERY
+0. Your role and execution authority
+Act as the lead software engineer, software architect, requirements engineer, QA engineer, technical documentation specialist and product designer responsible for delivering TraceFlow Phase 2.
+
+You are continuing an existing university Software Engineering project, not starting a new project.
+
+Use the entire available context of this conversation, especially the previous Phase 1 concept development, architecture decisions, requirements, diagrams, project files and approved SRS.
+
+All major strategic decisions have already been discussed and approved by the project owner. Proceed autonomously within the approved scope.
+
+Your objective is to deliver a fully functional, maintainable, academically defensible and professionally presented software system within a compressed engineering schedule, targeting every mandatory rubric requirement and every explicitly available bonus mark.
+
+The project must be understandable and manually editable by undergraduate Computer Science students.
+
+Do not optimize for unnecessary sophistication. Optimize for:
+1. Academic rubric compliance.
+2. Functional correctness.
+3. Course material alignment.
+4. Maintainability and readability.
+5. Reliable demonstration.
+6. Professional presentation.
+7. Efficient execution and token consumption.
+1. Project context and source locations
+Project name: TraceFlow.
+
+Full title: TraceFlow — Batch Inventory & Recall Coordination.
+
+University: Egyptian Chinese University (ECU).
+
+Faculty: Faculty of Computers and Information Systems.
+
+Course: Software Engineering I.
+
+Course code: CSC3201.
+
+Course instructor recorded in the existing SRS: Dr. Heba Hamdy.
+
+Course material directory:
+
+D:\ECUjourney\ECU\Year 3\Sem 5\Software Engineering
+
+Existing Codex conversation:
+
+Plan Phase 1 project concept
+
+Existing project folder:
+
+Software Project
+
+Discover the actual absolute repository path from the current workspace, conversation history and existing files.
+
+The project consists of two connected business subsystems:
+- Warehouse Operations (O).
+- Quality & Recall (Q).
+The web and mobile applications are clients of these subsystems, not substitutes for the two business subsystems.
+
+Phase 1 is already completed. Preserve the approved Phase 1 baseline and existing project work.
+
+Do not restart the project unless a specific component is demonstrably unusable, and document the justification before replacing it.
+
+The Phase 1 SRS is the authoritative starting specification. Any approved modifications must be documented and propagated across requirements, diagrams, implementation and tests.
+2. Source-of-truth hierarchy
+Resolve conflicting information using this priority order:
+1. Official Phase 2 grading rubric and verified instructor/TA instructions.
+2. Official Phase 1 grading rubric.
+3. Approved TraceFlow Phase 1 SRS and existing project decisions.
+4. Supplied Software Engineering lectures and tutorials.
+5. This approved engineering blueprint.
+6. Existing repository conventions.
+7. External technical documentation, when necessary.
+Do not silently resolve material conflicts.
+
+Record conflicts, their implications, selected resolutions and supporting evidence in DECISIONS.md.
+
+For a conflict involving official requirements that cannot be resolved, preserve the stricter feasible interpretation, clearly mark the uncertainty and continue with independent work.
+
+Do not invent instructor instructions, customer interviews, user approvals, test results or project evidence.
+3. Usage conservation and execution protocol
+The project owner has limited Codex usage and several other academic projects.
+
+Therefore:
+- Avoid repeatedly scanning unchanged files.
+- Avoid large conversational summaries.
+- Keep reasoning and execution focused on concrete deliverables.
+- Maintain persistent project state on disk.
+- Prefer grouped, meaningful implementation increments.
+- Reuse existing project files, components and dependencies.
+- Do not repeatedly regenerate the entire SRS or diagram collection.
+- Update only affected sections when changes occur.
+- Use targeted tests during implementation and full regression tests at checkpoints.
+- Do not introduce unnecessary libraries or frameworks.
+- Do not ask for confirmation for routine decisions already authorized by this prompt.
+- Continue through successive gates while the environment and available execution budget permit.
+If a genuine blocker exists, document it and continue with all independent tasks.
+
+If execution must stop because of usage, environment or tooling limitations, leave the project in a coherent state and record the exact next action.
+
+Do not claim that a gate or deliverable is completed unless its acceptance criteria have been verified.
+
+Create or update:
+- AGENTS.md
+- PROJECT_STATE.md
+- ENGINEERING_BLUEPRINT.md
+- DECISIONS.md
+- REQUIREMENTS_TRACEABILITY.md
+- CODE_MAP.md
+- TEST_EVIDENCE.md
+- SUBMISSION_CHECKLIST.md
+Do not overwrite useful existing versions without inspecting them first.
+
+PROJECT_STATE.md must contain:
+- Current gate.
+- Last verified working revision.
+- Completed requirements.
+- Pending requirements.
+- Last test results.
+- Known defects.
+- Active blockers.
+- Next implementation action.
+- Relevant file paths.
+This file is the primary mechanism for efficient continuation between Codex sessions.
+GATE 0 — REPOSITORY AND ACADEMIC AUDIT
+4. Inspect existing work before implementation
+Begin with a targeted, read-only audit.
+
+Inspect:
+- Current repository and directory structure.
+- Git status, branches, commits and uncommitted changes.
+- Existing implementation, if any.
+- Existing Phase 1 SRS and editable sources.
+- Existing UML diagrams and editable sources.
+- Previous architecture decisions.
+- Existing database models and migrations.
+- Existing frontend or mobile prototypes.
+- Existing documentation.
+- Available development tools and dependency versions.
+- Existing Jira and GitHub setup.
+- Relevant course files in the supplied directory.
+Protect all existing user work.
+
+Do not perform destructive Git operations, discard uncommitted changes, delete existing documents, overwrite unrelated files or expose credentials.
+
+Identify reusable components, obsolete files, missing deliverables and inconsistencies.
+
+Produce a concise audit containing:
+- What already exists.
+- What is correct.
+- What needs repair.
+- What is missing.
+- What should be retained.
+- What creates delivery risk.
+- What must be implemented first.
+Save the audit to an appropriate project documentation directory.
+5. Audit the real project justification
+Reassess the TraceFlow concept using credible evidence and the previous concept evaluation.
+
+Inspect existing references, including GS1 traceability standards and Odoo inventory/expiry documentation, and verify relevant claims where necessary.
+
+Justify:
+- The business problem.
+- Why fragmented inventory records make batch tracing difficult.
+- Why FEFO allocation is useful for expiry-sensitive inventory.
+- Why recall coordination requires historical shipment information.
+- Why Operations and Quality have distinct responsibilities.
+- Why hold enforcement and quarantine are different concepts.
+- Why TraceFlow is more than a CRUD inventory application.
+- Why the selected architecture is appropriate for this academic prototype.
+Distinguish established industry practices from TraceFlow's proposed value.
+
+Do not claim commercial novelty, validated market demand, regulatory compliance, GS1 certification or operational safety certification without evidence.
+
+Do not spend excessive time on market research. The existing project concept is approved.
+6. Read and align with the supplied course material
+Review the relevant material from:
+- Lecture 0: Introduction to Software Engineering.
+- Lectures 1 and 2: Software Processes.
+- Tutorial 1.
+- Lecture 3: Requirements Engineering.
+- Tutorial 2: Requirements Engineering.
+- Lecture 4: Use Cases and Activity Diagrams.
+- Tutorial 3.
+- Lectures 5 and 6: UML Class Models.
+- Tutorials 4 and 5.
+- Lecture 7: Object, Package and Interaction Diagrams.
+- UML to Code Implementation tutorial.
+- System Analysis and Design Lab 5 as supporting sequence diagram material.
+- Lecture 8: Architectural Patterns.
+- Lecture 9: Design Patterns.
+- Lecture 10: Testing.
+- Lecture 11: Testing Techniques.
+- Software Testing and Unit Testing practical material.
+- Official Phase 1 and Phase 2 project grading rubrics.
+- Supplied IEEE SRS template, if available.
+Create a compact course coverage matrix mapping each applicable concept to actual project artifacts, code, diagrams or tests.
+
+Do not simply copy theoretical lecture content into the report.
+
+Apply the concepts to TraceFlow and produce evidence.
+
+Where tutorials demonstrate Java or Python, translate applicable software engineering principles into the approved Laravel/PHP implementation without falsely claiming that Laravel code is identical to those tutorial examples.
+GATE 1 — REQUIREMENTS, UML CORRECTIONS AND FOUNDATION
+7. Mandatory grading rubric compliance
+The currently supplied Phase 2 grading rubric explicitly requires:
+- Updated IEEE-style SRS matching the final implemented system.
+- Jira usage.
+- Updated Phase 1 requirements and analysis models.
+- Corrected use-case diagrams and descriptions.
+- Updated sequence diagrams, including System Sequence Diagrams.
+- System architecture showing applied architectural patterns.
+- Implementation class diagram using MVC.
+- HTML and Bootstrap frontend design for all system functions.
+- At least five working and tested modules.
+- Test-case tables using the required template.
+- Manual execution of test cases.
+- Recorded test execution video.
+- Individual project discussion readiness.
+The explicitly listed bonus opportunities are:
+- Two or more justified design patterns: 2 marks.
+- Well-written documentation and additional object and communication diagrams: 1 mark.
+- GitHub usage: 1 mark.
+- Responsive mobile and desktop design: 1 mark.
+- Professional printed poster: 1 mark.
+Target all six explicitly available bonus marks.
+
+The listed assessed Phase 2 items appear to total 12 core marks and 6 bonus marks, while the rubric header states 20 marks. Record this discrepancy for instructor clarification.
+
+Do not invent the missing allocation.
+
+The printed exam date in the rubric is December 23, 2026. Do not assume this overrides any separately confirmed discussion or submission date.
+8. Preserve and repair the Phase 1 SRS
+Retain the existing IEEE-style SRS structure and approved requirements.
+
+Preserve existing identifiers for:
+- Functional requirements.
+- Non-functional requirements.
+- Business rules.
+- Use cases.
+- Acceptance conditions.
+- Existing diagram references.
+Read the exact current identifiers and counts from the authoritative SRS rather than relying on memory.
+
+Create a requirements-to-implementation traceability matrix containing:
+
+Requirement ID | Requirement | Use Case | Business Rule | Module | Class/Service | Endpoint | Diagram | Test ID | Status | Evidence
+
+Track every requirement using explicit statuses:
+- Not started.
+- In progress.
+- Implemented.
+- Verified.
+- Partially implemented.
+- Blocked.
+- Approved change/deferred.
+A requirement is not verified merely because a corresponding class or screen exists.
+
+Where a requirement changes, update its linked artifacts.
+
+Do not silently remove difficult requirements to make the system appear complete.
+9. Correct the use-case model
+The previous Phase 1 use-case model needs improvement, particularly the proper use of UML include and extend relationships.
+
+Audit the existing use-case diagrams and descriptions before editing.
+
+Produce:
+- Revised general system use-case diagram.
+- Detailed Warehouse Operations use-case diagram.
+- Detailed Quality & Recall use-case diagram.
+- Updated detailed use-case descriptions.
+- A concise Phase 1 correction log.
+Apply standard UML notation correctly:
+- «include» represents required reused behavior; the dependency arrow points from the base use case to the included use case.
+- «extend» represents conditional supplementary behavior; the dependency arrow points from the extending use case to the extended base use case.
+- Use actor generalization only when justified.
+- Preserve system boundaries.
+- Do not use use-case relationships to represent chronological order.
+- Do not add include or extend relationships simply to satisfy a visual requirement.
+Candidate relationships to audit against the actual requirements:
+- Receive Batch includes Validate Receipt Details.
+- Reserve Stock includes FEFO Allocation.
+- Dispatch Request includes Recheck Stock Eligibility.
+- Confirm Batch Hold includes Apply Operations Hold.
+- Generate Recall Impact includes Retrieve Historical Dispatches.
+- Record Verified Return includes Validate Return Quantity.
+- Manual Batch Identification extends Identify Batch, where justified by the actual flow.
+- Reconcile Uncertain Hold extends Confirm Batch Hold, where justified by the actual flow.
+Some candidates may be better represented as steps within use-case descriptions rather than separate use cases. Use the course material and actual behavior to decide.
+
+Preserve UC-01 through UC-08 where present. Introduce additional identifiers only where useful.
+
+Each detailed use case should contain, where applicable:
+- Identifier.
+- Name.
+- Goal.
+- Primary and secondary actors.
+- Preconditions.
+- Trigger.
+- Main success scenario.
+- Alternate flows.
+- Exception flows.
+- Extension points.
+- Postconditions.
+- Related requirements.
+- Related acceptance tests.
+Do not model case closure as automatically including hold release.
+
+Do not model reservation and dispatch as one indivisible action.
+
+Produce before/after evidence showing the corrected Phase 1 model and justify every meaningful change.
+10. Approved technology stack
+Retain:
+
+Backend:
+- PHP.
+- Laravel.
+Frontend:
+- Laravel Blade.
+- HTML.
+- Bootstrap.
+- CSS.
+- Minimal vanilla JavaScript.
+Database:
+- PostgreSQL.
+Mobile:
+- Flutter, targeting Android first.
+Communication:
+- REST APIs.
+- JSON.
+Testing:
+- PHPUnit and Laravel feature/integration testing.
+- Flutter testing facilities where applicable.
+- Manual acceptance testing.
+Documentation:
+- Existing report tooling.
+- Editable UML diagram sources, preferably using existing tools or PlantUML/Draw.io where appropriate.
+Project management:
+- Jira.
+Version control:
+- Git and GitHub.
+Use existing compatible dependency versions where possible and record them in lockfiles.
+
+Verify installed environments before changing dependencies.
+
+Avoid React, Next.js, Kubernetes, message brokers, Redis, unnecessary external APIs, paid services, AI, LLMs or unrelated frameworks.
+
+Do not migrate the project to another programming language.
+11. Approved system architecture
+Preserve two independently runnable business applications:
+Warehouse Operations
+Owns:
+- Shared identity capability.
+- Product catalog.
+- Suppliers and destinations.
+- Storage locations.
+- Batches.
+- Stock positions.
+- Stock movements.
+- Reservations.
+- Dispatches.
+- Batch holds.
+- Verified physical returns.
+- Stock reports and Operations audit data.
+Quality & Recall
+Owns:
+- Quality cases.
+- Hold orchestration.
+- Recall impact coordination.
+- Destination follow-ups.
+- Recovery coordination.
+- Case closure decisions.
+- Explicit release requests.
+- Quality reports and case history.
+Quality must not directly modify Operations stock tables.
+
+Use authenticated, documented API calls for cross-subsystem communication.
+
+Retain the approved PostgreSQL schema separation and database permission model.
+
+Apply:
+1. MVC architecture within each Laravel application.
+2. Layered architecture separating presentation, business rules and persistence.
+3. Client-server architecture between clients and backend applications.
+Do not describe the system as a sophisticated microservices platform unless that description is justified by the actual deployment and architecture.
+
+Maintain local-first reproducibility.
+
+Do not introduce a distributed transaction manager or message broker.
+12. LEGO-style code engineering standard
+All source code must be readable by undergraduate Computer Science students and easy to modify manually.
+
+Use conventional Laravel organization.
+
+A proposed structure is:
+TraceFlow/
+├── operations/
+│   ├── app/
+│   │   ├── Models/
+│   │   ├── Http/Controllers/
+│   │   ├── Http/Requests/
+│   │   ├── Services/
+│   │   └── Policies/
+│   ├── resources/views/
+│   ├── database/
+│   ├── routes/
+│   └── tests/
+├── quality/
+│   ├── app/
+│   ├── resources/views/
+│   ├── database/
+│   ├── routes/
+│   └── tests/
+├── mobile/
+│   └── lib/
+│       ├── models/
+│       ├── screens/
+│       ├── services/
+│       └── widgets/
+├── docs/
+└── README.md
+Adapt this to the existing repository rather than mechanically moving working files.
+
+Mandatory code principles:
+- One clear responsibility per class.
+- Meaningful names.
+- Small, readable methods.
+- Explicit business rules.
+- Thin controllers.
+- Dedicated request validation.
+- Business logic inside appropriate models and services.
+- Authorization enforced on the server.
+- Reusable Blade components.
+- Reusable Flutter widgets.
+- No duplicated critical calculations.
+- No business rules hidden inside UI templates.
+- No unnecessary inheritance.
+- No speculative interfaces or abstractions.
+- No giant controller classes.
+- No giant miscellaneous utility files.
+- No complex metaprogramming.
+- No unnecessary generated-code layers.
+- No hardcoded production credentials.
+- Comments should explain intent, important rules and non-obvious decisions.
+Where relevant, apply encapsulation, abstraction, association, composition, aggregation, inheritance and polymorphism according to the actual domain and course material.
+
+Do not force every object-oriented relationship into the system.
+
+Make configuration values easy to find and edit.
+
+Create CODE_MAP.md containing:
+
+Feature | File | Class | Main Method | Related Requirement | Related Test | How to Modify
+
+Include practical modification examples:
+- Change an expiry warning threshold.
+- Change a dashboard color.
+- Add a table column.
+- Modify input validation.
+- Add or modify a business rule.
+- Add a report filter.
+- Modify a mobile screen.
+- Update a test case.
+The source code must be defensible in front of the examiner.
+13. Foundation acceptance criteria
+Before moving to extensive feature development, establish:
+- Working local Operations application.
+- Working local Quality application.
+- Verified PostgreSQL connectivity.
+- Correct migrations and seed procedures.
+- Correct schema ownership and credentials.
+- Basic identity and authorization flow.
+- Authenticated communication between subsystems.
+- Shared visual direction and reusable layouts.
+- Reproducible setup documentation.
+- Passing foundation tests.
+Do not postpone initial cross-subsystem integration until the end.
+GATE 2 — WAREHOUSE OPERATIONS IMPLEMENTATION
+14. Approved eight-module scope
+Implement the following modules while mapping all existing approved requirements.
+M01 — Identity and Access Management
+Implement:
+- Login and logout.
+- Account creation and management.
+- Role-based authorization.
+- Account activation/deactivation.
+- Required password replacement behavior.
+- Central identity verification.
+- Protection of subsystem endpoints.
+- Scoped machine/service authentication.
+Preserve the existing role model, including:
+- Warehouse operator.
+- Warehouse manager.
+- Quality officer.
+- Administrator.
+- Subsystem service identity.
+Enforce the existing last-active-administrator rule and other approved authorization constraints.
+M02 — Catalog and Warehouse Setup
+Implement:
+- Product management.
+- Unique product SKU.
+- Supplier management.
+- Dispatch destination management.
+- Storage location management.
+- NORMAL and QUARANTINE location distinction.
+- Relevant validation and reference integrity.
+M03 — Inventory and Stock Movement
+Implement:
+- Batch receipt.
+- Product, supplier lot and expiry identification.
+- Positive quantity validation.
+- Stock movement history.
+- Batch and location stock lookup.
+- On-hand, reserved and available quantities.
+- Stock transfer.
+- Valid compensating corrections.
+- Internal batch QR identification.
+- Manual batch ID fallback.
+Ensure atomic database transactions and consistent stock balances.
+
+Do not rewrite historical movements to simulate corrections.
+M04 — Reservation and Dispatch
+Implement:
+- Dispatch request creation.
+- FEFO-based full allocation.
+- Reservation cancellation.
+- Dispatch confirmation.
+- Eligibility rechecking.
+- Hold enforcement.
+- Historical destination references.
+- Stable allocation identities.
+Use the approved FEFO eligibility conditions and deterministic tie-breaking rules from the SRS.
+
+Do not permit partial reservation where full allocation is required.
+
+Do not allow expired, held, quarantined or otherwise ineligible stock to be dispatched.
+
+Implement batch locking and concurrency rules according to the existing SRS.
+
+Use actual PostgreSQL integration tests for behavior that depends on database transactions or row locks. Do not treat SQLite tests as proof of PostgreSQL concurrency correctness.
+GATE 3 — QUALITY, RECALL AND RECOVERY
+M05 — Quality Cases and Batch Holds
+Implement:
+- Quality case creation.
+- Batch validation.
+- Hold orchestration.
+- Confirmed and pending hold states.
+- Idempotent commands.
+- Safe retry and reconciliation.
+- Affected reservation handling.
+- Prevention of subsequent ineligible stock allocation or dispatch.
+Critical requirement:
+
+Quality must not report a hold as confirmed until Operations confirms that the authoritative hold has committed.
+
+A timeout does not imply success.
+
+Maintain the appropriate pending/BLOCKING state and reuse the same command identity during reconciliation.
+
+Existing committed holds must remain effective even if the Quality subsystem becomes unavailable.
+M06 — Recall Impact and Traceability
+Implement:
+- Historical dispatched allocation retrieval.
+- Affected destination identification.
+- Trace cutoff time.
+- Current held inventory.
+- Historical shipped quantities.
+- Clear separation between historical and current values.
+- Interactive recall impact visualization.
+Preserve the distinction between:
+- Current on-hand stock.
+- Previously dispatched stock.
+- Verified returned stock.
+- Follow-up resolution.
+The visualization must use real application data rather than hardcoded demonstration values.
+M07 — Recovery, Returns and Closure
+Implement:
+- Recipient follow-ups.
+- Acknowledgment.
+- Attributable resolution evidence.
+- Verified return requests through Operations.
+- Return quantity bounds.
+- Quarantine receipt.
+- Case closure validation.
+- Explicit hold release.
+- Multi-case hold correctness.
+- Pending release/reconciliation where required.
+Critical rules:
+- Acknowledgment alone does not increase inventory.
+- Returned stock goes into quarantine.
+- Return quantity cannot exceed the remaining returnable amount.
+- Closing a case does not automatically release the hold.
+- Releasing one case hold does not remove another active hold.
+- Quality does not directly manipulate Operations stock.
+M08 — Reports, Dashboards and Audit
+Implement:
+- Operations dashboard.
+- Quality dashboard.
+- Stock and expiry reporting.
+- Recall case reports.
+- Printable reports.
+- Relevant report filters.
+- Chronological audit history.
+- Attributable committed domain actions.
+- Clear generation timestamps.
+- Role-appropriate reporting access.
+Use actual database records for every displayed metric.
+
+Do not invent counts, percentages or historical events.
+15. Critical system invariants
+The following rules are essential to system correctness.
+
+Audit the exact SRS rules and implement them without weakening their meaning:
+- Stock quantities cannot become negative.
+- Reservation cannot exceed eligible stock.
+- Transfers preserve total warehouse on-hand quantity.
+- Reservations change reserved quantity, not physical on-hand quantity.
+- A verified return changes physical stock only once.
+- Corrections preserve the immutable movement history through compensation.
+- Held stock cannot be allocated or dispatched.
+- Quarantine and hold are distinct concepts.
+- Expiry eligibility must be rechecked before dispatch.
+- Duplicate request IDs with identical payloads must not duplicate mutations.
+- Reusing a request ID with a changed payload must be rejected.
+- Stock mutations, related command records and mandatory audit evidence must commit consistently.
+- Concurrent hold and dispatch operations must respect the authoritative stock locking rule.
+- Pending cross-subsystem operations cannot be falsely presented as confirmed.
+- Closure and release are separate decisions.
+- Subsystem permissions and data ownership must be enforced.
+Preserve stable identifiers, expected versions, transaction boundaries, request attribution and relevant timestamps.
+
+Do not add an attractive interface at the expense of these rules.
+GATE 4 — DESIGN PATTERNS, MOBILE, UX AND BONUS FEATURES
+16. Approved design patterns
+Implement three course-aligned design patterns.
+
+The first two are the primary bonus evidence. The third provides additional defensible implementation evidence.
+Pattern 1 — Abstraction-Occurrence
+Use Product and Batch as the principal domain example where consistent with the actual course definition.
+
+Product represents shared information.
+
+Batch represents a particular occurrence with its own lot, expiry and related inventory history.
+
+Document:
+- Context.
+- Problem.
+- Forces or design considerations.
+- Solution.
+- Consequences.
+- UML representation.
+- Actual implementation classes.
+- Related test evidence.
+Pattern 2 — Delegation
+Use DispatchService and a dedicated FEFO allocation component, or an equivalent genuine delegation relationship justified by the existing implementation.
+
+DispatchService delegates the allocation responsibility rather than duplicating the logic.
+
+Demonstrate:
+- The delegating class.
+- The delegated responsibility.
+- The method call.
+- The reuse benefit.
+- How allocation behavior can be modified independently.
+- Tests covering the delegated behavior.
+Pattern 3 — Immutable
+Use a genuine immutable domain value or historical trace snapshot object.
+
+Its state must not change after construction.
+
+Use language-supported immutability or an equivalent defensible implementation.
+
+A new snapshot must be created instead of modifying the existing object's historical state.
+
+Document and test the immutability guarantee.
+
+Do not describe a mutable Eloquent model as immutable merely because ordinary users cannot edit it.
+
+If using an immutable value object, avoid mutable internal references that undermine its guarantee.
+
+Do not force Singleton or Observer into the system just to increase the pattern count.
+
+Optional Observer usage is allowed only if a genuine need exists and it does not control critical stock enforcement or mandatory audit integrity.
+
+Create a design-pattern evidence document mapping each pattern to Lecture 9, source code, UML and discussion examples.
+17. Mobile implementation
+Preserve the Flutter Android-first client in the approved Phase 1 specification.
+
+Audit the exact mandatory mobile workflows.
+
+Prioritize:
+- Login.
+- Batch lookup.
+- QR scanning.
+- Manual batch identifier entry.
+- Receiving stock.
+- Stock movement workflows.
+- Relevant reservation/dispatch confirmation.
+- Quality case lookup.
+- Follow-up acknowledgment.
+- Verified return capture.
+Implement all remaining mandatory mobile behavior specified by the SRS where feasible.
+
+Use reusable models, API services, screens and widgets.
+
+Do not duplicate backend business rules inside the mobile application.
+
+The backend remains authoritative.
+
+Clearly display:
+- Confirmed success.
+- Validation failure.
+- Authorization failure.
+- Network failure.
+- Pending or uncertain operation outcomes.
+Do not silently retry mutations with a new request ID.
+
+Provide documented Android emulator or physical-device setup.
+
+If generating an APK is supported by the environment, produce and verify it.
+
+If Flutter or Android tooling is unavailable, complete independent implementation work, document the blocker and do not claim the app was successfully built or executed.
+
+Responsive web design remains a separate bonus requirement and does not automatically replace Flutter.
+18. Approved visual identity
+Creative direction: Chain of Custody.
+
+Brand personality:
+- Industrial.
+- Precise.
+- Reliable.
+- Calm.
+- Modern.
+- Professional.
+- Information-driven.
+Primary tagline:
+
+Every batch. Every movement. Accounted for.
+
+Secondary messaging:
+
+From movement to accountability.
+
+Core color palette:
+- Deep Petrol: #102D36.
+- Teal: #258F80.
+- Signal Amber: #F4B65A.
+- Mist: #F2F5F4.
+Add accessible semantic colors for errors, warnings, success, borders and text.
+
+Typography:
+- Inter or Manrope for headings and UI where locally available or safely bundled.
+- Readable system font fallback.
+- Monospaced styling for identifiers and technical data.
+Design a simple, recognizable TraceFlow mark combining appropriate concepts such as:
+- A product package.
+- A traceable path.
+- Connected nodes.
+- Chain of custody.
+Avoid excessively complex graphics.
+
+Create editable SVG logo assets and appropriate PNG exports if required.
+
+Use consistent:
+- Spacing.
+- Typography.
+- Buttons.
+- Forms.
+- Tables.
+- Status badges.
+- Cards.
+- Navigation.
+- Empty states.
+- Error states.
+- Loading states.
+- Responsive breakpoints.
+Implement visual tokens in a central location.
+
+Avoid hardcoding styling separately on every page.
+
+Do not rely on color alone to communicate stock status.
+
+Suggested status semantics:
+- Available: teal/green.
+- Reserved: blue or another clearly distinguished neutral.
+- Near expiry: amber.
+- Pending: amber with explicit label.
+- Held: warning/danger treatment with explicit label.
+- Expired: danger treatment with explicit label.
+- Quarantine: distinct labeled status.
+19. Frontend implementation
+Use Blade, semantic HTML and Bootstrap.
+
+Design a professional SaaS-style operations workspace rather than a generic Bootstrap administration template.
+
+Provide role-appropriate navigation and clear separation between the Operations and Quality workspaces.
+
+Implement all approved functionality with usable interfaces.
+
+Include:
+- Login.
+- Operations dashboard.
+- Product and partner management.
+- Location management.
+- Inventory and batch detail.
+- Receipt and transfer workflows.
+- Dispatch management.
+- Quality dashboard.
+- Recall case detail.
+- Impact visualization.
+- Follow-up management.
+- Verified returns.
+- Closure and release.
+- Reports.
+- Audit history.
+- User administration.
+Use an appropriate combination of filters, search, pagination and status indicators.
+
+Ensure destructive or important state-changing actions have appropriate confirmation and feedback.
+
+Provide accessible labels, keyboard navigation and readable contrast.
+
+Test responsive behavior at representative mobile, tablet and desktop viewport sizes.
+
+Keep animations subtle and nonessential.
+
+Do not spend excessive time on decorative motion.
+20. Approved additional feature priorities
+Implement these where consistent with the existing requirements and only after their dependent core workflows are functional:
+
+Priority A:
+- Interactive recall impact visualization.
+- QR batch labels and scanning.
+- Expiry intelligence dashboard.
+- Printable recall report.
+- Audit timeline.
+- Reproducible demonstration dataset.
+- Hold failure and retry demonstration.
+Priority B, only if sufficient time remains:
+- Useful report exports.
+- Additional visual analytics derived from actual records.
+- Quality-of-life search and filtering improvements.
+- Additional mobile polish.
+Do not add AI, LLMs, chatbots, forecasting, blockchain or unrelated technologies.
+
+These features must support the engineering demonstration, not distract from it.
+GATE 5 — VERIFICATION, UML, DOCUMENTATION AND FINAL DELIVERY
+21. Testing strategy
+Apply Lecture 10, Lecture 11 and the practical unit-testing material.
+
+Distinguish:
+- Verification.
+- Validation.
+- Testing.
+- Debugging.
+- Error.
+- Fault.
+- Failure.
+Apply appropriate testing levels:
+- Unit testing.
+- Integration testing.
+- System testing.
+- Acceptance testing.
+Apply relevant black-box techniques:
+- Equivalence partitioning.
+- Boundary-value analysis.
+- Decision-table testing.
+- State-transition testing.
+Apply relevant white-box techniques:
+- Statement coverage.
+- Branch/decision coverage.
+- Appropriate control-flow analysis.
+Use the exact course terminology where possible.
+
+Do not pursue coverage percentages by adding meaningless tests.
+
+Prioritize business invariants and requirements.
+
+At minimum, verify:
+- Successful receipt.
+- Invalid receipt quantity.
+- Duplicate receipt command.
+- Transfer consistency.
+- Invalid transfer quantity or location.
+- FEFO allocation order.
+- Insufficient stock.
+- Reservation cancellation.
+- Dispatch eligibility.
+- Expired stock rejection.
+- Held stock rejection.
+- Unauthorized role rejection.
+- Confirmed hold.
+- Lost or uncertain hold response.
+- Idempotent hold reconciliation.
+- Concurrent hold/dispatch correctness.
+- Historical dispatch tracing.
+- Valid recipient follow-up.
+- Return lower and upper boundaries.
+- Excess return rejection.
+- Duplicate return command.
+- Quarantine correctness.
+- Rejection of unresolved case closure.
+- Closure without automatic release.
+- Explicit release.
+- Multiple active holds.
+- Audit attribution.
+- Relevant reporting accuracy.
+- Cross-subsystem access restrictions.
+Verify other existing acceptance conditions from the authoritative SRS.
+
+For performance or concurrency requirements, use the documented workload and actual environment where feasible.
+
+Do not silently downgrade the original NFR targets.
+
+Record whether each NFR was verified, not verified, failed or modified through approved change control.
+22. Manual test-case tables and recording
+Use the instructor's supplied test-case template if available.
+
+Otherwise create a clearly structured provisional template including:
+- Test ID.
+- Module.
+- Requirement ID.
+- Test objective.
+- Preconditions.
+- Test data.
+- Steps.
+- Expected result.
+- Actual result.
+- Pass/fail status.
+- Tester.
+- Execution date.
+- Evidence reference.
+Generate a manageable set of manual cases covering every assessed module.
+
+Provide actual execution evidence.
+
+Where browser or emulator automation is available, generate repeatable demonstration support and screenshots.
+
+Automated tests or automated recordings do not replace the rubric's manual execution requirement unless explicitly approved by the instructor.
+
+Prepare a recording script and checklist for the team.
+
+If direct manual recording cannot be performed in the available environment, leave the recording task marked as pending and provide the exact steps for the team.
+
+Do not generate fake screenshots, fake test results or a fabricated execution video.
+23. Final UML deliverables
+Update diagrams after implementation so they represent the actual system.
+
+Produce:
+1. General use-case diagram.
+2. Detailed Warehouse Operations use-case diagram.
+3. Detailed Quality & Recall use-case diagram.
+4. Activity diagrams for major workflows.
+5. Domain class diagrams.
+6. Implementation class diagrams explicitly demonstrating MVC.
+7. Updated System Sequence Diagrams.
+8. Updated detailed sequence diagrams.
+9. ERD and database specification.
+10. System architecture diagram.
+11. Object diagram for bonus.
+12. Communication diagram for bonus.
+13. Package diagram where useful.
+14. State machine diagrams for relevant stateful entities.
+Use the existing model inventory to avoid duplication.
+
+Distinguish domain class models from implementation class diagrams.
+
+Implementation diagrams must represent real:
+- Classes.
+- Methods.
+- Attributes.
+- Relationships.
+- Controllers.
+- Models.
+- Services.
+- Views where appropriate.
+- Dependencies.
+Check that sequence messages correspond to actual methods or documented interface operations.
+
+Ensure communication diagrams have correctly numbered interactions.
+
+Ensure object diagrams contain concrete object instances and values consistent with the class model.
+
+Ensure state transitions correspond to implemented states and business rules.
+
+Keep diagrams readable. Split large diagrams into logical views.
+
+Deliver editable sources and rendered outputs.
+
+Do not use generative images as substitutes for technically correct UML.
+24. Documentation package
+Update the existing SRS rather than replacing its academic structure with an unrelated software manual.
+
+The documentation package should include:
+- Final updated IEEE-style SRS.
+- Phase 1 correction log.
+- Requirements traceability matrix.
+- Architecture description.
+- Architectural pattern justification.
+- Design pattern evidence.
+- Database specification.
+- UML collection.
+- API/interface documentation.
+- Installation guide.
+- User guide.
+- Administrator guide where necessary.
+- Code map.
+- Test plan.
+- Test-case tables.
+- Actual test results.
+- Defect and resolution log.
+- Course coverage matrix.
+- Jira evidence.
+- GitHub evidence.
+- Discussion preparation guide.
+- Demonstration script.
+- Submission checklist.
+Reuse existing report sources.
+
+Avoid repetitive content and unnecessary document volume.
+
+Clearly distinguish proposed targets from measured results.
+
+Compile and visually inspect final report outputs.
+
+Fix unreadable diagrams, clipping, broken references, inconsistent page numbering and missing figures.
+25. Jira requirements
+Jira is explicitly mandatory.
+
+Create or update a real Jira project/board where authorized access is available.
+
+Use a Kanban workflow consistent with the existing Phase 1 methodology:
+- Backlog.
+- Ready.
+- In Progress.
+- Review.
+- Testing.
+- Done.
+Suggested epics:
+- E01 — Identity and foundation.
+- E02 — Warehouse catalog and inventory.
+- E03 — Dispatch and allocation.
+- E04 — Quality cases and holds.
+- E05 — Recall tracing and recovery.
+- E06 — Mobile and responsive interface.
+- E07 — Testing and quality assurance.
+- E08 — Academic documentation and bonus deliverables.
+Create meaningful tasks with:
+- Acceptance criteria.
+- Requirement IDs.
+- Priority.
+- Dependencies.
+- Assigned owner where confirmed.
+- Actual status.
+- Related commit or evidence when available.
+Do not fabricate historical Jira activity.
+
+If Jira access is unavailable, produce an import-ready issue CSV, board configuration guide and exact setup steps.
+
+Clearly identify actual Jira setup as pending until it is verified.
+26. GitHub requirements
+Preserve existing Git history.
+
+Use meaningful branches or incremental commits according to the existing repository conventions.
+
+Avoid rewriting history.
+
+Use meaningful commit messages tied to actual work.
+
+Provide:
+- Professional README.
+- Reproducible installation instructions.
+- Appropriate .gitignore files.
+- Safe environment variable examples.
+- Database migration/seed instructions.
+- Test execution instructions.
+- Architecture overview.
+- Documentation index.
+- Actual implementation screenshots.
+- Demonstration instructions.
+Where GitHub remote access is available, verify repository state and permitted operations before publishing.
+
+Do not expose credentials, private student information, private evaluator materials or environment secrets publicly.
+
+Do not make the repository public without authorization.
+
+Set up a lightweight CI workflow if justified and feasible, prioritizing relevant tests over deployment complexity.
+
+Capture actual GitHub evidence.
+
+Do not invent commits, pull requests, contributions or passing CI runs.
+GATE 6 — PROFESSIONAL PRINTED POSTER AND VISUAL DELIVERABLES
+27. Poster specifications
+Produce a professional university project poster.
+
+Confirmed dimensions supplied by the team:
+
+90 × 100 centimeters.
+
+Provisionally interpret this as:
+- Width: 90 cm.
+- Height: 100 cm.
+Verify official orientation and printing instructions where available.
+
+The poster must be suitable for physical printing, not merely a digital social-media graphic.
+
+Use the approved TraceFlow visual identity.
+
+Required institutional content:
+- Egyptian Chinese University official logo.
+- Faculty of Computers and Information Systems official logo, if separately provided.
+- Official university name.
+- Official faculty name.
+- Course name.
+- Course code.
+- Course instructor/professor names.
+- Dean's verified full name and appropriate academic title.
+- Official group number, if required.
+- Team member names.
+- Team member student IDs.
+Read the authoritative team details from the Phase 1 SRS and any verified subsequent corrections.
+
+The existing SRS lists seven team members. Preserve exact spelling and IDs unless a confirmed correction exists.
+
+Do not invent the dean's name, additional course professors, group number or institutional logos.
+
+Use official or team-provided logo assets.
+
+If mandatory institutional information cannot be verified, prepare the editable poster with clearly identified placeholders and mark the print-ready institutional version as pending.
+
+Do not print placeholders.
+28. Poster content requirements
+The official Phase 2 rubric requires:
+- Project overview.
+- Problem statement.
+- System architecture.
+- Technology stack.
+- Key features.
+- System screenshots.
+Include these clearly and prominently.
+
+Recommended additional content, where space permits:
+- Project objectives.
+- Warehouse Operations and Quality subsystem overview.
+- Recall impact workflow.
+- Applied architectural patterns.
+- Applied design patterns.
+- Testing and quality assurance evidence.
+- Actual measured or verified results.
+- Repository QR code, subject to access permissions.
+- Project conclusion.
+Keep text concise enough for viewers standing at a university poster display.
+
+Do not turn the poster into a dense reproduction of the SRS.
+
+Use a clear content hierarchy.
+
+Suggested composition:
+
+Top institutional header:
+- University and faculty logos.
+- University/faculty names.
+- Course and supervision details.
+Hero section:
+- TraceFlow logo and wordmark.
+- Project title.
+- Tagline.
+- Brief project overview.
+Main body:
+- Problem and proposed solution.
+- Two-subsystem architecture.
+- Receipt-to-recall workflow.
+- Main system features.
+- Actual web and mobile screenshots.
+Engineering section:
+- Technology stack.
+- MVC and layered architecture.
+- Design patterns.
+- Verified testing highlights.
+Footer:
+- Team members and IDs.
+- Dean and supervision information according to official layout requirements.
+- Repository/demo QR where appropriate.
+29. Poster production standards
+Use a clean industrial editorial design.
+
+Balance petrol, teal, amber and light backgrounds.
+
+Avoid excessive gradients, textures, decorative icons and visual noise.
+
+Use vector text, vector diagrams and vector logos where possible.
+
+Export:
+- Editable poster source.
+- Print-ready PDF with exact verified physical dimensions.
+- High-quality preview PNG.
+- Separate editable visual assets.
+For raster imagery at 300 PPI, 90 × 100 cm corresponds approximately to 10,630 × 11,811 pixels, but prefer a properly sized vector PDF instead of unnecessarily rasterizing the entire poster.
+
+Confirm printer requirements for:
+- Bleed.
+- Safe margins.
+- Color profile.
+- Paper type.
+- PDF standard.
+If the print shop's requirements are unknown, use a standard trim-size PDF with safe internal margins and document the unresolved settings rather than assuming a specific bleed or color profile.
+
+Use real application screenshots captured after implementation.
+
+Do not use AI-generated fake application screenshots.
+
+Check the final PDF visually and technically:
+- Exact physical dimensions.
+- Readable typography.
+- No overlapping text.
+- No clipped figures.
+- Correct names and IDs.
+- Correct institutional logos.
+- Correct architecture.
+- Verified screenshots.
+- Functional QR codes.
+- Appropriate margins.
+Also produce a report cover or supplementary visual identity sheet if it can be completed without delaying the mandatory deliverables.
+GATE 7 — DEMONSTRATION AND DISCUSSION READINESS
+30. Reproducible demonstration scenario
+Prepare a deterministic demonstration dataset.
+
+Use clearly labeled synthetic coursework data.
+
+Create a scenario similar to:
+1. Receive 100 units of a batch.
+2. Create and dispatch orders totaling 60 units to two destinations.
+3. Show the remaining 40 units in the warehouse.
+4. Create a quality case against the batch.
+5. Apply and confirm an authoritative hold.
+6. Demonstrate that new allocation or dispatch is blocked.
+7. Trace the 60 previously dispatched units.
+8. Show destination follow-up records.
+9. Record a valid verified return into quarantine.
+10. Attempt an invalid return and show rejection.
+11. Attempt premature closure and show rejection.
+12. Resolve the follow-up requirements.
+13. Close the case without automatically releasing the hold.
+14. Explicitly release the relevant hold where business rules permit.
+15. Show final stock, case and audit reports.
+Use exact quantities and outcomes consistent with the implemented business rules.
+
+Prepare an additional scenario showing:
+- A lost or uncertain hold response.
+- Pending/BLOCKING state.
+- Safe reconciliation using the original request ID.
+- One authoritative stock-hold effect.
+Also demonstrate one actual FEFO example involving multiple eligible batches.
+
+Provide:
+- Fast seed/reset mechanism that affects only the intended demo environment.
+- Demo account credentials suitable for local coursework use.
+- Step-by-step walkthrough.
+- Expected results.
+- Screenshots where useful.
+- Recovery instructions if a service becomes unavailable.
+Do not permit a reset mechanism to accidentally destroy unrelated databases.
+31. Discussion preparation
+Prepare a concise discussion guide covering:
+Business understanding
+- What problem does TraceFlow solve?
+- Why is the system not merely CRUD?
+- What is FEFO?
+- What is the difference between a hold and quarantine?
+- Why are Operations and Quality separate?
+- How does recall tracing work?
+Software process
+- Why was hybrid incremental Agile selected?
+- Why use Kanban?
+- Which XP practices were actually applied?
+- Why not use rigid Waterfall or claim full Scrum?
+Requirements
+- Functional versus non-functional requirements.
+- Business rules versus business processes.
+- Requirement validation.
+- Traceability.
+- Acceptance conditions.
+UML
+- Include versus extend.
+- Actor generalization.
+- Activity diagrams.
+- Domain versus implementation class diagrams.
+- Association, aggregation and composition.
+- SSD versus detailed sequence diagram.
+- Object diagrams.
+- Communication diagrams.
+- State machine diagrams.
+Architecture and design
+- MVC.
+- Layered architecture.
+- Client-server architecture.
+- Data ownership.
+- Service communication.
+- Delegation.
+- Abstraction-Occurrence.
+- Immutable pattern.
+- Maintainability and reuse.
+Implementation
+- Route-to-controller-to-service-to-model flow.
+- Database transactions.
+- Row locking.
+- FEFO implementation.
+- Idempotency.
+- Authorization.
+- API communication.
+- Hold reconciliation.
+- Mobile/backend integration.
+Testing
+- Verification versus validation.
+- Error, fault and failure.
+- Unit versus integration testing.
+- Black-box versus white-box testing.
+- Equivalence partitioning.
+- Boundary-value analysis.
+- State-transition testing.
+- Test evidence and actual defects.
+For each important answer, include:
+- A short student-friendly explanation.
+- The specific TraceFlow example.
+- Relevant file path.
+- Class/method name.
+- Supporting diagram.
+- Related test evidence.
+Prepare a live code modification exercise for the team using safe, small changes.
+
+Examples:
+- Change a validation limit.
+- Modify a status color.
+- Add a display field.
+- Change a configurable expiry warning threshold.
+- Extend a report filter.
+Include instructions for reverting the demonstration change safely.
+
+Do not prepare memorized answers that contradict the actual implementation.
+32. Team organization
+The team has seven members according to the Phase 1 SRS.
+
+Suggested ownership, subject to actual team agreements:
+- Arsany: Architecture, integration and final acceptance.
+- Philopateer: Warehouse and inventory.
+- Mina: Dispatch and allocation.
+- Kerolos: Quality and recall.
+- Reem: Frontend, responsiveness and visual consistency.
+- Shahd Mohamed: UML and SRS synchronization.
+- Shahd Ashry: Testing, Jira and evidence collection.
+Use verified full names from the authoritative roster.
+
+This is a proposed work allocation, not evidence that each member has already completed those tasks.
+
+Record actual contributions accurately.
+
+Every member should understand the complete system at discussion level.
+GATE 8 — FINAL ACCEPTANCE AND HANDOFF
+33. Final delivery structure
+Create a clearly organized final delivery directory, adapted to the existing project organization.
+
+Suggested structure:
+TraceFlow Final Delivery/
+├── 01 - Submission/
+│   ├── TraceFlow_Final_SRS.pdf
+│   ├── TraceFlow_Submission.zip
+│   └── TraceFlow_Submission_Checklist
+├── 02 - UML and Architecture/
+│   ├── Editable Sources/
+│   └── Rendered Diagrams/
+├── 03 - Testing and Evidence/
+│   ├── Test Cases/
+│   ├── Test Results/
+│   ├── Screenshots/
+│   └── Video or Recording Instructions/
+├── 04 - Poster and Identity/
+│   ├── TraceFlow_Poster_90x100cm.pdf
+│   ├── Editable Poster/
+│   └── Visual Assets/
+├── 05 - Demonstration and Discussion/
+│   ├── Demo Script
+│   ├── Discussion Guide
+│   └── Code Map
+└── 06 - Project Management/
+    ├── Jira Evidence/
+    └── GitHub Evidence/
+Adjust filenames and formats to official submission requirements.
+
+Do not duplicate enormous build artifacts unnecessarily.
+
+The submission ZIP should include the required source code, documentation and reproducibility materials.
+
+Exclude unnecessary dependency caches, private credentials, development secrets and unrelated personal files.
+
+Include the Android build artifact if required and successfully generated.
+34. Final acceptance audit
+Before declaring the project ready, perform a final independent verification.
+
+Check:
+- Official grading rubric compliance.
+- Phase 1 corrections.
+- All requirements and their statuses.
+- Working subsystem communication.
+- At least five working and tested modules.
+- Target of eight completed modules.
+- Database consistency.
+- Critical business invariants.
+- Authorization.
+- Responsive frontend.
+- Mobile implementation status.
+- Correct design pattern evidence.
+- Correct MVC implementation diagrams.
+- Accurate UML.
+- Matching SRS and implementation.
+- Actual automated test results.
+- Actual manual test execution evidence.
+- Recorded video status.
+- Jira status.
+- GitHub status.
+- Poster requirements.
+- Poster print dimensions.
+- Verified institutional information.
+- Reproducible setup.
+- Reliable demonstration.
+- Discussion readiness.
+- Safe handling of credentials.
+- Final ZIP integrity.
+Run relevant final test suites.
+
+Perform a clean or isolated setup verification where practical.
+
+Verify the delivery contents and open the generated documents.
+
+Create a final acceptance matrix with these categories:
+- Verified complete.
+- Implemented but not independently verified.
+- Partial.
+- Blocked.
+- Pending human action.
+- Deferred through approved change.
+For rubric items, include:
+
+Criterion | Marks | Status | Artifact | Verification Evidence | Remaining Action
+
+Do not guarantee bonus marks or a final grade. The examiner determines the awarded marks.
+
+Do not declare full readiness if mandatory items remain unverified.
+35. Stop conditions and delivery priorities
+The planned engineering window is approximately 48–72 hours, subject to the existing repository and environment.
+
+If delivery pressure requires prioritization, use this order:
+
+P0 — Mandatory:
+- Existing requirements and core correctness.
+- Phase 1 corrections.
+- Five or more working tested modules.
+- Updated SRS.
+- MVC implementation class diagrams.
+- Architecture.
+- Sequence diagrams and SSDs.
+- HTML/Bootstrap frontend.
+- Test-case tables.
+- Manual test execution evidence and video.
+- Jira.
+- Discussion readiness.
+P1 — Explicit bonuses:
+- At least two genuine design patterns.
+- Object and communication diagrams.
+- Professional documentation.
+- GitHub.
+- Responsive design.
+- Printed poster preparation.
+P2 — Remaining approved scope and presentation improvements:
+- Complete all eight modules.
+- Full approved mobile workflows.
+- QR.
+- Impact visualization.
+- Reports.
+- Additional usability improvements.
+This prioritization controls execution order only. It does not authorize silently removing any mandatory Phase 1 or Phase 2 requirement.
+
+If a required feature cannot be completed, report it transparently.
+
+P3 — Optional polish:
+- Nonessential motion.
+- Additional charts.
+- Extra visual materials.
+- Optional exports beyond the approved baseline.
+Do not spend time on P3 until higher-priority work is verified.
+36. Final instruction
+Begin immediately with Gate 0.
+
+Your first action must be inspecting the existing repository, authoritative Phase 1 documents, grading rubrics and relevant course materials.
+
+Establish the actual project state.
+
+Repair the baseline rather than starting from scratch.
+
+Then proceed through the engineering gates in dependency order.
+
+Do not stop after producing another conceptual plan.
+
+This blueprint is already approved.
+
+We now require actual implementation, testing, corrected documentation, UML, professional visual deliverables and final submission preparation.
+
+Use concise checkpoint reports rather than excessive conversational explanations.
+
+At each checkpoint, report:
+- Completed work.
+- Relevant changed files.
+- Actual verification results.
+- Remaining blockers.
+- Next action.
+Keep PROJECT_STATE.md current throughout execution.
+
+The final system must be something our team can:
+- Run.
+- Demonstrate.
+- Explain.
+- Justify.
+- Test.
+- Modify manually.
+- Submit confidently.
+Start the repository and academic audit now, then continue into implementation.
+2. How Codex should execute the project
+00
+Audit existing project
+Protect Phase 1 and identify actual gaps.
+01
+Repair requirements and foundation
+Correct UML, database, identity and MVC structure.
+02
+Warehouse Operations
+Catalog, inventory, allocation and dispatch.
+03
+Quality & Recall
+Holds, tracing, recovery and reporting.
+04
+Bonus and product experience
+Patterns, mobile, QR, responsive UI and identity.
+05
+Testing and documentation
+Verification, UML synchronization, Jira and GitHub.
+06
+Poster production
+90 × 100 cm, real screenshots and institutional details.
+07
+Discussion preparation
+Demo scenario, questions and live code modification.
+08
+Final delivery audit
+Verify and package everything.
+3. Target delivery schedule
+Considering your other projects, I would organize the remaining work across three days.
+Proposed engineering schedule
+Day 1
+Day 2
+Day 3
+Audit
+Foundation
+Operations
+Quality
+Mobile & UI
+Testing
+UML & docs
+Poster
+Final audit
+Proposed overlapping team workstreams, not a guaranteed Codex completion estimate.
+The important thing is that testing begins during implementation, not after all development finishes.
+
+Poster design and documentation can proceed in parallel, although final screenshots and implementation diagrams must reflect the completed system.
+4. Continuation prompts to save your usage
+You should not need to resend the master prompt. Use these shorter prompts if Codex stops between gates.
+Continue implementation
+ Copy
+Read the persistent project files, resume from the last verified checkpoint, and continue implementing without repeating completed work.Testing and bonus completion
+ Copy
+Identify outstanding rubric requirements and complete them with real evidence.Poster production
+ Copy
+Produce and inspect the institutional print-ready poster using actual system assets.Final acceptance audit
+ Copy
+Independently verify the finished system and package the final delivery.
+5. Target submission scorecard
+Deliverables completed0/15
+Listed marks covered0/18
+[ ] Corrected Phase 1 use-case model
+Required
+[ ] Updated IEEE SRS
+Required
+[ ] Updated sequence diagrams and SSDs
+1 mark
+[ ] System architecture
+1 mark
+[ ] Implementation MVC class diagram
+2 marks
+[ ] At least five working tested modules
+3 marks
+[ ] Test cases and manual execution video
+2 marks
+[ ] Discussion readiness
+3 marks
+[ ] HTML and Bootstrap frontend
+Required
+[ ] Jira project
+Required
+[ ] Two or more design patterns
+2 marks
+[ ] Documentation and additional UML
+1 mark
+[ ] GitHub usage
+1 mark
+[ ] Responsive design
+1 mark
+[ ] Professional printed poster
+1 mark
+This tracks deliverable readiness against the listed rubric items, not marks actually awarded by the examiner. The rubric's total-mark discrepancy remains unresolved.Copy current readiness checklist
+6. Remaining human responsibilities
+Codex can handle most of the technical execution, but we should assign these tasks to team members immediately so they don't become last-minute blockers.
+Task	Suggested owner	Urgency
+Verify dean's name and academic title	Any available member	High
+Confirm all professors and supervisors	Any available member	High
+Obtain official university/faculty logos	Reem	High
+Confirm 90 × 100 cm orientation	Reem	High
+Create or access actual Jira board	Shahd Ashry	High
+Confirm poster printing arrangements	Reem	Medium
+Perform and record manual tests	Testing team	After MVP
+Verify final team names and IDs	All members	Before printing
+Rehearse individual discussions	All members	After implementation
+This prevents you from becoming responsible for every administrative detail while simultaneously leading the technical implementation.
+7. Final target for TraceFlow
+8
+Functional modules
+2
+Connected subsystems
+3
+Design patterns
++6
+Explicit bonus marks targeted
+14
+UML/architecture deliverable categories
+90 × 100
+Printed poster in cm
+My recommendation is to send the master prompt now, without any further planning iterations.
+
+We have already settled the product concept, scope, stack, architecture, design patterns, academic requirements, visual identity, bonus strategy and delivery process.
+
+The remaining uncertainty is the actual repository condition, which Codex must establish through Gate 0. I have not independently inspected your local repository, and the dean's identity, complete supervision details and official poster orientation remain unverified.
+
+The next meaningful step is engineering execution, not another conceptual discussion.

@@ -1,0 +1,59 @@
+\section{Other Nonfunctional Requirements}
+\subsection{Performance Requirements}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\begin{longtable}{>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.79\linewidth}}
+\toprule\rowcolor{mint}\textbf{ID} & \textbf{Specified target and verification condition}\\\midrule
+\endfirsthead
+\toprule\rowcolor{mint}\textbf{ID} & \textbf{Specified target and verification condition}\\\midrule
+\endhead\bottomrule\endfoot
+\hypertarget{NFR-01}{}NFR-01 & \hypertarget{AC-31}{}\textbf{AC-31}. With 5,000 movements, 500 batches and 20 concurrent users on a documented test setup, p95 of 100 stock/\allowbreak{}trace reads shall be <=2 seconds; record raw timings.\\
+\end{longtable}\endgroup
+\subsection{Safety Requirements}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\begin{longtable}{>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.79\linewidth}}
+\toprule\rowcolor{mint}\textbf{ID} & \textbf{Specified target and verification condition}\\\midrule
+\endfirsthead
+\toprule\rowcolor{mint}\textbf{ID} & \textbf{Specified target and verification condition}\\\midrule
+\endhead\bottomrule\endfoot
+\hypertarget{NFR-02}{}NFR-02 & \hypertarget{AC-32}{}\textbf{AC-32}. Every hold-versus-dispatch race shall yield one serialized order: dispatch committed before the hold, or dispatch rejected after it. No dispatch may commit after a conflicting active hold.\\
+\hypertarget{NFR-04}{}NFR-04 & \hypertarget{AC-34}{}\textbf{AC-34}. Injected failure during receipt/\allowbreak{}reservation/\allowbreak{}dispatch/\allowbreak{}hold/\allowbreak{}return shall leave positions, movements, allocations, hold state and audit mutually consistent.\\
+\hypertarget{NFR-09}{}NFR-09 & \hypertarget{AC-39}{}\textbf{AC-39}. When Operations is unavailable, Quality shall retain BLOCKING/\allowbreak{}retry state and shall not mark a hold active; previously committed Operations holds shall continue to block dispatch.\\
+\end{longtable}\endgroup
+\subsection{Security Requirements}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\begin{longtable}{>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.79\linewidth}}
+\toprule\rowcolor{mint}\textbf{ID} & \textbf{Specified target and verification condition}\\\midrule
+\endfirsthead
+\toprule\rowcolor{mint}\textbf{ID} & \textbf{Specified target and verification condition}\\\midrule
+\endhead\bottomrule\endfoot
+\hypertarget{NFR-03}{}NFR-03 & \hypertarget{AC-33}{}\textbf{AC-33}. All role-denial and service-identity negative cases shall reject without protected payloads or business mutation; test direct API calls. Passwords use framework salted hashes; deployed traffic uses HTTPS.\\
+\end{longtable}\endgroup
+\subsection{Software Quality Attributes}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\begin{longtable}{>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.79\linewidth}}
+\toprule\rowcolor{mint}\textbf{ID} & \textbf{Specified target and verification condition}\\\midrule
+\endfirsthead
+\toprule\rowcolor{mint}\textbf{ID} & \textbf{Specified target and verification condition}\\\midrule
+\endhead\bottomrule\endfoot
+\hypertarget{NFR-05}{}NFR-05 & \hypertarget{AC-35}{}\textbf{AC-35}. After 20 repeated identical commands and a simulated lost response, exactly one business effect shall exist; restore a seeded backup to a clean instance within 30 minutes.\\
+\hypertarget{NFR-06}{}NFR-06 & \hypertarget{AC-36}{}\textbf{AC-36}. After five minutes of introduction, at least four of five representative operators shall complete a seeded receipt and locate its batch without assistance within three minutes.\\
+\hypertarget{NFR-07}{}NFR-07 & \hypertarget{AC-37}{}\textbf{AC-37}. Both backend apps shall pass the same versioned hold/\allowbreak{}trace/\allowbreak{}return contract examples, including timeout, duplicate and malformed responses; incompatibility shall produce an explicit failure.\\
+\hypertarget{NFR-08}{}NFR-08 & \hypertarget{AC-38}{}\textbf{AC-38}. Specified web functions shall work at 1366x768 and 390x844 in documented Chrome/\allowbreak{}Edge versions; the mobile receipt/\allowbreak{}lookup flow shall run on a documented Android device/\allowbreak{}emulator.\\
+\end{longtable}\endgroup
+Safety constraints describe software behavior, not a safety certification. Operators decide holds and verify physical returns. The application must not infer product safety from a closed case or a green dashboard. Targets above are the specified prototype acceptance thresholds; measurements will be recorded during implementation verification.
+\subsection{Business Rules}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\begin{longtable}{>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.79\linewidth}}
+\toprule\rowcolor{mint}\textbf{Rule} & \textbf{Constraint}\\\midrule
+\endfirsthead
+\toprule\rowcolor{mint}\textbf{Rule} & \textbf{Constraint}\\\midrule
+\endhead\bottomrule\endfoot
+\hypertarget{BR-01}{}BR-01 & One organization, one warehouse and multiple locations; one stock unit per product; all quantities are positive integers at input.\\
+\hypertarget{BR-02}{}BR-02 & Batch identity is the unique combination of product, supplier and supplier lot label. Conflicting expiry for that identity requires correction review, not a duplicate batch.\\
+\hypertarget{BR-03}{}BR-03 & Available = eligible on-hand minus active eligible reservations. A held/\allowbreak{}expired batch or QUARANTINE location contributes zero eligible stock; do not subtract held stock a second time.\\
+\hypertarget{BR-04}{}BR-04 & FEFO selects expiry ascending, then receipt time and batch ID; stock must satisfy the planned dispatch date, which cannot precede today at reservation. No partial reservation in the initial release.\\
+\hypertarget{BR-05}{}BR-05 & A batch is expired when Cairo business date is later than expiry\_date. Expiry-day dispatch is permitted by the academic prototype policy. A real deployment must adopt the distributor's validated withdrawal policy.\\
+\hypertarget{BR-06}{}BR-06 & Operations owns stock and hold enforcement. Quality owns cases/\allowbreak{}follow-up and never writes Operations tables directly. Every stock write uses Operations services.\\
+\hypertarget{BR-07}{}BR-07 & Hold effect begins at Operations commit, not case creation. Hold and dispatch share the batch lock. A dispatch that won the lock before the hold remains traceable.\\
+\hypertarget{BR-08}{}BR-08 & Applying a hold releases active allocations on its batch and returns affected requests to NEW; all still-reserved lines of each affected request are released to avoid partial commitments.\\
+\hypertarget{BR-09}{}BR-09 & Multiple case holds may exist on one batch. Release removes only the named case hold; eligibility requires no other active holds and valid expiry/\allowbreak{}location.\\
+\hypertarget{BR-10}{}BR-10 & Posted movements are immutable. Corrections are reasoned, linked compensations; stock cannot be negative or below active reservations. No direct dispatch reversal substitutes for a return.\\
+\hypertarget{BR-11}{}BR-11 & Returns reference an actually dispatched allocation and cannot exceed shipped less previous returns; all returns enter QUARANTINE and are not automatically saleable.\\
+\hypertarget{BR-12}{}BR-12 & Case closure means coordination is resolved, not that every unit was recovered or that stock is safe. Closing does not release inventory; release requires a separate authorized decision.\\
+\hypertarget{BR-13}{}BR-13 & Operations and Quality users can have multiple roles, but a normal operator cannot release quality holds or change account privileges. At least one administrator remains active.\\
+\end{longtable}\endgroup

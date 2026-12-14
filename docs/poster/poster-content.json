@@ -1,0 +1,43 @@
+{
+  "project": "TraceFlow",
+  "subtitle": "Batch Inventory & Recall Coordination",
+  "tagline": "Every batch. Every movement. Accounted for.",
+  "width_cm": 90,
+  "height_cm": 100,
+  "dean": "Prof. Soha Safwat",
+  "instructor": "Dr. Heba Hamdy",
+  "university": "Egyptian Chinese University",
+  "faculty": "Faculty of Computers and Information Systems",
+  "course": "Software Engineering I",
+  "course_code": "CSC3201",
+  "team": [
+    {
+      "name": "Arsany Osama Armia Kamel Abskheron",
+      "student_id": "692400311"
+    },
+    {
+      "name": "Philopateer Magdy Kamel Aziz Attia",
+      "student_id": "692400794"
+    },
+    {
+      "name": "Mina Emad Selim Bastorous Hanna",
+      "student_id": "692400686"
+    },
+    {
+      "name": "Kerolos Waheed Magdy Faheem",
+      "student_id": "692400161"
+    },
+    {
+      "name": "Reem Hany Nigma",
+      "student_id": "692400399"
+    },
+    {
+      "name": "Shahd Mohamed Galal",
+      "student_id": "692400483"
+    },
+    {
+      "name": "Shahd Ashry Saber",
+      "student_id": "692400460"
+    }
+  ]
+}

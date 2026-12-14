@@ -1,0 +1,132 @@
+[
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/cases",
+    "name": null,
+    "action": "App\\Http\\Controllers\\CaseController@index",
+    "middleware": [
+      "api",
+      "identity",
+      "role:quality"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/cases",
+    "name": null,
+    "action": "App\\Http\\Controllers\\CaseController@store",
+    "middleware": [
+      "api",
+      "identity",
+      "role:quality"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/cases/{id}",
+    "name": null,
+    "action": "App\\Http\\Controllers\\CaseController@show",
+    "middleware": [
+      "api",
+      "identity",
+      "role:quality"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/cases/{id}/close",
+    "name": null,
+    "action": "App\\Http\\Controllers\\CaseController@close",
+    "middleware": [
+      "api",
+      "identity",
+      "role:quality"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/cases/{id}/confirm",
+    "name": null,
+    "action": "App\\Http\\Controllers\\CaseController@confirm",
+    "middleware": [
+      "api",
+      "identity",
+      "role:quality"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/cases/{id}/followup",
+    "name": null,
+    "action": "App\\Http\\Controllers\\CaseController@followup",
+    "middleware": [
+      "api",
+      "identity",
+      "role:quality"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/cases/{id}/impact",
+    "name": null,
+    "action": "App\\Http\\Controllers\\CaseController@impact",
+    "middleware": [
+      "api",
+      "identity",
+      "role:quality"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/cases/{id}/release",
+    "name": null,
+    "action": "App\\Http\\Controllers\\CaseController@release",
+    "middleware": [
+      "api",
+      "identity",
+      "role:quality"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/cases/{id}/returned",
+    "name": null,
+    "action": "App\\Http\\Controllers\\CaseController@returned",
+    "middleware": [
+      "api",
+      "identity",
+      "role:quality"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/identity/me",
+    "name": null,
+    "action": "Closure",
+    "middleware": [
+      "api",
+      "identity",
+      "role:quality"
+    ],
+    "path": "routes/api.php:8"
+  }
+]

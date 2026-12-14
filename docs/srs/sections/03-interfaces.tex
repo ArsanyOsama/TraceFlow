@@ -1,0 +1,34 @@
+\section{External Interface Requirements}
+\subsection{User Interfaces}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}}
+\toprule\rowcolor{mint}\textbf{Workspace /\allowbreak{} page} & \textbf{Website} & \textbf{Mobile app}\\\midrule
+\endfirsthead
+\toprule\rowcolor{mint}\textbf{Workspace /\allowbreak{} page} & \textbf{Website} & \textbf{Mobile app}\\\midrule
+\endhead\bottomrule\endfoot
+Login/\allowbreak{}account & Both workspaces use central identity; separate web sessions permitted & One identity credential; protected device storage\\
+Operations dashboard/\allowbreak{}catalog & Stock, expiry, products, partners, locations, admin & Stock lookup and batch detail\\
+Receipt/\allowbreak{}movements & Receipt history, transfers, corrections & Scan/\allowbreak{}manual receipt; transfer; result/\allowbreak{}retry display\\
+Outbound requests & Create/\allowbreak{}reserve/\allowbreak{}cancel/\allowbreak{}dispatch, allocations and hold feedback & Pick/\allowbreak{}confirm dispatch for permitted requests\\
+Quality case workspace & Case list/\allowbreak{}detail, BLOCKING state, trace, recipient follow-up & Case lookup, recipient acknowledgment and return capture\\
+Return/\allowbreak{}close/\allowbreak{}release & Explicit reasoned actions and pending confirmation & Verified return entry; final release/\allowbreak{}closure on web\\
+Reports/\allowbreak{}audit & Printable, filtered stock/\allowbreak{}case reports and audit & Relevant detail/\allowbreak{}status; no administration required\\
+\end{longtable}\endgroup
+
+Every mutating screen displays validation, uncertain-network outcome and confirmed result separately. A pending hold uses amber, confirmed held stock uses a labeled warning, and available stock uses teal; text/icon labels supplement color. Scans identify an internal batch ID, not proof of product authenticity. UI-01 gives compact wireframes.
+\subsection{Hardware Interfaces}
+Android camera scans printed internal QR labels; manual entry is mandatory fallback. Normal keyboards/touch input and a browser print dialog support the website. No sensor, conveyor controller or safety-critical actuator is connected.
+\subsection{Software Interfaces}
+Operations exposes identity login/introspection, catalog/stock, receipt, transfer, reserve/dispatch, hold-status/apply/release, trace and verified-return endpoints. Quality exposes case/follow-up/closure/report endpoints. Mobile calls the appropriate owning API; it does not query either schema. Quality uses an authenticated Operations introspection endpoint for opaque-token role validation; this endpoint must be implemented, not assumed to be a built-in Sanctum feature. Web adapters retain tokens server-side in protected sessions; no browser local-storage token requirement. Both apps have separate session cookies and CSRF protection.
+\subsection{Communications Interfaces}
+Versioned routes use /api/v1 in each owning application and successful responses identify X-TraceFlow-Contract: 1. Legacy /api routes remain compatible. Quality validates version and response shape; malformed or incompatible success responses produce 503 without assuming a business outcome. Deployed communication uses HTTPS/JSON with stable UUIDs, UTC instant strings, integer quantities, expiry YYYY-MM-DD, acting identity, expected version and request ID. Internal commands also require scoped service authentication; a user-supplied quality role alone cannot impersonate a subsystem. Responses: 200/201 success; 401 unauthenticated; 403 denied; 409 version/key/state conflict; 422 invalid input; 503 upstream unavailable. A Quality timeout is not a successful hold.
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\begin{longtable}{>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.63\linewidth}}
+\toprule\rowcolor{mint}\textbf{Contract} & \textbf{Minimum request /\allowbreak{} successful response}\\\midrule
+\endfirsthead
+\toprule\rowcolor{mint}\textbf{Contract} & \textbf{Minimum request /\allowbreak{} successful response}\\\midrule
+\endhead\bottomrule\endfoot
+POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}holds & case\_id, batch\_id, reason, request\_id, authenticated actor; effective\_at, id, status, affected request IDs. The same ID/\allowbreak{}payload replays the stored result.\\
+GET /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}holds/\allowbreak{}\{case\} & Confirmed active/\allowbreak{}released state and effective time; used after an uncertain response.\\
+GET /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}trace/\allowbreak{}\{batch\} & as\_of effective hold time; shipped allocations/\allowbreak{}destinations up to cutoff, plus separately labeled current stock.\\
+POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}returns & case\_id, shipped allocation\_id, location\_id, qty, request\_id; committed movement and cumulative verified-return quantity.\\
+POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}holds/\allowbreak{}\{case\}/\allowbreak{}release & reason, request\_id, authenticated actor; release confirmation for only that case hold.\\
+\end{longtable}\endgroup

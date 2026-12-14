@@ -1,0 +1,23 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+skinparam usecaseBackgroundColor #E2F3ED
+skinparam usecaseBorderColor #258F80
+skinparam packageBorderColor #102D36
+object "controller:InventoryController" as C
+object "receipt:ReceiptService" as R
+object "command:StockCommand" as B
+object "db:PostgreSQL" as D
+C --> R : 1: receive(validated,actor)
+R --> B : 1.1: execute("receive",data,actor,work)
+B --> D : 1.1.1: begin + advisory/batch locks
+B --> D : 1.1.2: read existing receipt
+B --> R : 1.1.3: execute work closure [new command]
+R --> D : 1.1.3.1: create/validate batch + update position
+R --> D : 1.1.3.2: insert immutable movement
+B --> D : 1.1.4: insert command + audit; commit
+@enduml

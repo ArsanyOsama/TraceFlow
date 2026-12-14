@@ -1,0 +1,6 @@
+{
+  "files_reviewed": 407,
+  "credential_or_cache_findings": [],
+  "scope": "Staged names plus private-key/GitHub/OpenAI credential patterns and populated example APP_KEY; local demo passwords intentional. Not a comprehensive security audit.",
+  "destination": "Private ArsanyOsama/TraceFlow"
+}

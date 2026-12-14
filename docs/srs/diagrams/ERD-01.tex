@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,text=ink,>=Stealth,
+box/.style={draw=teal!85!ink,fill=mint,rounded corners=2pt,text width=3cm,minimum height=.8cm,align=center},
+act/.style={draw=teal!85!ink,fill=mint,rounded corners=5pt,text width=3.3cm,minimum height=.7cm,align=center},
+decision/.style={draw=amber!80!ink,fill=sand,diamond,aspect=2.6,text width=2cm,inner sep=1pt,align=center},
+uc/.style={draw=teal,fill=mint,ellipse,text width=3.5cm,minimum height=.8cm,align=center},
+arr/.style={->,draw=ink,thick},ret/.style={->,draw=slate,dashed},assoc/.style={draw=ink},
+lab/.style={font=\scriptsize,fill=white,inner sep=1pt,align=center},
+note/.style={draw=slate,fill=paper,text width=5cm,inner sep=4pt,align=left}]
+\node[draw=teal,fill=paper,text width=4.5cm,align=left,inner sep=4pt](pr)at(2.6,7.9){\textbf{products}\\PK id; UQ sku};
+\node[draw=teal,fill=paper,text width=4.5cm,align=left,inner sep=4pt](ba)at(9.2,7.9){\textbf{batches}\\PK id; FK product/supplier\\UQ product+supplier+lot};
+\node[draw=teal,fill=paper,text width=4.5cm,align=left,inner sep=4pt](pa)at(16,7.9){\textbf{partners}\\PK id; supplier/destination role};
+\node[draw=teal,fill=paper,text width=4.5cm,align=left,inner sep=4pt](lo)at(2.6,4.7){\textbf{locations}\\PK id; UQ code; kind};
+\node[draw=teal,fill=paper,text width=4.5cm,align=left,inner sep=4pt](po)at(9.2,4.7){\textbf{positions}\\PK/FK batch+location\\on\_hand; version};
+\node[draw=teal,fill=paper,text width=4.5cm,align=left,inner sep=4pt](ho)at(16,4.7){\textbf{holds}\\PK external case\_id; FK batch\\active; applied/released times};
+\node[draw=teal,fill=paper,text width=4.5cm,align=left,inner sep=4pt](di)at(2.6,1.6){\textbf{dispatches}\\PK id; FK product/destination\\state; quantity; version};
+\node[draw=teal,fill=paper,text width=4.5cm,align=left,inner sep=4pt](al)at(9.2,1.6){\textbf{allocations}\\PK id; FK dispatch/batch/location\\quantity; reservation/shipping state};
+\node[draw=teal,fill=paper,text width=4.5cm,align=left,inner sep=4pt](mo)at(16,1.6){\textbf{movements}\\PK id; FK batch/from/to/allocation\\kind; quantity; compensation ref};
+
+\draw[assoc](pr)--node[lab,above]{1 / 0..*}(ba);\draw[assoc](pa)--node[lab,above]{1 / 0..*}(ba);
+\draw[assoc](ba)--node[lab,right]{1 / 0..*}(po);\draw[assoc](lo)--node[lab,above]{1 / 0..*}(po);
+\draw[assoc](ba.south)--(9.2,6.4)--(16,6.4)--(ho.north);\node[lab]at(13.1,6.4){1 batch / many holds};
+\draw[assoc](di)--node[lab,above]{1 / 0..*}(al);\draw[assoc](al)--node[lab,above]{0..1 / 0..*}(mo);
+\node[note,text width=17cm]at(9,-.2){Every allocation has one batch/location; every movement one batch and kind-dependent optional endpoints. Dispatch also references one product and destination. ops.commands (request PK) and ops.audit are supporting records; identity.users is the account source. All 12 O/identity tables are specified in Section 6.};
+
+\end{tikzpicture}

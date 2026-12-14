@@ -1,0 +1,539 @@
+{
+  "functional": [
+    [
+      "FR-01",
+      "I",
+      "Authenticate an active user with email/password; provide verified identity and role claims to authorized subsystem requests.",
+      "U1",
+      "A1"
+    ],
+    [
+      "FR-02",
+      "I",
+      "Invalidate the current credential on logout; deny further protected access with that credential.",
+      "U1",
+      "A2"
+    ],
+    [
+      "FR-03",
+      "I",
+      "Allow an administrator to create an account with unique normalized email and a temporary password requiring replacement.",
+      "U1",
+      "A3"
+    ],
+    [
+      "FR-04",
+      "I",
+      "Allow an administrator to update account roles/activation while retaining at least one active administrator.",
+      "U1",
+      "A4"
+    ],
+    [
+      "FR-05",
+      "O",
+      "Allow a warehouse manager to maintain a product with unique SKU and one defined integer stock unit.",
+      "U1",
+      "A5"
+    ],
+    [
+      "FR-06",
+      "O",
+      "Allow a warehouse manager to maintain supplier/destination partner records with a declared partner role.",
+      "U1",
+      "A6"
+    ],
+    [
+      "FR-07",
+      "O",
+      "Allow a warehouse manager to maintain named NORMAL/QUARANTINE storage locations.",
+      "U1",
+      "A7"
+    ],
+    [
+      "FR-08",
+      "O",
+      "Post a positive receipt into a location, identifying product, supplier lot, expiry and quantity; create the batch/position/movement atomically.",
+      "U2",
+      "A8"
+    ],
+    [
+      "FR-09",
+      "O",
+      "Transfer available quantity between distinct locations in one atomic, attributable movement without changing warehouse total on-hand.",
+      "U3",
+      "A9"
+    ],
+    [
+      "FR-10",
+      "O",
+      "Show current on-hand, reserved and available quantities by product, batch and location with eligibility indicators.",
+      "U8",
+      "A10"
+    ],
+    [
+      "FR-11",
+      "O",
+      "Reserve the full requested quantity using eligible stock in FEFO order; reject insufficient availability without a partial reservation.",
+      "U4",
+      "A11"
+    ],
+    [
+      "FR-12",
+      "O",
+      "Cancel an undispatched request and release all its active allocations atomically.",
+      "U4",
+      "A12"
+    ],
+    [
+      "FR-13",
+      "O",
+      "Dispatch a reserved request only after rechecking hold, expiry and allocations; persist outbound movements and destination references atomically.",
+      "U4",
+      "A13"
+    ],
+    [
+      "FR-14",
+      "O",
+      "Correct a posted receipt/transfer using a linked compensating movement and reason, rejecting corrections that break stock/reservation invariants.",
+      "U3",
+      "A14"
+    ],
+    [
+      "FR-15",
+      "O/Q",
+      "Deduplicate mutating commands by request ID and payload hash, returning the original result for an identical retry and rejecting changed-payload reuse.",
+      "U2/U5",
+      "A15"
+    ],
+    [
+      "FR-16",
+      "Q",
+      "Allow a quality officer to create a case for one validated batch with a nonempty reason.",
+      "U5",
+      "A16"
+    ],
+    [
+      "FR-17",
+      "Q/O",
+      "Activate a case only after Operations confirms its case-specific hold has committed; release affected reservations and block subsequent allocations/dispatch.",
+      "U5",
+      "A17"
+    ],
+    [
+      "FR-18",
+      "Q",
+      "Keep an unconfirmed block in BLOCKING and retry/query Operations using the same command identity, without falsely reporting protected stock.",
+      "U5",
+      "A18"
+    ],
+    [
+      "FR-19",
+      "Q/O",
+      "Retrieve current on-hand and historical dispatched allocations up to the effective hold time, labeling snapshot time and destination quantities.",
+      "U6",
+      "A19"
+    ],
+    [
+      "FR-20",
+      "Q",
+      "Record recipient follow-up state and attributable resolution evidence for each affected dispatched allocation.",
+      "U6",
+      "A20"
+    ],
+    [
+      "FR-21",
+      "Q/O",
+      "Record verified returns through Operations against a dispatched allocation, bounded by shipped-minus-returned quantity and received into QUARANTINE.",
+      "U7",
+      "A21"
+    ],
+    [
+      "FR-22",
+      "Q",
+      "Close an active case only when every follow-up is resolved and a closure reason is recorded; closure shall not automatically release a hold.",
+      "U7",
+      "A22"
+    ],
+    [
+      "FR-23",
+      "Q/O",
+      "Release only the requesting case hold after an explicit quality decision/reason and Operations acknowledgment; other active holds shall remain effective.",
+      "U7",
+      "A23"
+    ],
+    [
+      "FR-24",
+      "O",
+      "Generate authorized stock/expiry reports with filters, quantity definitions and generation time.",
+      "U8",
+      "A24"
+    ],
+    [
+      "FR-25",
+      "Q",
+      "Generate a case report distinguishing affected dispatches, verified returns, follow-up resolution and current held inventory.",
+      "U8",
+      "A25"
+    ],
+    [
+      "FR-26",
+      "O/Q",
+      "Record actor, action, subject, time, request ID and result for successful domain mutations; prohibit ordinary-user audit editing.",
+      "U2/U5",
+      "A26"
+    ],
+    [
+      "FR-27",
+      "O",
+      "Resolve a scanned internal batch QR identifier on mobile, showing authorized batch details and permitting manual identifier entry.",
+      "U2/U8",
+      "A27"
+    ],
+    [
+      "FR-28",
+      "I/O/Q",
+      "Enforce active role authorization at every user endpoint and independently verify service identity for cross-subsystem commands.",
+      "All",
+      "A28"
+    ],
+    [
+      "FR-29",
+      "O",
+      "Serialize hold, reserve, transfer and dispatch eligibility decisions on the same batch lock; reject stale expected versions.",
+      "U4/U5",
+      "A29"
+    ],
+    [
+      "FR-30",
+      "O/Q",
+      "Expose stable batch, request, allocation and case IDs through authenticated interfaces so web/mobile retrieve consistent committed results.",
+      "All",
+      "A30"
+    ]
+  ],
+  "nonfunctional": [
+    [
+      "NFR-01",
+      "Performance",
+      "With 5,000 movements, 500 batches and 20 concurrent users on a documented test setup, p95 of 100 stock/trace reads shall be <=2 seconds; record raw timings.",
+      "AC-31"
+    ],
+    [
+      "NFR-02",
+      "Safety/integrity",
+      "Every hold-versus-dispatch race shall yield one serialized order: dispatch committed before the hold, or dispatch rejected after it. No dispatch may commit after a conflicting active hold.",
+      "AC-32"
+    ],
+    [
+      "NFR-03",
+      "Security",
+      "All role-denial and service-identity negative cases shall reject without protected payloads or business mutation; test direct API calls. Passwords use framework salted hashes; deployed traffic uses HTTPS.",
+      "AC-33"
+    ],
+    [
+      "NFR-04",
+      "Atomicity",
+      "Injected failure during receipt/reservation/dispatch/hold/return shall leave positions, movements, allocations, hold state and audit mutually consistent.",
+      "AC-34"
+    ],
+    [
+      "NFR-05",
+      "Recoverability",
+      "After 20 repeated identical commands and a simulated lost response, exactly one business effect shall exist; restore a seeded backup to a clean instance within 30 minutes.",
+      "AC-35"
+    ],
+    [
+      "NFR-06",
+      "Usability",
+      "After five minutes of introduction, at least four of five representative operators shall complete a seeded receipt and locate its batch without assistance within three minutes.",
+      "AC-36"
+    ],
+    [
+      "NFR-07",
+      "Interoperability",
+      "Both backend apps shall pass the same versioned hold/trace/return contract examples, including timeout, duplicate and malformed responses; incompatibility shall produce an explicit failure.",
+      "AC-37"
+    ],
+    [
+      "NFR-08",
+      "Compatibility",
+      "Specified web functions shall work at 1366x768 and 390x844 in documented Chrome/Edge versions; the mobile receipt/lookup flow shall run on a documented Android device/emulator.",
+      "AC-38"
+    ],
+    [
+      "NFR-09",
+      "Availability behavior",
+      "When Operations is unavailable, Quality shall retain BLOCKING/retry state and shall not mark a hold active; previously committed Operations holds shall continue to block dispatch.",
+      "AC-39"
+    ]
+  ],
+  "rules": [
+    [
+      "BR-01",
+      "One organization, one warehouse and multiple locations; one stock unit per product; all quantities are positive integers at input."
+    ],
+    [
+      "BR-02",
+      "Batch identity is the unique combination of product, supplier and supplier lot label. Conflicting expiry for that identity requires correction review, not a duplicate batch."
+    ],
+    [
+      "BR-03",
+      "Available = eligible on-hand minus active eligible reservations. A held/expired batch or QUARANTINE location contributes zero eligible stock; do not subtract held stock a second time."
+    ],
+    [
+      "BR-04",
+      "FEFO selects expiry ascending, then receipt time and batch ID; stock must satisfy the planned dispatch date, which cannot precede today at reservation. No partial reservation in the initial release."
+    ],
+    [
+      "BR-05",
+      "A batch is expired when Cairo business date is later than expiry_date. Expiry-day dispatch is permitted in this baseline; stakeholders must validate this policy."
+    ],
+    [
+      "BR-06",
+      "Operations owns stock and hold enforcement. Quality owns cases/follow-up and never writes Operations tables directly. Every stock write uses Operations services."
+    ],
+    [
+      "BR-07",
+      "Hold effect begins at Operations commit, not case creation. Hold and dispatch share the batch lock. A dispatch that won the lock before the hold remains traceable."
+    ],
+    [
+      "BR-08",
+      "Applying a hold releases active allocations on its batch and returns affected requests to NEW; all still-reserved lines of each affected request are released to avoid partial commitments."
+    ],
+    [
+      "BR-09",
+      "Multiple case holds may exist on one batch. Release removes only the named case hold; eligibility requires no other active holds and valid expiry/location."
+    ],
+    [
+      "BR-10",
+      "Posted movements are immutable. Corrections are reasoned, linked compensations; stock cannot be negative or below active reservations. No direct dispatch reversal substitutes for a return."
+    ],
+    [
+      "BR-11",
+      "Returns reference an actually dispatched allocation and cannot exceed shipped less previous returns; all returns enter QUARANTINE and are not automatically saleable."
+    ],
+    [
+      "BR-12",
+      "Case closure means coordination is resolved, not that every unit was recovered or that stock is safe. Closing does not release inventory; release requires a separate authorized decision."
+    ],
+    [
+      "BR-13",
+      "Operations and Quality users can have multiple roles, but a normal operator cannot release quality holds or change account privileges. At least one administrator remains active."
+    ]
+  ],
+  "usecases": [
+    [
+      "UC-01",
+      "Access and maintain setup",
+      "Admin; warehouse manager; any account holder",
+      "Valid identity; admin required for accounts, manager for catalog.",
+      "User selects login/setup action. Verify identity/role; validate unique fields and role constraints; save permitted change and return updated view. Logout invalidates the current credential.",
+      "Invalid/inactive credentials, duplicate SKU/email or last-admin removal: reject without business change.",
+      "Authorized session or validated setup record; identity retained on deactivation.",
+      "FR-01--07/28",
+      "UCD-01"
+    ],
+    [
+      "UC-02",
+      "Receive and identify batch stock",
+      "Warehouse operator",
+      "Active operator; product/supplier/location exist; fresh request ID.",
+      "Scan or enter batch details, expiry and quantity. Operations validates batch identity and location; atomically writes batch/position/receipt movement/audit; returns stable IDs and version.",
+      "Conflicting expiry, invalid quantity or storage failure: no receipt. Identical retry returns original receipt; changed payload/key is rejected.",
+      "One positive receipt and matching position/ledger effect, or no effect on rejection.",
+      "FR-08/15/26/27",
+      "AD-01; SSD-01; SD-01"
+    ],
+    [
+      "UC-03",
+      "Transfer or correct stock",
+      "Operator transfers; manager corrects",
+      "Known batch/positions; unreserved available quantity; correction reason where required.",
+      "Select source/destination or referenced receipt/transfer. Operations locks batch/positions, validates eligibility and sufficient unreserved stock, posts transfer/compensation and audit, then returns balances.",
+      "Same source/target, negative consequence, stale version or unsupported correction: reject.",
+      "Movement retained; transfer preserves total on-hand; compensation links original.",
+      "FR-09/14/26/29",
+      "CD-01; ERD-01"
+    ],
+    [
+      "UC-04",
+      "Reserve and dispatch an outbound request",
+      "Warehouse operator/manager",
+      "Destination/product/requested quantity exist; manager/operator authorized.",
+      "Submit request. Operations locks candidate batches in deterministic order, allocates the full quantity by FEFO and confirms RESERVED. At dispatch, recheck eligibility under the same batch locks; atomically ship allocations, post outbound movements and mark DISPATCHED.",
+      "Insufficient stock: no reservation. Cancel before dispatch: release allocations. New hold/expiry/stale version: dispatch fails; refresh and re-reserve as appropriate.",
+      "One conserved stock reduction and auditable destination trace, or no partial dispatch.",
+      "FR-11--13/29",
+      "AD-01; SSD-01; SD-01; STATE-01"
+    ],
+    [
+      "UC-05",
+      "Create and enforce a batch hold",
+      "Quality officer; Operations service",
+      "Authorized quality officer; validated batch; case/request IDs generated.",
+      "Create case/reason; set BLOCKING. Quality sends authenticated applyHold(case,batch,requestId). Operations serializes with stock actions, records hold, releases affected reservations and commits. Quality marks ACTIVE only after acknowledgment or successful status reconciliation.",
+      "Timeout/unavailable Operations: retain BLOCKING and retry same command; never show ACTIVE merely because request was sent. Duplicate command creates no second hold.",
+      "Committed hold prevents subsequent dispatch; case reflects confirmed state or explicit pending state.",
+      "FR-16--18/26/28/29",
+      "AD-02; SSD-02; SD-02"
+    ],
+    [
+      "UC-06",
+      "Trace impact and coordinate recipients",
+      "Quality officer",
+      "Case ACTIVE; effective hold time available.",
+      "Query Operations trace as of hold time; display current on-hand separately. Create one follow-up per affected shipped allocation/destination. Record contact, acknowledgment and resolution evidence.",
+      "Unreachable trace endpoint: preserve case and show retry. Unknown recipient quantity is not treated as recovered. Repeated import does not duplicate follow-ups.",
+      "Historical impact snapshot and attributable coordination records.",
+      "FR-19/20",
+      "AD-02; SSD-02; ERD-02"
+    ],
+    [
+      "UC-07",
+      "Verify returns, close case or release hold",
+      "Quality officer; Operations service",
+      "Active case/follow-up; shipped allocation exists for return; explicit reason for closure/release.",
+      "For a verified return, Quality sends an idempotent Operations command; Operations validates remaining returnable quantity and posts QUARANTINE receipt. Resolve follow-ups with evidence; close only when all resolved. A separate release command removes only this case hold after Operations acknowledgment.",
+      "Excess return or duplicate payload conflict: reject. Unconfirmed release remains pending. Other case hold, expiry or quarantine continues to prevent eligibility.",
+      "Returns are physical stock records; closure and release remain distinct and auditable.",
+      "FR-21--23",
+      "AD-02; SD-02; STATE-01"
+    ],
+    [
+      "UC-08",
+      "Inspect stock and case reports",
+      "Manager/operator stock views; quality officer case views",
+      "Authenticated role permits requested view.",
+      "Choose stock/expiry or case report and filters. Owning subsystem queries its authoritative data or the Operations trace API; label generation time, quantity definitions and synchronization status; show printable output.",
+      "No rows: valid empty result. Unauthorized view or unavailable upstream: explicit denial/error, not misleading zero stock.",
+      "Read-only report with identifiable source/time and no unauthorized data.",
+      "FR-10/24/25/30",
+      "UCD-01; UI-01; ARCH-01"
+    ]
+  ],
+  "schema": [
+    [
+      "identity.users",
+      "id UUID PK; email varchar(254) UQ; name varchar(120); password_hash varchar(255); roles text[]; active bool; must_change bool",
+      "O identity",
+      "Normalize email; allowed roles only; credential/session framework tables are support data."
+    ],
+    [
+      "ops.products",
+      "id UUID PK; sku varchar(60) UQ; name varchar(120); unit varchar(20); active bool",
+      "O",
+      "One declared integer stock unit; no conversion engine."
+    ],
+    [
+      "ops.partners",
+      "id UUID PK; name varchar(160); role varchar(12); contact varchar(254)?; active bool",
+      "O",
+      "role SUPPLIER, DESTINATION or BOTH; no customer portal."
+    ],
+    [
+      "ops.locations",
+      "id UUID PK; code varchar(40) UQ; kind varchar(12); active bool",
+      "O",
+      "NORMAL or QUARANTINE; no deletion while referenced."
+    ],
+    [
+      "ops.batches",
+      "id UUID PK; product_id FK; supplier_id FK; lot varchar(80); expiry date; first_received_at timestamptz; version int",
+      "O",
+      "UQ(product_id,supplier_id,lot); expiry conflicts rejected; batch lock is the stock safety serialization point."
+    ],
+    [
+      "ops.positions",
+      "batch_id FK + location_id FK composite PK; on_hand int; version int",
+      "O",
+      "on_hand>=0; projection reconciles with movements. Active reservations cannot exceed eligible stock."
+    ],
+    [
+      "ops.movements",
+      "id UUID PK; batch_id FK; from_location FK?; to_location FK?; qty int; kind varchar(12); allocation_id FK?; reverses_id FK?; case_id UUID?; actor UUID; at timestamptz",
+      "O",
+      "qty>0; kind RECEIPT/TRANSFER/DISPATCH/RETURN/REVERSAL; required endpoints depend on kind; posted rows immutable; one compensation per referenced movement."
+    ],
+    [
+      "ops.dispatches",
+      "id UUID PK; destination_id FK; product_id FK; requested_qty int; planned_dispatch_date date; state varchar(12); version int",
+      "O",
+      "qty>0; NEW/RESERVED/DISPATCHED/CANCELLED. One product per request; multiple lots may satisfy it."
+    ],
+    [
+      "ops.allocations",
+      "id UUID PK; dispatch_id FK; batch_id FK; location_id FK; qty int; state varchar(12)",
+      "O",
+      "qty>0; RESERVED/RELEASED/SHIPPED. Shipped row is the dispatch-line identity for trace/returns; sum matches full request before dispatch."
+    ],
+    [
+      "ops.holds",
+      "case_id UUID PK; batch_id FK; active bool; applied_at timestamptz; released_at timestamptz?; reason text",
+      "O",
+      "case_id is an external Q case identity, validated at API boundary; active hold existence blocks the batch. Multiple cases may hold the same batch."
+    ],
+    [
+      "ops.commands",
+      "request_id UUID PK; operation varchar(40); actor UUID; payload_hash char(64); response jsonb; committed_at timestamptz",
+      "O",
+      "Unique command receipt committed with the mutation; excludes passwords/secrets. Identical retries replay response."
+    ],
+    [
+      "ops.audit",
+      "id UUID PK; actor UUID; action varchar(40); subject UUID; request_id UUID; details jsonb; at timestamptz",
+      "O",
+      "Append-only user-level audit; no plain credentials."
+    ],
+    [
+      "qrs.cases",
+      "id UUID PK; batch_id UUID; reason text; state varchar(12); hold_state varchar(16); block_request_id UUID UQ; effective_at timestamptz?; close_reason text?; version int",
+      "Q",
+      "DRAFT/BLOCKING/ACTIVE/CLOSED; hold state PENDING/ACTIVE/RELEASE_PENDING/RELEASED. External batch ref validated through O API."
+    ],
+    [
+      "qrs.followups",
+      "id UUID PK; case_id FK; allocation_id UUID; destination_id UUID; shipped_snapshot int; state varchar(16); evidence text?; updated_at timestamptz",
+      "Q",
+      "UQ(case_id,allocation_id); OPEN/ACKNOWLEDGED/RESOLVED. Shipped snapshot is labeled historical; returned quantity is verified through O, not an independently editable counter."
+    ],
+    [
+      "qrs.case_events",
+      "id UUID PK; case_id FK; request_id UUID UQ; payload_hash char(64); response jsonb; actor UUID; action varchar(40); details jsonb; at timestamptz",
+      "Q",
+      "Immutable state/contact/retry/return/release attribution. Persist outstanding intent IDs for reconciliation; do not repeat a return with a fresh ID after a timeout."
+    ]
+  ],
+  "document_version": "1.1",
+  "finalized_for": "Phase 1 discussion",
+  "team": [
+    {
+      "name": "Arsany Osama Armia Kamel Abskheron",
+      "student_id": "692400311"
+    },
+    {
+      "name": "Philopateer Magdy Kamel Aziz Attia",
+      "student_id": "692400794"
+    },
+    {
+      "name": "Mina Emad Selim Bastorous Hanna",
+      "student_id": "692400686"
+    },
+    {
+      "name": "Kerolos Waheed Magdy Faheem",
+      "student_id": "692400161"
+    },
+    {
+      "name": "Reem Hany Nigma",
+      "student_id": "692400399"
+    },
+    {
+      "name": "Shahd Mohamed Galal",
+      "student_id": "692400483"
+    },
+    {
+      "name": "Shahd Ashry Saber",
+      "student_id": "692400460"
+    }
+  ],
+  "methodology": "Structured Phase 1 baseline + iterative incremental Agile delivery; Kanban and selected XP practices"
+}

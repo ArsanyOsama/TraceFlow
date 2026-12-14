@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+actor "Warehouse operator" as User
+participant ":Operations system" as O
+User -> O : POST /api/receipts(request_id, batch details, qty)
+O --> User : confirmed batch + movement ID
+User -> O : POST /api/dispatches(request_id, destination, qty, planned date)
+O --> User : NEW request + version
+User -> O : POST /api/dispatches/{id}/reserve(request_id, expected_version)
+alt sufficient eligible stock
+ O --> User : RESERVED + new version
+ User -> O : POST /api/dispatches/{id}/confirm(request_id, expected_version)
+ O --> User : DISPATCHED or explicit conflict
+else insufficient eligible stock
+ O --> User : 409; no partial reservation
+end
+note over O
+Black-box SSD: internal classes and SQL are hidden.
+Reservation and dispatch are independent system events.
+end note
+@enduml

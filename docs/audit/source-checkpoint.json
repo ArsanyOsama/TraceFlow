@@ -1,0 +1,645 @@
+{
+  "checkpoint_sha256": "f035edb6aa9bd76fc7617c3999ae28ca5644c4f6ac5c5ad3e27585a2e85a675f",
+  "sources": [
+    {
+      "path": "mobile/README.md",
+      "sha256": "b0df073fa4e85f314f5b70529a1ab2f149667a638a86458e574c11b657ab709f"
+    },
+    {
+      "path": "mobile/lib/main.dart",
+      "sha256": "93410972af53a47829ce70c93ea18134e63c972beee35f0cb2a434f1dcbdd173"
+    },
+    {
+      "path": "mobile/lib/screens/batch_lookup.dart",
+      "sha256": "3e3340abe3e957bb6f793ce8b06a168b285c18a8a838de36f1c8bbdd3b09b846"
+    },
+    {
+      "path": "mobile/lib/services/api_client.dart",
+      "sha256": "8e7c9a9cc71b2115e5e92b89362b2cd0f78b1e4b98659758bec356905cba14b2"
+    },
+    {
+      "path": "mobile/lib/widgets/command_form.dart",
+      "sha256": "9c78bac1a2c6c229da38df48af6c32c9f7972da42dec31a62729e114e2726b6a"
+    },
+    {
+      "path": "mobile/pubspec.yaml",
+      "sha256": "d54ee4b829ac7253acc56cfdb94d748db940fddf60fb0b0b10681a919af0398b"
+    },
+    {
+      "path": "operations/.editorconfig",
+      "sha256": "f78cc5a2ef8ba61ad956d0f5db453748a981270f6a1b9f4a5a00df8690e7946d"
+    },
+    {
+      "path": "operations/.env.example",
+      "sha256": "272a2444b12835053082482f30edd672535ca04ff783915f778d2e4edff82c73"
+    },
+    {
+      "path": "operations/.gitattributes",
+      "sha256": "a40eb27ee0b545ca5b5542daaf99fec51f84f23b3766a6353864ef2a115bc51c"
+    },
+    {
+      "path": "operations/.gitignore",
+      "sha256": "41e54abd62aa86fd5b731e0cd411c5bc7d4196a1f7aef363f434672da8fffa5d"
+    },
+    {
+      "path": "operations/README.md",
+      "sha256": "d8b15dfcda5b6e61a96730afedc1ed5376e46ba367e21749a9d789cc222009c4"
+    },
+    {
+      "path": "operations/app/Http/Controllers/CatalogController.php",
+      "sha256": "fa52f6a7de50a2c5c62fc071777ac0ce5e65edb162cec289d5fd9f173e1ee81c"
+    },
+    {
+      "path": "operations/app/Http/Controllers/Controller.php",
+      "sha256": "25d1c1ef8e6cc8a376553faacfba2b07d9dfaee9bdbb84f14f77517580e9deb1"
+    },
+    {
+      "path": "operations/app/Http/Controllers/DispatchController.php",
+      "sha256": "9009545329fd41103bb327023821b888cb513399e6d447249e6d0bcb749444a7"
+    },
+    {
+      "path": "operations/app/Http/Controllers/IdentityController.php",
+      "sha256": "5809cc2618cbe41940f7bf393b13c6b0f758ca327154e6145b86f10b1cfaf46e"
+    },
+    {
+      "path": "operations/app/Http/Controllers/InventoryController.php",
+      "sha256": "ab7e6a2f8129f5a5d7c56e40e3274fc7c2985ade082fc2c5b90b5e6ab7d17cf9"
+    },
+    {
+      "path": "operations/app/Http/Controllers/MovementController.php",
+      "sha256": "537d7e02a0f10bbe8e7c8ecf50b77293fb8ab2881e4257db710977f9fce54ce7"
+    },
+    {
+      "path": "operations/app/Http/Controllers/QualityGatewayController.php",
+      "sha256": "9466e891a45046e2bdc4b9baa68e788ff435a1431ef91ece82dc2259c675be01"
+    },
+    {
+      "path": "operations/app/Http/Controllers/SessionController.php",
+      "sha256": "c1379c9b934baf145babd46c953b593f259b3bbf4fbf7c8b5176246c57cc3a0c"
+    },
+    {
+      "path": "operations/app/Http/Controllers/WorkspaceController.php",
+      "sha256": "d8a1353d075303f5a901142e459e2d741243f9b896d56b5126be3b59e70c73b9"
+    },
+    {
+      "path": "operations/app/Http/Middleware/RequireRole.php",
+      "sha256": "e2b426ca877ec6eb93de1b725418a57e9cdd32b34826f7466996034fb35c6b24"
+    },
+    {
+      "path": "operations/app/Http/Middleware/VerifyIdentity.php",
+      "sha256": "c81e130d3593486487979d06b1e43ae0d74a2e988c1bb180c0355316f253df45"
+    },
+    {
+      "path": "operations/app/Http/Middleware/VerifyService.php",
+      "sha256": "d12f6be70a7f490e3e0735a8f2ba6e0b7529b67ec2f3041108f39682076e93d0"
+    },
+    {
+      "path": "operations/app/Http/Requests/CatalogRequest.php",
+      "sha256": "6cfab69c1d9b7e146f1ee8b12f9f8880c0f89cdc20c263366ab3db621c74106d"
+    },
+    {
+      "path": "operations/app/Http/Requests/DispatchRequest.php",
+      "sha256": "881f540b5f0be9983bd227f65da838971197c6814c6997926b5aa5f0d204fffa"
+    },
+    {
+      "path": "operations/app/Http/Requests/IdentityRequest.php",
+      "sha256": "c803d08e4188a1e8f697b6b489b16b6a84124364534050a48e403f266aed9320"
+    },
+    {
+      "path": "operations/app/Http/Requests/ReceiptRequest.php",
+      "sha256": "dd8fe69387458a4606672dd295157dcfa9ef74df88d7d158908ca7d3f171d85c"
+    },
+    {
+      "path": "operations/app/Http/Requests/TransferRequest.php",
+      "sha256": "811f038367906a53b2875b6b8a482e4c467271e104871e98bde8d19521d3b11f"
+    },
+    {
+      "path": "operations/app/Models/Batch.php",
+      "sha256": "ce6d71175c98477ff767105bfd69d94eb5c4da4a13cfbca6a78a2a6fd2fe6ebc"
+    },
+    {
+      "path": "operations/app/Models/Dispatch.php",
+      "sha256": "c205e20b40e098b69c9cea70573f3a789c6802826a4ac2c71c79503f0e540116"
+    },
+    {
+      "path": "operations/app/Models/Movement.php",
+      "sha256": "7b1630a320fad6345967bb3195d55bb26e33d6d5b5f983dc04352cd08a184ea2"
+    },
+    {
+      "path": "operations/app/Models/Product.php",
+      "sha256": "c3a8edeefd8a6231eea493bab141441961057f4240bd7fa1bfe3be85e35aaca6"
+    },
+    {
+      "path": "operations/app/Models/User.php",
+      "sha256": "b18b5385fa1737c7854dd2904b424b43fce5b6882db8328b241cf3cf35f20863"
+    },
+    {
+      "path": "operations/app/Providers/AppServiceProvider.php",
+      "sha256": "caf306ef6a25a547bbb7edd5508a39b51c365083eb6dd58378cf2242018e94c7"
+    },
+    {
+      "path": "operations/app/Services/CatalogService.php",
+      "sha256": "6c19669df9528f661beb5ba90f68cb5dc2274b34241a760c7998554d69e393e7"
+    },
+    {
+      "path": "operations/app/Services/DispatchService.php",
+      "sha256": "1d65c1077c6c608eab5ca5d9e35078c186c4da4632eab292bd21aec1814e18cc"
+    },
+    {
+      "path": "operations/app/Services/FefoAllocator.php",
+      "sha256": "5017824609f26198eed07a4052833c789279caa376cb3e973981d21fa91ed350"
+    },
+    {
+      "path": "operations/app/Services/HoldService.php",
+      "sha256": "ab1b18b04714275b352c5f8c5b43de55ab5a839e9a17ddbcbaef50d476ee0c22"
+    },
+    {
+      "path": "operations/app/Services/IdentityService.php",
+      "sha256": "d52df0cb1a003ca6107847dd187392a0e1f5b233e63349b1c956f7c48c2b028e"
+    },
+    {
+      "path": "operations/app/Services/ReceiptService.php",
+      "sha256": "19fa502050a9e818430959da94f41fbd07fbbc31257119eacaf3e4a4fe5c7dff"
+    },
+    {
+      "path": "operations/app/Services/ReturnService.php",
+      "sha256": "1354cf4894112167fa1d49fb1627bfddb99cb8543f78a23650ba1ce288687e0d"
+    },
+    {
+      "path": "operations/app/Services/StockCommand.php",
+      "sha256": "be84f93e80aadc86f6599cd09b933deb368fe85c7e8fceddb4ca5f316f4217ea"
+    },
+    {
+      "path": "operations/app/Services/StockQuery.php",
+      "sha256": "f62a52608f2bfff16bd0fd542fe41a681d9f705681f2c34c167d23e82e2953c3"
+    },
+    {
+      "path": "operations/app/Services/TraceService.php",
+      "sha256": "bd529fd467349b74bd56a3a5d9d211746b610069098d49a4ad11ffa510a03697"
+    },
+    {
+      "path": "operations/app/Services/TraceSnapshot.php",
+      "sha256": "8da27818908edbf3dac807ce38f40e868ecd1cd5a49a4cf33cc840b4360b8b3c"
+    },
+    {
+      "path": "operations/app/Services/TransferService.php",
+      "sha256": "0af3e73c886d6d7a16f36f5475386e68d5a68cd360ca8d0bb92d025df73cb837"
+    },
+    {
+      "path": "operations/artisan",
+      "sha256": "f91a517c0c5d3a904c3f390933964a5e08ec1fc68146882730daac4aca4ffcec"
+    },
+    {
+      "path": "operations/bootstrap/app.php",
+      "sha256": "8dd9ac6e7b1085cc0d65c2f6d9860e57a03cc4f920ec8012fe3fd1b94b393da1"
+    },
+    {
+      "path": "operations/bootstrap/providers.php",
+      "sha256": "f720e185207a343d4c19fc99dbb317a4187efbcd7d38a303a695bbdd77ffb943"
+    },
+    {
+      "path": "operations/composer.json",
+      "sha256": "8c70260c5557c75e0144be34c3c78eb1505ce391034e98cdb26f7bf3c656b571"
+    },
+    {
+      "path": "operations/composer.lock",
+      "sha256": "a9066d90b842bb88d41a347039b8bc734cfce9614e20de23433772b54224d282"
+    },
+    {
+      "path": "operations/composer.lock~0137350a61.tmp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "operations/composer.lock~17d6720486.tmp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "operations/composer.lock~daa9acc580.tmp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "operations/config/app.php",
+      "sha256": "78dcd36b226fd7b24057cb95f567cb6e96561c2406653892d8aef6dcea8461e4"
+    },
+    {
+      "path": "operations/config/auth.php",
+      "sha256": "c7e204e9785c9f596d66fb884b493f658f2327f157646bdb4088efd6b3a7773f"
+    },
+    {
+      "path": "operations/config/cache.php",
+      "sha256": "b8bcf382283330b94c0a602ff06452de819041ea709e28eea5065d51d1d7d085"
+    },
+    {
+      "path": "operations/config/database.php",
+      "sha256": "07d88bc77afbdf2066bb5e1c71ed54608c9f5dd29d09175e18626404a85c7683"
+    },
+    {
+      "path": "operations/config/filesystems.php",
+      "sha256": "ba7060d7a23e490c3ce830656f6d24ad3ccf5b868e3293f2a12e411959dc5635"
+    },
+    {
+      "path": "operations/config/logging.php",
+      "sha256": "299ec1ba5b5a803c8e20f666ae7628e442e856cc2ff7ac9e2adb17b97e8ad63b"
+    },
+    {
+      "path": "operations/config/mail.php",
+      "sha256": "c43ff49a31c5f32ce21eb7159f2a4b3cd2f4074eaed5838d265646dbfedd3474"
+    },
+    {
+      "path": "operations/config/queue.php",
+      "sha256": "6101774da7c8b79af46d0028f2b8b31a484c3f7eda10b76e5b27b6093ad364a4"
+    },
+    {
+      "path": "operations/config/services.php",
+      "sha256": "8258c4487eb1d73a97e569eb0e411e3f25368044812df4cba807860432be1d92"
+    },
+    {
+      "path": "operations/config/session.php",
+      "sha256": "f2e75e189021597e29940c0859c00c3088ec591e403768fff5143c5687a80f59"
+    },
+    {
+      "path": "operations/config/traceflow.php",
+      "sha256": "21a77354c53993430e3c4986098c03893399bd8880bdf65d3d901957a8391bb0"
+    },
+    {
+      "path": "operations/database/.gitignore",
+      "sha256": "e758642d95e83e907e010b6e46b07b3f953c7cef11fe5ebefc2a77b9d7b4d5f7"
+    },
+    {
+      "path": "operations/database/factories/UserFactory.php",
+      "sha256": "50bdc543f1b09d1a57260be55ad0e1a68aee4b34f63e1109dc94d9bcd3080526"
+    },
+    {
+      "path": "operations/database/migrations/2026_12_14_000001_traceflow.php",
+      "sha256": "a6fe9e06d1555e110b7e9d0ead43bdbaf111cf973a19954c231321b7ebf6e995"
+    },
+    {
+      "path": "operations/database/schema.sql",
+      "sha256": "d4ca2148e020e8973892e7c7abb448abb6b8aa78e9c49de7ff8cbac2b1b30d8f"
+    },
+    {
+      "path": "operations/database/seeders/DatabaseSeeder.php",
+      "sha256": "9b1b008d101ffebd5212304169e7ca678f312a265a60174a47dca70e7b19da09"
+    },
+    {
+      "path": "operations/package.json",
+      "sha256": "e1bf666b49a401c06ede562b32fc741b8e8dc45cca0a67de136edfbd51335f33"
+    },
+    {
+      "path": "operations/phpunit.xml",
+      "sha256": "f6426385ad6cedac8471f0e63c4c3cb3bd58f40d8a2d98d7b8262bc2e5772bcf"
+    },
+    {
+      "path": "operations/public/.htaccess",
+      "sha256": "b7e379c77639fd56144947dbae84c84eb466d9c686ea81f2f013ae85421da923"
+    },
+    {
+      "path": "operations/public/assets/bootstrap.bundle.min.js",
+      "sha256": "e4fd49181388c48ec5040bd3fe66f57c29c8e67fcd8502b3354b96ec7ab47cc7"
+    },
+    {
+      "path": "operations/public/assets/bootstrap.min.css",
+      "sha256": "d85327d99c7a3ee1f9b5d0500d1370acea3ad2db39c163c2f51f232baedbdede"
+    },
+    {
+      "path": "operations/public/assets/traceflow.css",
+      "sha256": "f9db61c3afd9a68d65f8f435c00a46f151c3ddbc17f8b5bdc46d57ed9ac8fad4"
+    },
+    {
+      "path": "operations/public/assets/workspace.js",
+      "sha256": "0f2dbd875ce364e0c41023944fa9317e025237add5c392359e313242b68a8b15"
+    },
+    {
+      "path": "operations/public/favicon.ico",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "operations/public/index.php",
+      "sha256": "eba77cba39695b6bd091fe5211d481f7ebb2ce2d8d26230b5a609465d0a4aff9"
+    },
+    {
+      "path": "operations/public/robots.txt",
+      "sha256": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f"
+    },
+    {
+      "path": "operations/resources/css/app.css",
+      "sha256": "9f49ed837fdc773b89a294d1e86dc68828ef2f774d7e797ba5f89c2a08c84760"
+    },
+    {
+      "path": "operations/resources/js/app.js",
+      "sha256": "cf6dab196c721f6911ff99cc4f910897f978599a2d289971a316a5fc33091f94"
+    },
+    {
+      "path": "operations/resources/js/bootstrap.js",
+      "sha256": "6fd9fc82e68fa915a882f4e227b9faacbe7bfd66cb953c628840e83bda6b72f4"
+    },
+    {
+      "path": "operations/resources/views/layout.blade.php",
+      "sha256": "41dfe0a098836e68bd2b5b0f6d657f3451173ecf03964ae6117584456b414ee2"
+    },
+    {
+      "path": "operations/resources/views/login.blade.php",
+      "sha256": "cef49016ea870adf4e98f6290b5fe965143351fd09206818092693c7fbbf5c9a"
+    },
+    {
+      "path": "operations/resources/views/welcome.blade.php",
+      "sha256": "e50e41602994840b788471625fec54a4db6138ec971be05cfdfba40daf906c22"
+    },
+    {
+      "path": "operations/resources/views/workspace.blade.php",
+      "sha256": "e57e80fddf39f9a617dbf13234ae7e099b4bf7985db34a0efbe3784b03dc0c16"
+    },
+    {
+      "path": "operations/routes/api.php",
+      "sha256": "af498a12ff88e375c5b79fe2ab2101fd01361a68fe6a8407eca00fb3fdb8ff0d"
+    },
+    {
+      "path": "operations/routes/console.php",
+      "sha256": "9adccc33e7dd400683e434774077c7fdb2f299c5712cedf16a43fdf56f2850fa"
+    },
+    {
+      "path": "operations/routes/web.php",
+      "sha256": "2bad33c3a658c8f4afa4f22549a644a00645f78f9a8f3df983c7f098aaaa3d88"
+    },
+    {
+      "path": "operations/tests/Feature/CatalogRulesTest.php",
+      "sha256": "b75b2cc635fb5983cfa86400b060ce8a52c5e254804158a4e17288ba540c34d4"
+    },
+    {
+      "path": "operations/tests/Feature/IdentityRulesTest.php",
+      "sha256": "b7960322fdc3f8cc37dd3fb2ad716777092efe0e71fb2fddd370e3240e371a97"
+    },
+    {
+      "path": "operations/tests/Feature/InventoryRulesTest.php",
+      "sha256": "1f4fc54718bbe4c8a926ed293d78c768b5289565f58d44ec6228d80a14270e48"
+    },
+    {
+      "path": "operations/tests/Feature/StockRulesTest.php",
+      "sha256": "0f2d3efbae9dd5ee201361e639fcc488854f276f40165d00196d26e43d64002b"
+    },
+    {
+      "path": "operations/tests/Feature/WorkspaceTest.php",
+      "sha256": "f16a88a8ef0779427dd42f8ecef903b420048353e912d271a619a08c984c9181"
+    },
+    {
+      "path": "operations/tests/TestCase.php",
+      "sha256": "c7c209f5579c42647c1f7b2a79ac828e8b54ac62a98442045a6e94fa2c0d0ebc"
+    },
+    {
+      "path": "operations/tests/Unit/TraceSnapshotTest.php",
+      "sha256": "2b13abf3dbaaafb70d3014bb14ee016fe6e4043ecb5029dd50f51fa6fcd61bd6"
+    },
+    {
+      "path": "operations/vite.config.js",
+      "sha256": "b981a284135bcb7da21ea5e1aaa2dc31c8daeef92d9b4e5c79538bdb8dfaf6f0"
+    },
+    {
+      "path": "quality/.editorconfig",
+      "sha256": "f78cc5a2ef8ba61ad956d0f5db453748a981270f6a1b9f4a5a00df8690e7946d"
+    },
+    {
+      "path": "quality/.env.example",
+      "sha256": "005b30aaf24ed374fe41e00896fa9cd67f541681b059feca53417d49d2d36e3a"
+    },
+    {
+      "path": "quality/.gitattributes",
+      "sha256": "a40eb27ee0b545ca5b5542daaf99fec51f84f23b3766a6353864ef2a115bc51c"
+    },
+    {
+      "path": "quality/.gitignore",
+      "sha256": "41e54abd62aa86fd5b731e0cd411c5bc7d4196a1f7aef363f434672da8fffa5d"
+    },
+    {
+      "path": "quality/README.md",
+      "sha256": "d8b15dfcda5b6e61a96730afedc1ed5376e46ba367e21749a9d789cc222009c4"
+    },
+    {
+      "path": "quality/app/Http/Controllers/CaseController.php",
+      "sha256": "cc4214d693b65792cbd7c93f3473bb0e2c425b131a2abf8050b4144e7f5ca0ac"
+    },
+    {
+      "path": "quality/app/Http/Controllers/Controller.php",
+      "sha256": "25d1c1ef8e6cc8a376553faacfba2b07d9dfaee9bdbb84f14f77517580e9deb1"
+    },
+    {
+      "path": "quality/app/Http/Controllers/SessionController.php",
+      "sha256": "c6d87b6de4c66b7925ad6906666f98261e9647c9a8ce69ae526e6a6041f5aa32"
+    },
+    {
+      "path": "quality/app/Http/Controllers/WorkspaceController.php",
+      "sha256": "bdfc6299ca4dd0f22bc50ee11094cf45068be1c37e12d5d93e1a844cb7f53824"
+    },
+    {
+      "path": "quality/app/Http/Middleware/RequireRole.php",
+      "sha256": "e2b426ca877ec6eb93de1b725418a57e9cdd32b34826f7466996034fb35c6b24"
+    },
+    {
+      "path": "quality/app/Http/Middleware/VerifyIdentity.php",
+      "sha256": "bd3c901a461d5e7e53ee6d9465c9728b69c724dc5c2a1c17fad0c6df1217061d"
+    },
+    {
+      "path": "quality/app/Http/Middleware/VerifyService.php",
+      "sha256": "d12f6be70a7f490e3e0735a8f2ba6e0b7529b67ec2f3041108f39682076e93d0"
+    },
+    {
+      "path": "quality/app/Models/User.php",
+      "sha256": "41d800ffd4887c75e66af8eaedc756edce052eb662baae357308c6e364a6c9d2"
+    },
+    {
+      "path": "quality/app/Providers/AppServiceProvider.php",
+      "sha256": "caf306ef6a25a547bbb7edd5508a39b51c365083eb6dd58378cf2242018e94c7"
+    },
+    {
+      "path": "quality/app/Services/CaseService.php",
+      "sha256": "86db51d1ce24bc22c7739e9092ee3e0f0f712b536e709096c261f37a868afb3b"
+    },
+    {
+      "path": "quality/app/Services/OperationsClient.php",
+      "sha256": "4c04dafd3dee1fa21db0f86f10d28d22486a666e2813c4591f8f52efa2f4ff90"
+    },
+    {
+      "path": "quality/artisan",
+      "sha256": "f91a517c0c5d3a904c3f390933964a5e08ec1fc68146882730daac4aca4ffcec"
+    },
+    {
+      "path": "quality/bootstrap/app.php",
+      "sha256": "23a11a41487380ef9b4a01df59809493ca55e2fcc8b9362a929deb9749598027"
+    },
+    {
+      "path": "quality/bootstrap/providers.php",
+      "sha256": "f720e185207a343d4c19fc99dbb317a4187efbcd7d38a303a695bbdd77ffb943"
+    },
+    {
+      "path": "quality/composer.json",
+      "sha256": "f79a6c566b0abbb36cc88d83290a8f32e17e9ab304f90b0a1c93a4fd24e5637a"
+    },
+    {
+      "path": "quality/composer.lock",
+      "sha256": "ef1eb5ee374a0ecacc7d0f3196c9d0120c34a862d91903c66c01daea610c816c"
+    },
+    {
+      "path": "quality/composer.lock~0137350a61.tmp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "quality/composer.lock~17d6720486.tmp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "quality/composer.lock~daa9acc580.tmp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "quality/config/app.php",
+      "sha256": "78dcd36b226fd7b24057cb95f567cb6e96561c2406653892d8aef6dcea8461e4"
+    },
+    {
+      "path": "quality/config/auth.php",
+      "sha256": "c7e204e9785c9f596d66fb884b493f658f2327f157646bdb4088efd6b3a7773f"
+    },
+    {
+      "path": "quality/config/cache.php",
+      "sha256": "b8bcf382283330b94c0a602ff06452de819041ea709e28eea5065d51d1d7d085"
+    },
+    {
+      "path": "quality/config/database.php",
+      "sha256": "07d88bc77afbdf2066bb5e1c71ed54608c9f5dd29d09175e18626404a85c7683"
+    },
+    {
+      "path": "quality/config/filesystems.php",
+      "sha256": "ba7060d7a23e490c3ce830656f6d24ad3ccf5b868e3293f2a12e411959dc5635"
+    },
+    {
+      "path": "quality/config/logging.php",
+      "sha256": "299ec1ba5b5a803c8e20f666ae7628e442e856cc2ff7ac9e2adb17b97e8ad63b"
+    },
+    {
+      "path": "quality/config/mail.php",
+      "sha256": "c43ff49a31c5f32ce21eb7159f2a4b3cd2f4074eaed5838d265646dbfedd3474"
+    },
+    {
+      "path": "quality/config/queue.php",
+      "sha256": "6101774da7c8b79af46d0028f2b8b31a484c3f7eda10b76e5b27b6093ad364a4"
+    },
+    {
+      "path": "quality/config/services.php",
+      "sha256": "8258c4487eb1d73a97e569eb0e411e3f25368044812df4cba807860432be1d92"
+    },
+    {
+      "path": "quality/config/session.php",
+      "sha256": "f2e75e189021597e29940c0859c00c3088ec591e403768fff5143c5687a80f59"
+    },
+    {
+      "path": "quality/config/traceflow.php",
+      "sha256": "21a77354c53993430e3c4986098c03893399bd8880bdf65d3d901957a8391bb0"
+    },
+    {
+      "path": "quality/database/.gitignore",
+      "sha256": "e758642d95e83e907e010b6e46b07b3f953c7cef11fe5ebefc2a77b9d7b4d5f7"
+    },
+    {
+      "path": "quality/database/factories/UserFactory.php",
+      "sha256": "50bdc543f1b09d1a57260be55ad0e1a68aee4b34f63e1109dc94d9bcd3080526"
+    },
+    {
+      "path": "quality/database/migrations/2026_12_14_000001_traceflow.php",
+      "sha256": "a6fe9e06d1555e110b7e9d0ead43bdbaf111cf973a19954c231321b7ebf6e995"
+    },
+    {
+      "path": "quality/database/schema.sql",
+      "sha256": "cdb78fa355df80c608a4d39a2fe02a6d31c9df1081c5a0b6cdb3fc0b42133ff4"
+    },
+    {
+      "path": "quality/database/seeders/DatabaseSeeder.php",
+      "sha256": "cf8e4b6e48360218bb5534f66419c955288f78338eb8a3dba9d8ac3394ec3dbc"
+    },
+    {
+      "path": "quality/package.json",
+      "sha256": "e1bf666b49a401c06ede562b32fc741b8e8dc45cca0a67de136edfbd51335f33"
+    },
+    {
+      "path": "quality/phpunit.xml",
+      "sha256": "f6426385ad6cedac8471f0e63c4c3cb3bd58f40d8a2d98d7b8262bc2e5772bcf"
+    },
+    {
+      "path": "quality/public/.htaccess",
+      "sha256": "b7e379c77639fd56144947dbae84c84eb466d9c686ea81f2f013ae85421da923"
+    },
+    {
+      "path": "quality/public/assets/bootstrap.bundle.min.js",
+      "sha256": "e4fd49181388c48ec5040bd3fe66f57c29c8e67fcd8502b3354b96ec7ab47cc7"
+    },
+    {
+      "path": "quality/public/assets/bootstrap.min.css",
+      "sha256": "d85327d99c7a3ee1f9b5d0500d1370acea3ad2db39c163c2f51f232baedbdede"
+    },
+    {
+      "path": "quality/public/assets/traceflow.css",
+      "sha256": "f9db61c3afd9a68d65f8f435c00a46f151c3ddbc17f8b5bdc46d57ed9ac8fad4"
+    },
+    {
+      "path": "quality/public/assets/workspace.js",
+      "sha256": "0f2dbd875ce364e0c41023944fa9317e025237add5c392359e313242b68a8b15"
+    },
+    {
+      "path": "quality/public/favicon.ico",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "quality/public/index.php",
+      "sha256": "eba77cba39695b6bd091fe5211d481f7ebb2ce2d8d26230b5a609465d0a4aff9"
+    },
+    {
+      "path": "quality/public/robots.txt",
+      "sha256": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f"
+    },
+    {
+      "path": "quality/resources/css/app.css",
+      "sha256": "9f49ed837fdc773b89a294d1e86dc68828ef2f774d7e797ba5f89c2a08c84760"
+    },
+    {
+      "path": "quality/resources/js/app.js",
+      "sha256": "cf6dab196c721f6911ff99cc4f910897f978599a2d289971a316a5fc33091f94"
+    },
+    {
+      "path": "quality/resources/js/bootstrap.js",
+      "sha256": "6fd9fc82e68fa915a882f4e227b9faacbe7bfd66cb953c628840e83bda6b72f4"
+    },
+    {
+      "path": "quality/resources/views/layout.blade.php",
+      "sha256": "41dfe0a098836e68bd2b5b0f6d657f3451173ecf03964ae6117584456b414ee2"
+    },
+    {
+      "path": "quality/resources/views/login.blade.php",
+      "sha256": "cef49016ea870adf4e98f6290b5fe965143351fd09206818092693c7fbbf5c9a"
+    },
+    {
+      "path": "quality/resources/views/welcome.blade.php",
+      "sha256": "e50e41602994840b788471625fec54a4db6138ec971be05cfdfba40daf906c22"
+    },
+    {
+      "path": "quality/resources/views/workspace.blade.php",
+      "sha256": "e57e80fddf39f9a617dbf13234ae7e099b4bf7985db34a0efbe3784b03dc0c16"
+    },
+    {
+      "path": "quality/routes/api.php",
+      "sha256": "9e4ee0a1af51ebdbf1245e2ad4594ffd9184427c8a8a9115f197d77d430f6513"
+    },
+    {
+      "path": "quality/routes/console.php",
+      "sha256": "9adccc33e7dd400683e434774077c7fdb2f299c5712cedf16a43fdf56f2850fa"
+    },
+    {
+      "path": "quality/routes/web.php",
+      "sha256": "2bad33c3a658c8f4afa4f22549a644a00645f78f9a8f3df983c7f098aaaa3d88"
+    },
+    {
+      "path": "quality/tests/TestCase.php",
+      "sha256": "c7c209f5579c42647c1f7b2a79ac828e8b54ac62a98442045a6e94fa2c0d0ebc"
+    },
+    {
+      "path": "quality/vite.config.js",
+      "sha256": "b981a284135bcb7da21ea5e1aaa2dc31c8daeef92d9b4e5c79538bdb8dfaf6f0"
+    }
+  ]
+}

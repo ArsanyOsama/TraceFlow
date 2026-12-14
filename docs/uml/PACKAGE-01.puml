@@ -1,0 +1,23 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+skinparam usecaseBackgroundColor #E2F3ED
+skinparam usecaseBorderColor #258F80
+skinparam packageBorderColor #102D36
+package "Http (Controllers, Requests, Middleware)" as H
+package Services as S
+package Models as M
+package "resources/views" as V
+package "database/migrations" as D
+package Tests as T
+H --> S
+S --> M
+H ..> V
+S --> D : persisted schema contract
+T ..> H
+T ..> S
+@enduml

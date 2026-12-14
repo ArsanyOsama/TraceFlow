@@ -1,0 +1,44 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+entity "qrs.cases" as qrs_cases {
+  id : uuid <<PK>>
+  batch_id : uuid
+  reason : text
+  state : varchar(16)
+  hold_state : varchar(20)
+  block_request_id : uuid
+  release_request_id : uuid
+  effective_at : timestamptz
+  close_reason : text
+  version : integer
+}
+entity "qrs.followups" as qrs_followups {
+  id : uuid <<PK>>
+  case_id : uuid
+  allocation_id : uuid
+  destination_id : uuid
+  shipped_snapshot : integer
+  state : varchar(16)
+  evidence : text
+  updated_at : timestamptz
+}
+entity "qrs.case_events" as qrs_case_events {
+  id : uuid <<PK>>
+  case_id : uuid
+  request_id : uuid
+  payload_hash : char(64)
+  response : jsonb
+  actor : uuid
+  action : varchar(40)
+  details : jsonb
+  at : timestamptz
+}
+note "batch_id, allocation_id, destination_id and actor\nare API-validated external UUID references, not local stock FKs." as N
+qrs_followups "0..*" --> "1" qrs_cases : case_id
+qrs_case_events "0..*" --> "1" qrs_cases : case_id
+@enduml

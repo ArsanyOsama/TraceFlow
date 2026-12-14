@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,text=ink,>=Stealth,
+box/.style={draw=teal!85!ink,fill=mint,rounded corners=2pt,text width=3cm,minimum height=.8cm,align=center},
+act/.style={draw=teal!85!ink,fill=mint,rounded corners=5pt,text width=3.3cm,minimum height=.7cm,align=center},
+decision/.style={draw=amber!80!ink,fill=sand,diamond,aspect=2.6,text width=2cm,inner sep=1pt,align=center},
+uc/.style={draw=teal,fill=mint,ellipse,text width=3.5cm,minimum height=.8cm,align=center},
+arr/.style={->,draw=ink,thick},ret/.style={->,draw=slate,dashed},assoc/.style={draw=ink},
+lab/.style={font=\scriptsize,fill=white,inner sep=1pt,align=center},
+note/.style={draw=slate,fill=paper,text width=5cm,inner sep=4pt,align=left}]
+\draw(0.6,6.5)circle(.13);\draw(0.6,6.37)--(0.6,5.9)(0.31999999999999995,6.13)--(0.88,6.13)(0.6,5.9)--(0.39999999999999997,5.6)(0.6,5.9)--(0.8,5.6);\node[align=center,text width=2.3cm](op)at(0.6,5.15){Operator / manager};
+\draw(20,6.5)circle(.13);\draw(20,6.37)--(20,5.9)(19.72,6.13)--(20.28,6.13)(20,5.9)--(19.8,5.6)(20,5.9)--(20.2,5.6);\node[align=center,text width=2.3cm](qo)at(20,5.15){Quality officer};
+\draw(0.6,2.5)circle(.13);\draw(0.6,2.37)--(0.6,1.9)(0.31999999999999995,2.13)--(0.88,2.13)(0.6,1.9)--(0.39999999999999997,1.6)(0.6,1.9)--(0.8,1.6);\node[align=center,text width=2.3cm](ad)at(0.6,1.15){Administrator};
+
+\draw[ink](2,0)rectangle(18.6,9.3);\node[font=\bfseries]at(10.3,9){TraceFlow};
+\draw[teal!65,dashed](2.5,.5)rectangle(10.1,8.5);\node[font=\bfseries]at(6.3,8.15){Operations + identity};
+\draw[slate,dashed](10.6,.5)rectangle(18.1,8.5);\node[font=\bfseries]at(14.3,8.15){Quality and Recall};
+\node[uc](u1)at(6.3,7.1){UC-01 Access / setup};\node[uc](u2)at(6.3,5.6){UC-02 Receive / identify};
+\node[uc](u3)at(6.3,4.1){UC-03 Transfer / correct};\node[uc](u4)at(6.3,2.6){UC-04 Reserve / dispatch};
+\node[uc](u8)at(10.2,1.05){UC-08 Stock / case reports};
+\node[uc](u5)at(14.3,7.1){UC-05 Confirm hold};\node[uc](u6)at(14.3,5.1){UC-06 Trace / follow-up};\node[uc](u7)at(14.3,3.1){UC-07 Return / close / release};
+\foreach\n in{u1,u2,u3,u4}{\draw[assoc](.9,6.1)--(\n.west);}
+\draw[assoc](.9,2.1)--(u1.west);\draw[assoc](.9,6.1)--(2.2,6.1)--(2.2,1.05)--(u8.west);
+\foreach\n in{u5,u6,u7}{\draw[assoc](19.7,6.1)--(\n.east);}
+\draw[assoc](19.7,6.1)--(18.4,6.1)--(18.4,1.05)--(u8.east);
+
+\draw[assoc](19.7,6.1)--(19.2,6.1)--(19.2,8.7)--(10.35,8.7)--(10.35,7.1)--(u1.east);
+\end{tikzpicture}

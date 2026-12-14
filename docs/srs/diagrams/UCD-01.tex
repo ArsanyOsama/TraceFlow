@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small,>=Stealth,
+uc/.style={ellipse,draw=teal,fill=mint,text width=3.2cm,align=center,minimum height=1cm},
+arr/.style={->,dashed,draw=ink},note/.style={align=center,text width=4cm,font=\scriptsize}]
+\draw[ink](-1,-1) rectangle (16,7.5);
+\node[font=\bfseries] at (7.5,7.1){TraceFlow: corrected goal relationships};
+\node[uc](reserve) at (2,5.7){UC-04.R\\Reserve full\\request};
+\node[uc](dispatch) at (2,2.7){UC-04.D\\Confirm dispatch};
+\node[uc](eligible) at (7.4,4.2){UC-04.E\\Check stock\\eligibility};
+\draw[arr](reserve)--node[above,sloped,font=\scriptsize]{\guillemotleft include\guillemotright}(eligible);
+\draw[arr](dispatch)--node[below,sloped,font=\scriptsize]{\guillemotleft include\guillemotright}(eligible);
+\node[uc](identify)at(12.6,5.7){UC-02.I\\Identify batch};
+\node[uc](manual)at(12.6,2.7){UC-02.M\\Enter ID manually};
+\draw[arr](manual)--node[right,font=\scriptsize]{\guillemotleft extend\guillemotright}(identify);
+\node[note]at(12.6,.6){Extension point: capture identifier.\\Condition: manual input selected or camera unavailable.};
+\node[note]at(4,.2){O and Q retain independent subsystem boundaries. Full actors and goals appear in editable subsystem views.};
+\end{tikzpicture}

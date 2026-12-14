@@ -1,0 +1,817 @@
+{
+  "executed_at": "2026-12-14T03:38:37.935020+00:00",
+  "environment": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9",
+  "server": "Four PHP 8.4 worker processes with OPcache, local non-retrying round-robin proxy; PostgreSQL 17.6; four explicit warmup reads excluded; not production FPM",
+  "data": {
+    "batches": 500,
+    "movements": 5000,
+    "concurrent_users": 20,
+    "reads": 100
+  },
+  "p95_seconds": 1.5213207000051625,
+  "target_seconds": 2,
+  "status": "PASS",
+  "raw": [
+    {
+      "user": 1,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 1.7557178999995813,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 1,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 1.0910473000258207,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 1,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.305278699961491,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 1,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.2011335999704897,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 1,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 0.623256399994716,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 2,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 0.727592299983371,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 2,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 1.2161461999639869,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 2,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.0954755999846384,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 2,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.2083933999529108,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 2,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 1.0613743999856524,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 3,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 1.5087120000389405,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 3,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 1.0794813000247814,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 3,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.2125008999719284,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 3,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.101281100010965,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 3,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 0.617425300006289,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 4,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 0.7551263999775983,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 4,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 1.2518044000025839,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 4,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.1694319000234827,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 4,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.2914275999646634,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 4,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 1.103322999959346,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 5,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 1.7015654999995604,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 5,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 1.0622262000106275,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 5,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.213534799986519,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 5,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.0940190000110306,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 5,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 0.70377710001776,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 6,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 0.31905120000010356,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 6,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 0.7264437000267208,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 6,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.1637474999879487,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 6,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.248175899963826,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 6,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 1.2186843000235967,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 7,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 0.5185801000334322,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 7,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 0.777184100006707,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 7,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.0936535999644548,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 7,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.2063228000188246,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 7,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 1.120423300017137,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 8,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 0.7349243999924511,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 8,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 1.2198799999896437,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 8,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.112793900014367,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 8,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.19979450001847,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 8,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 1.0831851999973878,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 9,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 1.7290756999864243,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 9,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 1.0771866000141017,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 9,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.2388772999984212,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 9,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.0987022999906912,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 9,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 0.6464552999823354,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 10,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 0.30234490003203973,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 10,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 0.7412656000233255,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 10,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.1084800999960862,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 10,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.1643902999931015,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 10,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 1.1571039999835193,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 11,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 1.4935720000066794,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 11,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 1.0616828000056557,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 11,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.197681800054852,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 11,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.1022817000048235,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 11,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 0.6349562000250444,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 12,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 0.481344000028912,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 12,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 0.7899675999651663,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 12,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.0802132000098936,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 12,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.1757260999875143,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 12,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 1.1150521999807097,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 13,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 0.7215977000305429,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 13,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 1.2054192000068724,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 13,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.068270299991127,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 13,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.2078760999720544,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 13,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 1.080091000010725,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 14,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 1.5213207000051625,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 14,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 1.0804896000190638,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 14,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.2193377999938093,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 14,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.105592300009448,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 14,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 0.6391883000032976,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 15,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 0.5345442999969237,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 15,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 0.7772480999701656,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 15,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.110441599972546,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 15,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.2674076000112109,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 15,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 1.1882996000349522,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 16,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 0.28986130002886057,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 16,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 0.7533353000180796,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 16,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.1229812999954447,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 16,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.186156999960076,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 16,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 1.1304128000047058,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 17,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 0.5103319000336342,
+      "status": "PASS",
+      "worker": "8023"
+    },
+    {
+      "user": 17,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 0.7659355999785475,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 17,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.0942158999969251,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 17,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.2069796999567188,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 17,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 1.1174362999736331,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 18,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 1.7243921000044793,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 18,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 1.0638073000009172,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 18,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.239280299982056,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 18,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.07904589996906,
+      "status": "PASS",
+      "worker": "8022"
+    },
+    {
+      "user": 18,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 0.582886700052768,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 19,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 0.2779164999956265,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 19,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 0.762638500018511,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 19,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.0956478000152856,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 19,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.1363250999711454,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 19,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 1.1608633000287227,
+      "status": "PASS",
+      "worker": "8021"
+    },
+    {
+      "user": 20,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 1.5458405000390485,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 20,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 1.084831000014674,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 20,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 1.291870899964124,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 20,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 1.1957275999593548,
+      "status": "PASS",
+      "worker": "8024"
+    },
+    {
+      "user": 20,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 0.6069893999956548,
+      "status": "PASS",
+      "worker": "8022"
+    }
+  ]
+}

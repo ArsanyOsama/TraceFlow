@@ -1,0 +1,44 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+skinparam usecaseBackgroundColor #E2F3ED
+skinparam usecaseBorderColor #258F80
+skinparam packageBorderColor #102D36
+class "workspace.blade.php" as View <<Blade>>
+class WorkspaceController {
+ +show(r,ops,cases,page) 
+}
+class CaseController {
+ +store(r,s)
++confirm(r,s,id)
++impact(r,s,id)
++returned(r,s,id)
++close(r,s,id)
++release(r,s,id) 
+}
+class CaseService {
+ +create(data,actor,token):array
++confirm(id,version,actor,token):array
++impact(id,actor,token):array
++returned(id,data,actor,token):array
++close(id,data,actor,token):array
++release(id,data,actor,token):array 
+}
+class OperationsClient {
+ +call(method,path,data,token):array 
+}
+class "qrs Query Builder" as Persistence <<persistence>>
+View ..> WorkspaceController
+CaseController --> CaseService
+CaseService --> OperationsClient
+CaseService --> Persistence
+WorkspaceController --> Persistence
+note bottom of Persistence
+Quality currently uses Query Builder records.
+No fabricated Case Eloquent model is shown.
+end note
+@enduml

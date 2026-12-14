@@ -1,0 +1,90 @@
+{
+  "executed_at": "2026-12-14T03:50:39.810901+00:00",
+  "environment": "Windows PHP8.4 Laravel12 PostgreSQL17.6 actual HTTP APIs; synthetic data",
+  "results": [
+    {
+      "test": "T01 invalid login",
+      "status": "PASS"
+    },
+    {
+      "test": "T02 operator cannot create catalog",
+      "status": "PASS"
+    },
+    {
+      "test": "T03 identical receipt replay",
+      "status": "PASS"
+    },
+    {
+      "test": "T04 changed payload conflict",
+      "status": "PASS"
+    },
+    {
+      "test": "T05 zero quantity rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "T06 stock after dispatch is 40",
+      "status": "PASS"
+    },
+    {
+      "test": "T07 ordinary quality token cannot impersonate service",
+      "status": "PASS"
+    },
+    {
+      "test": "T17 lost hold acknowledgment produces explicit 503",
+      "status": "PASS"
+    },
+    {
+      "test": "T18 Q remains BLOCKING while O stock is already protected",
+      "status": "PASS"
+    },
+    {
+      "test": "T19 retry reconciles original committed hold",
+      "status": "PASS"
+    },
+    {
+      "test": "T08 authoritative hold confirmed",
+      "status": "PASS"
+    },
+    {
+      "test": "T09 historical shipped=60 current=40 available=0",
+      "status": "PASS"
+    },
+    {
+      "test": "T10 held stock cannot reserve",
+      "status": "PASS"
+    },
+    {
+      "test": "T11 premature closure rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "T12 duplicate return exactly once",
+      "status": "PASS"
+    },
+    {
+      "test": "T13 excessive return rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "T20 original return replay still works after closure",
+      "status": "PASS"
+    },
+    {
+      "test": "T14 close does not release hold",
+      "status": "PASS"
+    },
+    {
+      "test": "T15 explicit release confirmed",
+      "status": "PASS"
+    },
+    {
+      "test": "T16 quarantine remains unavailable after release",
+      "status": "PASS"
+    },
+    {
+      "test": "T21 concurrent hold and dispatch serialize without unprotected stock",
+      "status": "PASS"
+    }
+  ]
+}

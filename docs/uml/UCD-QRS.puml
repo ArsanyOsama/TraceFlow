@@ -1,0 +1,45 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+skinparam usecaseBackgroundColor #E2F3ED
+skinparam usecaseBorderColor #258F80
+skinparam packageBorderColor #102D36
+left to right direction
+actor "Quality officer" as Officer
+actor "Operations API" as O
+rectangle "Quality & Recall" {
+ usecase "UC-05.C Create quality case" as Create
+ usecase "UC-05.H Confirm hold" as Hold
+ usecase "UC-05.R Reconcile uncertain hold" as Retry
+ usecase "UC-06.T Trace fixed impact" as Trace
+ usecase "UC-06.F Record recipient follow-up" as Follow
+ usecase "UC-07.R Verify quarantine return" as Return
+ usecase "UC-07.C Close coordination" as Close
+ usecase "UC-07.L Explicit hold release" as Release
+ usecase "UC-08 Case report" as Report
+}
+Officer -- Create
+Officer -- Hold
+Officer -- Retry
+Officer -- Trace
+Officer -- Follow
+Officer -- Return
+Officer -- Close
+Officer -- Release
+Officer -- Report
+O -- Hold
+O -- Retry
+O -- Trace
+O -- Return
+O -- Release
+note bottom of Close
+Closure never includes release.
+A timeout is an exception flow.
+Reconciliation is an independently triggered goal,
+not a forced extend edge after a failed use case.
+end note
+@enduml

@@ -1,0 +1,54 @@
+{
+    "executed_at": "2026-12-14T03:52:05+00:00",
+    "method": "Actual Quality OperationsClient with Laravel HTTP fakes; malformed\/version\/connection checks, not live-network evidence",
+    "results": [
+        {
+            "test": "valid versioned stock",
+            "status": "PASS"
+        },
+        {
+            "test": "valid login envelope",
+            "status": "PASS"
+        },
+        {
+            "test": "malformed login envelope rejected",
+            "status": "PASS"
+        },
+        {
+            "test": "missing version rejected",
+            "status": "PASS"
+        },
+        {
+            "test": "wrong version rejected",
+            "status": "PASS"
+        },
+        {
+            "test": "malformed stock rejected",
+            "status": "PASS"
+        },
+        {
+            "test": "malformed trace rejected",
+            "status": "PASS"
+        },
+        {
+            "test": "hold without effective time rejected",
+            "status": "PASS"
+        },
+        {
+            "test": "invalid hold state rejected",
+            "status": "PASS"
+        },
+        {
+            "test": "return wrong quantity type rejected",
+            "status": "PASS"
+        },
+        {
+            "test": "malformed identity rejected",
+            "status": "PASS"
+        },
+        {
+            "test": "connection failure is explicit 503, no assumed success",
+            "status": "PASS"
+        }
+    ]
+}

@@ -1,0 +1,81 @@
+\section{Other Requirements}
+\subsection{Database Specification}
+ERD-01/02 distinguish ownership and cardinalities. Fields are NOT NULL unless marked ?. IDs use UUID; FK means the owning schema's referenced primary key. Cross-subsystem batch/case/allocation/user IDs are API-validated external references, not hidden cross-schema write paths. Logical rows below specify the complete initial domain fields; implementation support tables for sessions/tokens/migrations are separate.
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\begin{longtable}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}}
+\toprule\rowcolor{mint}\textbf{Table /\allowbreak{} owner} & \textbf{Fields and types} & \textbf{Integrity}\\\midrule
+\endfirsthead
+\toprule\rowcolor{mint}\textbf{Table /\allowbreak{} owner} & \textbf{Fields and types} & \textbf{Integrity}\\\midrule
+\endhead\bottomrule\endfoot
+identity.users /\allowbreak{} O identity & id UUID PK; email varchar(254) UQ; name varchar(120); password\_hash varchar(255); roles text[]; active bool; must\_change bool & Normalize email; allowed roles only; credential/\allowbreak{}session framework tables are support data.\\
+ops.products /\allowbreak{} O & id UUID PK; sku varchar(60) UQ; name varchar(120); unit varchar(20); active bool & One declared integer stock unit; no conversion engine.\\
+ops.partners /\allowbreak{} O & id UUID PK; name varchar(160); role varchar(12); contact varchar(254)?; active bool & role SUPPLIER, DESTINATION or BOTH; no customer portal.\\
+ops.locations /\allowbreak{} O & id UUID PK; code varchar(40) UQ; kind varchar(12); active bool & NORMAL or QUARANTINE; no deletion while referenced.\\
+ops.batches /\allowbreak{} O & id UUID PK; product\_id FK; supplier\_id FK; lot varchar(80); expiry date; first\_received\_at timestamptz; version int & UQ(product\_id,supplier\_id,lot); expiry conflicts rejected; batch lock is the stock safety serialization point.\\
+ops.positions /\allowbreak{} O & batch\_id FK + location\_id FK composite PK; on\_hand int; version int & on\_hand>=0; projection reconciles with movements. Active reservations cannot exceed eligible stock.\\
+ops.movements /\allowbreak{} O & id UUID PK; batch\_id FK; from\_location FK?; to\_location FK?; qty int; kind varchar(12); allocation\_id FK?; reverses\_id FK?; case\_id UUID?; actor UUID; at timestamptz & qty>0; kind RECEIPT/\allowbreak{}TRANSFER/\allowbreak{}DISPATCH/\allowbreak{}RETURN/\allowbreak{}REVERSAL; required endpoints depend on kind; posted rows immutable; one compensation per referenced movement.\\
+ops.dispatches /\allowbreak{} O & id UUID PK; destination\_id FK; product\_id FK; requested\_qty int; planned\_dispatch\_date date; state varchar(12); version int & qty>0; NEW/\allowbreak{}RESERVED/\allowbreak{}DISPATCHED/\allowbreak{}CANCELLED. One product per request; multiple lots may satisfy it.\\
+ops.allocations /\allowbreak{} O & id UUID PK; dispatch\_id FK; batch\_id FK; location\_id FK; qty int; state varchar(12) & qty>0; RESERVED/\allowbreak{}RELEASED/\allowbreak{}SHIPPED. Shipped row is the dispatch-line identity for trace/\allowbreak{}returns; sum matches full request before dispatch.\\
+ops.holds /\allowbreak{} O & case\_id UUID PK; batch\_id FK; active bool; applied\_at timestamptz; released\_at timestamptz?; reason text & case\_id is an external Q case identity, validated at API boundary; active hold existence blocks the batch. Multiple cases may hold the same batch.\\
+ops.commands /\allowbreak{} O & request\_id UUID PK; operation varchar(40); actor UUID; payload\_hash char(64); response jsonb; committed\_at timestamptz & Unique command receipt committed with the mutation; excludes passwords/\allowbreak{}secrets. Identical retries replay response.\\
+ops.audit /\allowbreak{} O & id UUID PK; actor UUID; action varchar(40); subject UUID; request\_id UUID; details jsonb; at timestamptz & Append-only user-level audit; no plain credentials.\\
+qrs.cases /\allowbreak{} Q & id UUID PK; batch\_id UUID; reason text; state varchar(12); hold\_state varchar(16); block\_request\_id UUID UQ; effective\_at timestamptz?; close\_reason text?; version int & DRAFT/\allowbreak{}BLOCKING/\allowbreak{}ACTIVE/\allowbreak{}CLOSED; hold state PENDING/\allowbreak{}ACTIVE/\allowbreak{}RELEASE\_PENDING/\allowbreak{}RELEASED. External batch ref validated through O API.\\
+qrs.followups /\allowbreak{} Q & id UUID PK; case\_id FK; allocation\_id UUID; destination\_id UUID; shipped\_snapshot int; state varchar(16); evidence text?; updated\_at timestamptz & UQ(case\_id,allocation\_id); OPEN/\allowbreak{}ACKNOWLEDGED/\allowbreak{}RESOLVED. Shipped snapshot is labeled historical; returned quantity is verified through O, not an independently editable counter.\\
+qrs.case\_events /\allowbreak{} Q & id UUID PK; case\_id FK; request\_id UUID UQ; payload\_hash char(64); response jsonb; actor UUID; action varchar(40); details jsonb; at timestamptz & Immutable state/\allowbreak{}contact/\allowbreak{}retry/\allowbreak{}return/\allowbreak{}release attribution. Persist outstanding intent IDs for reconciliation; do not repeat a return with a fresh ID after a timeout.\\
+\end{longtable}\endgroup
+
+\subsection{Consistency and Correction Requirements}
+Every stock command locks batch rows in deterministic ID order, then affected positions/requests; local movements, projection updates, allocations, holds, command receipt and audit commit together. Reserve locks FEFO candidates before verifying the final complete allocation. Recheck expiry/holds at dispatch. Hold invalidation releases whole affected requests; lock ordering and retry-on-deadlock are mandatory implementation considerations.
+
+Do not distribute one stock transaction across both applications. Quality first persists a BLOCKING intent; Operations commits its authoritative hold; Quality reconciles confirmation. A crash after the Operations commit but before the Quality update leaves stock blocked and Quality pending, recoverable using the same request ID/status query. Case closure does not imply release. Return intent is similarly retried with its original ID; only Operations creates physical inventory.
+
+For balance reconciliation, sum movement inflows minus outflows per batch/location and compare to positions. Transfers affect two locations and preserve total. Allocation changes reservation, not on-hand. A verified return adds on-hand in QUARANTINE; acknowledgment alone adds nothing. Compensation must not rewrite original facts or bypass reservations.
+\subsection{Data and Documentation Requirements}
+Use synthetic products/partners and printed internal QR IDs for coursework. No licensed GS1 identifier or certified interoperability is asserted. Maintain a migration/seed procedure, glossary and acceptance trace. No legal/safety certification or particular deployment vendor is mandated without confirmed requirements.
+
+
+\subsection{Development Methodology and Course Alignment}\label{sec:methodology}
+\subsubsection{Selected method and justification}
+TraceFlow will use a \textbf{hybrid of a structured requirements/design baseline and iterative incremental Agile delivery}, managed with a Kanban workflow and selected Extreme Programming (XP) practices. The Phase 1 checkpoint establishes scope, the SRS, business rules and the required models. Subsequent increments interleave detailed specification, implementation, verification and stakeholder review. Baselining does not prohibit change: a change must update its linked requirements, models and acceptance conditions before inclusion in the next increment.
+
+This selection follows the process lectures' distinction between plan-driven and Agile processes and their observation that practical processes can combine them [C12, pp.3--13]. It fits a seven-person course team that must demonstrate a coherent document and two connected subsystems, while discovering mobile/API and stock-consistency problems early. It does not assume full-time customer participation, a fixed team capacity or an unconfirmed sprint calendar. The process is specified for the project; ceremonies and tests are not represented as already performed.
+
+\subsubsection{Why the alternatives are not the primary method}
+\begin{longtable}{p{.18\linewidth}p{.73\linewidth}}
+\toprule\rowcolor{mint}\textbf{Approach} & \textbf{Fit and decision}\\\midrule\endfirsthead
+\toprule\textbf{Approach} & \textbf{Fit and decision}\\\midrule\endhead\bottomrule\endfoot
+Waterfall & Its explicit stages help organize the Phase 1 submission. Using it rigidly for the whole project would delay Operations/Quality/mobile integration feedback and make discovered requirement changes expensive. Retain the baseline checkpoint, then deliver working increments.\\
+Agile incremental & This is the delivery approach selected after the baseline. Agile does not mean omitting required documentation; the SRS and models evolve with reviewed increments. Work is decomposed into observable end-to-end behaviors.\\
+Scrum & A viable Agile framework if the team adopts its roles, sprint goal, backlog and full event cadence. Fixed sprint commitments and role/event overhead are not established for this team, so the project does not claim to use full Scrum. Short reviews and retrospectives can be used without mislabeling the process Scrum.\\
+XP & Testing, small releases, refactoring, pairing and continuous integration fit the risky stock/hold work [C12, pp.32--36]. The team adopts these practices selectively. Full XP, including its collaboration expectations, has not been established and does not alone define the course's submission checkpoints.\\
+Kanban & Selected to manage flow: Ready, Doing, Review and Done; limit each member to one active implementation item. It exposes blocked API/data work and accommodates different student availability. It is a flow-management method, not a substitute for requirements/design/testing.\\
+V-model & Early links from requirements to verification are useful and retained through the AC matrix. A rigid sequential application offers less flexibility for unknown mobile/service interactions; use its verification discipline within increments rather than as the overall lifecycle.\\
+Reuse-oriented & Reuse framework authentication, Bootstrap components and database infrastructure instead of rebuilding them. The central inventory/recall requirements still need custom design and validation; no established component assembly alone defines this project's lifecycle.\\
+\end{longtable}
+Waterfall/incremental/reuse are process-model choices; Agile expresses a development approach, while Scrum, Kanban and XP provide different structures/practices. They are not seven equivalent programming technologies. XP means Extreme Programming.
+
+\subsubsection{Backlog, increments and change control}
+The feature families in Section 4 form the initial epics. Each story links to its FR, UC and acceptance condition. Order the backlog by dependency and risk: identity/catalog and one receipt; reservation/dispatch; Quality hold/trace; recovery/reporting. Each increment must cross the required client/service/data boundaries and demonstrate a useful result. Do not implement two isolated applications and postpone their first integration until the end.
+\begin{longtable}{p{.16\linewidth}p{.42\linewidth}p{.33\linewidth}}
+\toprule\rowcolor{mint}\textbf{Increment} & \textbf{User story and linked requirement} & \textbf{Observable acceptance}\\\midrule\endfirsthead
+\toprule\textbf{Increment} & \textbf{User story and linked requirement} & \textbf{Observable acceptance}\\\midrule\endhead\bottomrule\endfoot
+1: receive & As an operator, I want to receive a batch from my phone so that recorded stock matches the delivery. FR-08/15/27; UC-02. & Given a valid receipt, when the same request is retried, then one receipt/stock effect exists and both clients fetch its IDs.\\
+2: dispatch & As a warehouse operator, I want eligible FEFO allocation so that I can dispatch the full requested quantity without over-reserving. FR-11/13/29; UC-04. & Given competing requests, when reservations run concurrently, then committed allocations never exceed eligible stock.\\
+3: protect & As a quality officer, I want a confirmed batch hold so that later dispatch cannot use the affected stock. FR-17/18; UC-05. & Given a lost reply after O commits, when Q reconciles the same command, then the stock remains blocked and Q eventually confirms one hold.\\
+4: recover & As a quality officer, I want traceable verified returns so that recipient follow-up and physical stock stay distinct. FR-19--25; UC-06--08. & Given a shipped allocation, when a valid return is verified, then O records it in quarantine and the case report shows actual returned quantity.\\
+\end{longtable}
+At a work session, each owner reports completed evidence, next task and blockers. Review the working increment and hold a short improvement discussion at its end. Arsany maintains the ordered backlog and resolves integration decisions; the whole team estimates and reviews work. This is not an assertion that Arsany is a certified Product Owner or that Scrum events have occurred.
+
+Log each change with ID, origin, rationale, owner and affected FR/BR/UC/model/table/AC links. A change is Done when the specification is consistent, the relevant code/contract checks pass where implemented, a reviewer has inspected it and the increment can be demonstrated. Phase 1 Done instead means complete rubric evidence, consistent models, successful document compilation and team discussion preparation; it does not claim implementation tests have passed.
+
+\subsubsection{Verification, validation and lecture/tutorial coverage}
+\textbf{Verification} checks whether requirements/models and the later implementation agree: inspect traceability, multiplicities, permitted states, quantity invariants and API contracts. \textbf{Validation} checks whether these behaviors solve the intended user problem: walkthroughs/prototypes with warehouse and quality representatives. No interview or user approval is invented. Requirements are reviewed for validity, consistency, completeness, realism and verifiability [C3, pp.47--49].
+\begin{longtable}{p{.25\linewidth}p{.67\linewidth}}
+\toprule\rowcolor{mint}\textbf{Course source} & \textbf{Concrete project evidence}\\\midrule\endfirsthead
+\toprule\textbf{Course source} & \textbf{Concrete project evidence}\\\midrule\endhead\bottomrule\endfoot
+C0; R1; S1 & Six-section SRS and Appendices A--C; rubric evidence index; user requirements, domain boundary and complete analysis/design models.\\
+C12; T1 & Hybrid process rationale; ordered backlog, small increments, Kanban flow, selective XP practices, verification and validation.\\
+C3; T2 & User goals become feature families/stories, uniquely identified shall requirements, stimulus/response sequences and measurable NFRs. Quantified NFRs specify product quality; this development process supplies organizational constraints, and Section 3 defines interface contracts. No unconfirmed external regulation is asserted.\\
+C4; T3 & Receiving/dispatch/recall are processes; FEFO, holds and return bounds are rules. Detailed UCs drive activities/swimlanes, system boundaries and interface actions. Use-case associations are not temporal ordering; include/extend is used only when justified.\\
+R1 models & SSDs show black-box events; detailed sequences show internal/cross-subsystem collaboration. Classes contain behavior and multiplicities; ERDs specify persistent keys/relationships. The acceptance trace connects these views.\\
+\end{longtable}
+The supplied material covers process/requirements/use-case/activity concepts most directly. Detailed class/sequence/database conventions are expressed explicitly in the model captions; no unsupplied later lecture content is claimed as reviewed. The report covers applicable concepts through project evidence rather than reproducing every lecture slide.

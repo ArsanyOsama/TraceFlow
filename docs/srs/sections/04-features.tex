@@ -1,0 +1,79 @@
+\section{System Features}
+\subsection{Identity and warehouse setup}
+\subsubsection{Description and Priority}
+High priority. Ownership: I/\allowbreak{}O. Identity and warehouse setup is part of the initial assessed release.
+\subsubsection{Stimulus/Response Sequences}
+User submits access/\allowbreak{}setup data; verify active role and uniqueness, then return authorized session/\allowbreak{}record or reject without change.
+\subsubsection{Functional Requirements}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\begin{longtable}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.7\linewidth}}
+\toprule\rowcolor{mint}\textbf{ID} & \textbf{Owner} & \textbf{The system shall}\\\midrule
+\endfirsthead
+\toprule\rowcolor{mint}\textbf{ID} & \textbf{Owner} & \textbf{The system shall}\\\midrule
+\endhead\bottomrule\endfoot
+\hypertarget{FR-01}{}\hyperlink{trace:FR-01}{FR-01} & I & Authenticate an active user with email/\allowbreak{}password; provide verified identity and role claims to authorized subsystem requests.\\
+\hypertarget{FR-02}{}\hyperlink{trace:FR-02}{FR-02} & I & Invalidate the current credential on logout; deny further protected access with that credential.\\
+\hypertarget{FR-03}{}\hyperlink{trace:FR-03}{FR-03} & I & Allow an administrator to create an account with unique normalized email and a temporary password requiring replacement.\\
+\hypertarget{FR-04}{}\hyperlink{trace:FR-04}{FR-04} & I & Allow an administrator to update account roles/\allowbreak{}activation while retaining at least one active administrator.\\
+\hypertarget{FR-05}{}\hyperlink{trace:FR-05}{FR-05} & O & Allow a warehouse manager to maintain a product with unique SKU and one defined integer stock unit.\\
+\hypertarget{FR-06}{}\hyperlink{trace:FR-06}{FR-06} & O & Allow a warehouse manager to maintain supplier/\allowbreak{}destination partner records with a declared partner role.\\
+\hypertarget{FR-07}{}\hyperlink{trace:FR-07}{FR-07} & O & Allow a warehouse manager to maintain named NORMAL/\allowbreak{}QUARANTINE storage locations.\\
+\end{longtable}\endgroup
+\subsection{Stock receipt, movement and dispatch}
+\subsubsection{Description and Priority}
+High priority. Ownership: O. Stock receipt, movement and dispatch is part of the initial assessed release.
+\subsubsection{Stimulus/Response Sequences}
+Operator submits a receipt/\allowbreak{}movement/\allowbreak{}request. Operations validates eligibility, locks affected batches/\allowbreak{}positions and atomically posts a result; conflicts return an actionable error.
+\subsubsection{Functional Requirements}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\begin{longtable}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.7\linewidth}}
+\toprule\rowcolor{mint}\textbf{ID} & \textbf{Owner} & \textbf{The system shall}\\\midrule
+\endfirsthead
+\toprule\rowcolor{mint}\textbf{ID} & \textbf{Owner} & \textbf{The system shall}\\\midrule
+\endhead\bottomrule\endfoot
+\hypertarget{FR-08}{}\hyperlink{trace:FR-08}{FR-08} & O & Post a positive receipt into a location, identifying product, supplier lot, expiry and quantity; create the batch/\allowbreak{}position/\allowbreak{}movement atomically.\\
+\hypertarget{FR-09}{}\hyperlink{trace:FR-09}{FR-09} & O & Transfer available quantity between distinct locations in one atomic, attributable movement without changing warehouse total on-hand.\\
+\hypertarget{FR-10}{}\hyperlink{trace:FR-10}{FR-10} & O & Show current on-hand, reserved and available quantities by product, batch and location with eligibility indicators.\\
+\hypertarget{FR-11}{}\hyperlink{trace:FR-11}{FR-11} & O & Reserve the full requested quantity using eligible stock in FEFO order; reject insufficient availability without a partial reservation.\\
+\hypertarget{FR-12}{}\hyperlink{trace:FR-12}{FR-12} & O & Cancel an undispatched request and release all its active allocations atomically.\\
+\hypertarget{FR-13}{}\hyperlink{trace:FR-13}{FR-13} & O & Dispatch a reserved request only after rechecking hold, expiry and allocations; persist outbound movements and destination references atomically.\\
+\hypertarget{FR-14}{}\hyperlink{trace:FR-14}{FR-14} & O & Correct a posted receipt/\allowbreak{}transfer using a linked compensating movement and reason, rejecting corrections that break stock/\allowbreak{}reservation invariants.\\
+\hypertarget{FR-15}{}\hyperlink{trace:FR-15}{FR-15} & O/\allowbreak{}Q & Deduplicate mutating commands by request ID and payload hash, returning the original result for an identical retry and rejecting changed-payload reuse.\\
+\hypertarget{FR-27}{}\hyperlink{trace:FR-27}{FR-27} & O & Resolve a scanned internal batch QR identifier on mobile, showing authorized batch details and permitting manual identifier entry.\\
+\hypertarget{FR-29}{}\hyperlink{trace:FR-29}{FR-29} & O & Serialize hold, reserve, transfer and dispatch eligibility decisions on the same batch lock; reject stale expected versions.\\
+\end{longtable}\endgroup
+\subsection{Quality holds, traceability and recovery}
+\subsubsection{Description and Priority}
+High priority. Ownership: Q/\allowbreak{}O. Quality holds, traceability and recovery is part of the initial assessed release.
+\subsubsection{Stimulus/Response Sequences}
+Quality creates a case and requests a hold. Operations commits the guard; Quality confirms activation, coordinates destinations and requests returns or explicit release. Unknown outcomes remain pending.
+\subsubsection{Functional Requirements}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\begin{longtable}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.7\linewidth}}
+\toprule\rowcolor{mint}\textbf{ID} & \textbf{Owner} & \textbf{The system shall}\\\midrule
+\endfirsthead
+\toprule\rowcolor{mint}\textbf{ID} & \textbf{Owner} & \textbf{The system shall}\\\midrule
+\endhead\bottomrule\endfoot
+\hypertarget{FR-16}{}\hyperlink{trace:FR-16}{FR-16} & Q & Allow a quality officer to create a case for one validated batch with a nonempty reason.\\
+\hypertarget{FR-17}{}\hyperlink{trace:FR-17}{FR-17} & Q/\allowbreak{}O & Activate a case only after Operations confirms its case-specific hold has committed; release affected reservations and block subsequent allocations/\allowbreak{}dispatch.\\
+\hypertarget{FR-18}{}\hyperlink{trace:FR-18}{FR-18} & Q & Keep an unconfirmed block in BLOCKING and retry/\allowbreak{}query Operations using the same command identity, without falsely reporting protected stock.\\
+\hypertarget{FR-19}{}\hyperlink{trace:FR-19}{FR-19} & Q/\allowbreak{}O & Retrieve current on-hand and historical dispatched allocations up to the effective hold time, labeling snapshot time and destination quantities.\\
+\hypertarget{FR-20}{}\hyperlink{trace:FR-20}{FR-20} & Q & Record recipient follow-up state and attributable resolution evidence for each affected dispatched allocation.\\
+\hypertarget{FR-21}{}\hyperlink{trace:FR-21}{FR-21} & Q/\allowbreak{}O & Record verified returns through Operations against a dispatched allocation, bounded by shipped-minus-returned quantity and received into QUARANTINE.\\
+\hypertarget{FR-22}{}\hyperlink{trace:FR-22}{FR-22} & Q & Close an active case only when every follow-up is resolved and a closure reason is recorded; closure shall not automatically release a hold.\\
+\hypertarget{FR-23}{}\hyperlink{trace:FR-23}{FR-23} & Q/\allowbreak{}O & Release only the requesting case hold after an explicit quality decision/\allowbreak{}reason and Operations acknowledgment; other active holds shall remain effective.\\
+\end{longtable}\endgroup
+\subsection{Reports, audit and connected access}
+\subsubsection{Description and Priority}
+High priority. Ownership: O/\allowbreak{}Q/\allowbreak{}I. Reports, audit and connected access is part of the initial assessed release.
+\subsubsection{Stimulus/Response Sequences}
+User chooses a permitted report/\allowbreak{}detail or a service command arrives; resolve scope, return attributable committed data or explicit denial/\allowbreak{}unavailability.
+\subsubsection{Functional Requirements}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\begin{longtable}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.7\linewidth}}
+\toprule\rowcolor{mint}\textbf{ID} & \textbf{Owner} & \textbf{The system shall}\\\midrule
+\endfirsthead
+\toprule\rowcolor{mint}\textbf{ID} & \textbf{Owner} & \textbf{The system shall}\\\midrule
+\endhead\bottomrule\endfoot
+\hypertarget{FR-24}{}\hyperlink{trace:FR-24}{FR-24} & O & Generate authorized stock/\allowbreak{}expiry reports with filters, quantity definitions and generation time.\\
+\hypertarget{FR-25}{}\hyperlink{trace:FR-25}{FR-25} & Q & Generate a case report distinguishing affected dispatches, verified returns, follow-up resolution and current held inventory.\\
+\hypertarget{FR-26}{}\hyperlink{trace:FR-26}{FR-26} & O/\allowbreak{}Q & Record actor, action, subject, time, request ID and result for successful domain mutations; prohibit ordinary-user audit editing.\\
+\hypertarget{FR-28}{}\hyperlink{trace:FR-28}{FR-28} & I/\allowbreak{}O/\allowbreak{}Q & Enforce active role authorization at every user endpoint and independently verify service identity for cross-subsystem commands.\\
+\hypertarget{FR-30}{}\hyperlink{trace:FR-30}{FR-30} & O/\allowbreak{}Q & Expose stable batch, request, allocation and case IDs through authenticated interfaces so web/\allowbreak{}mobile retrieve consistent committed results.\\
+\end{longtable}\endgroup

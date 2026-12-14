@@ -1,0 +1,35 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+skinparam usecaseBackgroundColor #E2F3ED
+skinparam usecaseBorderColor #258F80
+skinparam packageBorderColor #102D36
+actor Operator
+participant DispatchController as Controller
+participant DispatchService as Service
+participant StockCommand as Command
+participant StockQuery as Rules
+database PostgreSQL as DB
+Operator -> Controller : transition(request,id,"confirm")
+Controller -> Service : transition(id,action,validated,actor)
+Service -> Command : execute("dispatch.confirm",data,actor,closure)
+Command -> DB : begin; advisory lock; sorted batch locks
+Command -> DB : read command receipt
+alt identical committed command
+ DB --> Command : original response
+else new command
+ Command -> Service : execute closure
+ Service -> Rules : eligible(batch,location,date)
+ Rules -> DB : check hold, expiry, location
+ Service -> DB : decrement positions; SHIPPED allocations; movements
+ Service -> DB : increment batch and request versions
+ Command -> DB : insert command receipt + audit; commit
+end
+Command --> Service : result
+Service --> Controller : result
+Controller --> Operator : JSON confirmed result
+@enduml

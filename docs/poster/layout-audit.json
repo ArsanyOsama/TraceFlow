@@ -1,0 +1,102 @@
+{
+  "poster": {
+    "width": 3401.5625,
+    "height": 3779.515625
+  },
+  "images": [
+    {
+      "source": "assets/ecu-logo.png",
+      "loaded": true,
+      "width": 211,
+      "height": 95
+    },
+    {
+      "source": "assets/faculty-logo.png",
+      "loaded": true,
+      "width": 419,
+      "height": 191
+    },
+    {
+      "source": "assets/traceflow-mark.svg",
+      "loaded": true,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "source": "assets/operations.png",
+      "loaded": true,
+      "width": 1366,
+      "height": 1439
+    },
+    {
+      "source": "assets/quality.png",
+      "loaded": true,
+      "width": 1366,
+      "height": 1174
+    }
+  ],
+  "sections": [
+    {
+      "class": "institutional",
+      "top": 105.8125,
+      "bottom": 287.21875
+    },
+    {
+      "class": "hero",
+      "top": 336.34375,
+      "bottom": 789.875
+    },
+    {
+      "class": "top-grid",
+      "top": 850.34375,
+      "bottom": 1606.234375
+    },
+    {
+      "class": "workflow",
+      "top": 1659.140625,
+      "bottom": 2074.875
+    },
+    {
+      "class": "screens",
+      "top": 2135.34375,
+      "bottom": 2891.234375
+    },
+    {
+      "class": "engineering",
+      "top": 2936.578125,
+      "bottom": 3193.578125
+    },
+    {
+      "class": "footer",
+      "top": 3238.921875,
+      "bottom": 3580.109375
+    },
+    {
+      "class": "brand-footer",
+      "top": 3714.390625,
+      "bottom": 3730.390625
+    }
+  ],
+  "overflow": [
+    {
+      "class": "hero",
+      "scrollHeight": 581,
+      "clientHeight": 454
+    },
+    {
+      "class": "architecture",
+      "scrollHeight": 752,
+      "clientHeight": 752
+    },
+    {
+      "class": "workflow",
+      "scrollHeight": 416,
+      "clientHeight": 416
+    },
+    {
+      "class": "engineering",
+      "scrollHeight": 255,
+      "clientHeight": 255
+    }
+  ]
+}

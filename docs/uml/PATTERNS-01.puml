@@ -1,0 +1,46 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+skinparam usecaseBackgroundColor #E2F3ED
+skinparam usecaseBorderColor #258F80
+skinparam packageBorderColor #102D36
+package "Abstraction-Occurrence" {
+ class Product {
+  +sku:string {Eloquent mapped}
+  +unit:string {Eloquent mapped}
+  +batches()
+ }
+ class Batch {
+  +supplier_lot:string {Eloquent mapped}
+  +expiry_date:date {Eloquent mapped}
+  +product()
+ }
+ Product "1" -- "0..*" Batch
+}
+package Delegation {
+ class DispatchService {
+  -allocator:FefoAllocator
+  +transition(id,action,data,actor):array
+ }
+ class FefoAllocator {
+  +allocate(product,quantity,date):array
+ }
+ DispatchService --> FefoAllocator : allocate(...)
+}
+package Immutable {
+ class TraceSnapshot <<final readonly>> {
+  +batchId:string
+  +asOf:string
+  +json:string
+  +toArray():array
+ }
+ note bottom of TraceSnapshot
+ Scalar readonly state; returned arrays are decoded copies.
+ A new object represents a changed snapshot.
+ end note
+}
+@enduml

@@ -1,0 +1,4 @@
+# Project management evidence
+Create/use the authorized Jira project and import jira-import.csv, mapping Issue Type, Summary, Description, Priority and Labels. Suggested flow: Backlog → Ready → In Progress → Review → Testing → Done. Owner names in descriptions are proposed allocations, not completed contributions. Map real Jira accounts, add dependencies, requirement IDs and evidence links, and capture actual board activity. An import CSV alone is not Jira usage evidence.
+
+GitHub connector access was verified for ArsanyOsama. A repository search for TraceFlow in that account returned no matches; the local Git repository has no remote or commits at this checkpoint. No publication was performed. Confirm the team repository before pushing. Keep student IDs and evaluator/course files out of public publication. A local commit alone is not GitHub usage evidence. Record actual remote links and CI outcomes if subsequently executed.

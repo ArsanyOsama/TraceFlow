@@ -1,0 +1,31 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+skinparam usecaseBackgroundColor #E2F3ED
+skinparam usecaseBorderColor #258F80
+skinparam packageBorderColor #102D36
+state "Dispatch request" as Dispatch {
+ [*] --> NEW
+ NEW --> RESERVED : reserve full FEFO allocation
+ RESERVED --> DISPATCHED : confirm + recheck
+ NEW --> CANCELLED : cancel
+ RESERVED --> CANCELLED : cancel/release allocations
+ RESERVED --> NEW : hold invalidates all still-reserved lines
+}
+state "Quality coordination" as Quality {
+ [*] --> DRAFT
+ DRAFT --> BLOCKING : persist hold intent
+ BLOCKING --> ACTIVE : authoritative O acknowledgment
+ BLOCKING --> BLOCKING : timeout / retry same command
+ ACTIVE --> CLOSED : all follow-ups resolved + reason
+}
+note bottom of Quality
+Hold state is orthogonal: PENDING, ACTIVE,
+RELEASE_PENDING, RELEASED.
+Close never releases hold.
+end note
+@enduml

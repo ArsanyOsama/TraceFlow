@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,text=ink,>=Stealth,
+box/.style={draw=teal!85!ink,fill=mint,rounded corners=2pt,text width=3cm,minimum height=.8cm,align=center},
+act/.style={draw=teal!85!ink,fill=mint,rounded corners=5pt,text width=3.3cm,minimum height=.7cm,align=center},
+decision/.style={draw=amber!80!ink,fill=sand,diamond,aspect=2.6,text width=2cm,inner sep=1pt,align=center},
+uc/.style={draw=teal,fill=mint,ellipse,text width=3.5cm,minimum height=.8cm,align=center},
+arr/.style={->,draw=ink,thick},ret/.style={->,draw=slate,dashed},assoc/.style={draw=ink},
+lab/.style={font=\scriptsize,fill=white,inner sep=1pt,align=center},
+note/.style={draw=slate,fill=paper,text width=5cm,inner sep=4pt,align=left}]
+\node[draw=teal!80!ink,fill=paper,align=left,text width=5.5cm,inner sep=4pt](c)at(4,7){\centering\textbf{RecallCase}\par\hrule\smallskip -id; batchId; state; holdState; effectiveAt\par\smallskip\hrule\smallskip +requestHold(); +confirmHold()\\+close(); +requestRelease()};
+\node[draw=teal!80!ink,fill=paper,align=left,text width=5.5cm,inner sep=4pt](f)at(13,7){\centering\textbf{FollowUp}\par\hrule\smallskip -allocationId; destination; state; evidence\par\smallskip\hrule\smallskip +acknowledge(); +resolve()};
+\node[draw=teal!80!ink,fill=paper,align=left,text width=5.5cm,inner sep=4pt](r)at(4,3.2){\centering\textbf{RecallService}\par\hrule\smallskip -operationsPort; caseStore\par\smallskip\hrule\smallskip +trace(); +verifyReturn()\\+reconcilePending(); +release()};
+\node[draw=teal!80!ink,fill=paper,align=left,text width=5.5cm,inner sep=4pt](ev)at(13,3.2){\centering\textbf{CaseEvent}\par\hrule\smallskip -actor; requestId; action; at; details\par\smallskip\hrule\smallskip +append(); +replayResult()};
+
+\draw[assoc](c)--node[lab,above]{1 / 0..*}(f);\draw[arr,dashed](r)--(c);\draw[arr,dashed](r)--(ev);
+\draw[assoc](c.south)--(4,5.2)--(13,5.2)--(ev.north);\node[lab]at(9,5.2){Case 1 / events 0..*};
+\node[note,text width=13.5cm]at(8.5,.6){RecallService depends on the Operations API, not its tables. External batch/allocation references resolve through that contract. Quality owns case/follow-up/events; Operations owns the physical return and hold effect.};
+
+\end{tikzpicture}

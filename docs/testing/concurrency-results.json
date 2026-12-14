@@ -1,0 +1,21 @@
+{
+  "executed_at": "2026-12-14T03:50:39.806388+00:00",
+  "method": "Two separate PHP service processes, separate PostgreSQL connections, simultaneous barrier release; one observed race, not stress/performance proof",
+  "outcomes": [
+    {
+      "status": 200,
+      "result": {
+        "id": "04f138f3-6f3b-4af4-9503-0f76d754cd08",
+        "status": "ACTIVE",
+        "effective_at": "2026-12-14T03:50:38.517877Z",
+        "affected_requests": [
+          "0ba9b30a-2607-437e-8952-1d056f6d865e"
+        ]
+      }
+    },
+    {
+      "status": 409,
+      "message": "Stale request version. Refresh first."
+    }
+  ]
+}

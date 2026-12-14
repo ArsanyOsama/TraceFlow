@@ -1,0 +1,6 @@
+# Model inventory
+The unchanged Phase 1 diagram set is in ../baseline/phase1/diagrams. Phase 2 editable PlantUML sources here describe current classes and workflow, with planned/unverified client behavior explicitly labeled. Each current PlantUML source has an SVG rendering generated with PlantUML 1.2026.10. Open index.html for the gallery. No decorative image substitutes for UML.
+
+Retain UC-01–08 as trace groups, split independent goals into suffixes. Reserve and dispatch both include the required shared eligibility behavior (StockQuery::eligible). FEFO remains a delegated algorithm step. Manual identification extends Identify Batch at capture identifier when manually selected or camera unavailable. Receipt-detail validation remains a step, not an artificial reuse goal. Reconcile uncertain hold is independently initiated after an uncertain response, not a forced extend dependency. Case close has no include dependency on release.
+
+Initial domain models remain baseline CD-01/CD-02. Implementation MVC views are MVC-OPS/MVC-QRS and reflect Query Builder persistence rather than inventing model classes. Object values are explicitly illustrative. Final synchronization against all completed code and rendered visual inspection is pending.

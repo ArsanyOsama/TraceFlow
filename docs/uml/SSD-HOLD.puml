@@ -1,0 +1,34 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+actor "Quality officer" as User
+participant ":Quality system" as Q
+participant ":Operations system" as O
+User -> Q : POST /api/cases/{id}/confirm(expected_version)
+Q -> O : GET /api/holds/{case}
+alt no existing hold
+ O --> Q : 404
+ Q -> O : POST /api/holds(stable command_id, case, batch, reason)
+ alt confirmed response
+  O --> Q : ACTIVE + effective_at
+  Q --> User : ACTIVE case
+ else response lost or unavailable
+  Q --> User : 503; state remains BLOCKING
+  User -> Q : retry confirm(current case version)
+  Q -> O : GET /api/holds/{case}
+  O --> Q : authoritative ACTIVE + effective_at
+  Q --> User : reconciled ACTIVE case
+ end
+else committed hold found
+ O --> Q : authoritative ACTIVE + effective_at
+ Q --> User : reconciled ACTIVE case
+end
+note over Q
+Pending versus confirmed state is externally visible behavior.
+The SSD intentionally hides internal database transactions.
+end note
+@enduml

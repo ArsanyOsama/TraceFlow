@@ -1,0 +1,717 @@
+{
+  "executed_at": "2026-12-14T03:29:33.980582+00:00",
+  "environment": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9",
+  "server": "PHP 8.4 built-in single-process development server with OPcache enabled for CLI; local PostgreSQL 17.6; not production FPM",
+  "data": {
+    "batches": 500,
+    "movements": 5000,
+    "concurrent_users": 20,
+    "reads": 100
+  },
+  "p95_seconds": 3.9828477999544702,
+  "target_seconds": 2,
+  "status": "FAIL",
+  "raw": [
+    {
+      "user": 1,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 2.835485699994024,
+      "status": "PASS"
+    },
+    {
+      "user": 1,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.9780666999868117,
+      "status": "PASS"
+    },
+    {
+      "user": 1,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.7480412000440992,
+      "status": "PASS"
+    },
+    {
+      "user": 1,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.7431574999936856,
+      "status": "PASS"
+    },
+    {
+      "user": 1,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.7960645999992266,
+      "status": "PASS"
+    },
+    {
+      "user": 2,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 2.4542579000117257,
+      "status": "PASS"
+    },
+    {
+      "user": 2,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.9741394000011496,
+      "status": "PASS"
+    },
+    {
+      "user": 2,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.7678121000062674,
+      "status": "PASS"
+    },
+    {
+      "user": 2,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.73180060001323,
+      "status": "PASS"
+    },
+    {
+      "user": 2,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.806667600001674,
+      "status": "PASS"
+    },
+    {
+      "user": 3,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 3.617149199999403,
+      "status": "PASS"
+    },
+    {
+      "user": 3,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.9543525999761187,
+      "status": "PASS"
+    },
+    {
+      "user": 3,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.7184848000179045,
+      "status": "PASS"
+    },
+    {
+      "user": 3,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.8263580999919213,
+      "status": "PASS"
+    },
+    {
+      "user": 3,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.7415682999999262,
+      "status": "PASS"
+    },
+    {
+      "user": 4,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 2.6423446999979205,
+      "status": "PASS"
+    },
+    {
+      "user": 4,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.9756531000020914,
+      "status": "PASS"
+    },
+    {
+      "user": 4,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.7595982999773696,
+      "status": "PASS"
+    },
+    {
+      "user": 4,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.735899100021925,
+      "status": "PASS"
+    },
+    {
+      "user": 4,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.8035774000454694,
+      "status": "PASS"
+    },
+    {
+      "user": 5,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 4.585269200033508,
+      "status": "PASS"
+    },
+    {
+      "user": 5,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.9361420999630354,
+      "status": "PASS"
+    },
+    {
+      "user": 5,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.6866623999667354,
+      "status": "PASS"
+    },
+    {
+      "user": 5,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.8537664000177756,
+      "status": "PASS"
+    },
+    {
+      "user": 5,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.7386014999938197,
+      "status": "PASS"
+    },
+    {
+      "user": 6,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 4.375863799999934,
+      "status": "PASS"
+    },
+    {
+      "user": 6,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.952963300049305,
+      "status": "PASS"
+    },
+    {
+      "user": 6,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.6874435000354424,
+      "status": "PASS"
+    },
+    {
+      "user": 6,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.855208399996627,
+      "status": "PASS"
+    },
+    {
+      "user": 6,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.7338681000401266,
+      "status": "PASS"
+    },
+    {
+      "user": 7,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 1.866970199975185,
+      "status": "PASS"
+    },
+    {
+      "user": 7,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.975124499993399,
+      "status": "PASS"
+    },
+    {
+      "user": 7,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.79788450000342,
+      "status": "PASS"
+    },
+    {
+      "user": 7,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.698278299998492,
+      "status": "PASS"
+    },
+    {
+      "user": 7,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.830796999973245,
+      "status": "PASS"
+    },
+    {
+      "user": 8,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 4.184172800043598,
+      "status": "PASS"
+    },
+    {
+      "user": 8,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.9554711999953724,
+      "status": "PASS"
+    },
+    {
+      "user": 8,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.692092099983711,
+      "status": "PASS"
+    },
+    {
+      "user": 8,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.8486385000287555,
+      "status": "PASS"
+    },
+    {
+      "user": 8,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.736865300044883,
+      "status": "PASS"
+    },
+    {
+      "user": 9,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 3.81268380000256,
+      "status": "PASS"
+    },
+    {
+      "user": 9,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.9429921999690123,
+      "status": "PASS"
+    },
+    {
+      "user": 9,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.7107655000290833,
+      "status": "PASS"
+    },
+    {
+      "user": 9,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.8455031999619678,
+      "status": "PASS"
+    },
+    {
+      "user": 9,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.732861199998297,
+      "status": "PASS"
+    },
+    {
+      "user": 10,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 1.104985200043302,
+      "status": "PASS"
+    },
+    {
+      "user": 10,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.9329481999739073,
+      "status": "PASS"
+    },
+    {
+      "user": 10,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.8577199999708682,
+      "status": "PASS"
+    },
+    {
+      "user": 10,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.6868801999953575,
+      "status": "PASS"
+    },
+    {
+      "user": 10,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.852270200033672,
+      "status": "PASS"
+    },
+    {
+      "user": 11,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 2.0588240000070073,
+      "status": "PASS"
+    },
+    {
+      "user": 11,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.9791025000158697,
+      "status": "PASS"
+    },
+    {
+      "user": 11,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.788828700024169,
+      "status": "PASS"
+    },
+    {
+      "user": 11,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.7092575999558903,
+      "status": "PASS"
+    },
+    {
+      "user": 11,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.8178809999953955,
+      "status": "PASS"
+    },
+    {
+      "user": 12,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 3.2289554000017233,
+      "status": "PASS"
+    },
+    {
+      "user": 12,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.959168499975931,
+      "status": "PASS"
+    },
+    {
+      "user": 12,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.7316180000198074,
+      "status": "PASS"
+    },
+    {
+      "user": 12,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.786629099980928,
+      "status": "PASS"
+    },
+    {
+      "user": 12,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.7783388000098057,
+      "status": "PASS"
+    },
+    {
+      "user": 13,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 4.788929799979087,
+      "status": "PASS"
+    },
+    {
+      "user": 13,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.9238072999869473,
+      "status": "PASS"
+    },
+    {
+      "user": 13,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.6819692000281066,
+      "status": "PASS"
+    },
+    {
+      "user": 13,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.854361900012009,
+      "status": "PASS"
+    },
+    {
+      "user": 13,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.735984099970665,
+      "status": "PASS"
+    },
+    {
+      "user": 14,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 3.420875400013756,
+      "status": "PASS"
+    },
+    {
+      "user": 14,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.95688060001703,
+      "status": "PASS"
+    },
+    {
+      "user": 14,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.7221087999641895,
+      "status": "PASS"
+    },
+    {
+      "user": 14,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.8249035999760963,
+      "status": "PASS"
+    },
+    {
+      "user": 14,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.7420691000297666,
+      "status": "PASS"
+    },
+    {
+      "user": 15,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 4.001538900018204,
+      "status": "PASS"
+    },
+    {
+      "user": 15,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.9456031999434344,
+      "status": "PASS"
+    },
+    {
+      "user": 15,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.699872699973639,
+      "status": "PASS"
+    },
+    {
+      "user": 15,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.846328000014182,
+      "status": "PASS"
+    },
+    {
+      "user": 15,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.7338943000067957,
+      "status": "PASS"
+    },
+    {
+      "user": 16,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 1.288522400020156,
+      "status": "PASS"
+    },
+    {
+      "user": 16,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.9417477999813855,
+      "status": "PASS"
+    },
+    {
+      "user": 16,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.8509183999849483,
+      "status": "PASS"
+    },
+    {
+      "user": 16,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.686819299997296,
+      "status": "PASS"
+    },
+    {
+      "user": 16,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.8493114999728277,
+      "status": "PASS"
+    },
+    {
+      "user": 17,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 2.252885499969125,
+      "status": "PASS"
+    },
+    {
+      "user": 17,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.9828477999544702,
+      "status": "PASS"
+    },
+    {
+      "user": 17,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.7707756999880075,
+      "status": "PASS"
+    },
+    {
+      "user": 17,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.7249087000382133,
+      "status": "PASS"
+    },
+    {
+      "user": 17,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.810286699968856,
+      "status": "PASS"
+    },
+    {
+      "user": 18,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 1.4764829000341706,
+      "status": "PASS"
+    },
+    {
+      "user": 18,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.9627960000070743,
+      "status": "PASS"
+    },
+    {
+      "user": 18,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.837499899964314,
+      "status": "PASS"
+    },
+    {
+      "user": 18,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.674015900003724,
+      "status": "PASS"
+    },
+    {
+      "user": 18,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.847229100007098,
+      "status": "PASS"
+    },
+    {
+      "user": 19,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 1.6626232999842614,
+      "status": "PASS"
+    },
+    {
+      "user": 19,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.9713237999822013,
+      "status": "PASS"
+    },
+    {
+      "user": 19,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.824323499982711,
+      "status": "PASS"
+    },
+    {
+      "user": 19,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.6876764000044204,
+      "status": "PASS"
+    },
+    {
+      "user": 19,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.8339788999874145,
+      "status": "PASS"
+    },
+    {
+      "user": 20,
+      "read": 1,
+      "endpoint": "stock",
+      "seconds": 3.0380957999732345,
+      "status": "PASS"
+    },
+    {
+      "user": 20,
+      "read": 2,
+      "endpoint": "trace",
+      "seconds": 3.9708248000242747,
+      "status": "PASS"
+    },
+    {
+      "user": 20,
+      "read": 3,
+      "endpoint": "stock",
+      "seconds": 3.7361283999634907,
+      "status": "PASS"
+    },
+    {
+      "user": 20,
+      "read": 4,
+      "endpoint": "trace",
+      "seconds": 3.753281400015112,
+      "status": "PASS"
+    },
+    {
+      "user": 20,
+      "read": 5,
+      "endpoint": "stock",
+      "seconds": 3.8053384000086226,
+      "status": "PASS"
+    }
+  ]
+}

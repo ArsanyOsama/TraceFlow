@@ -1,0 +1,10 @@
+{
+  "executed_at": "2026-12-14T03:38:29.163476+00:00",
+  "source_database": "tf_verify_20261214033819",
+  "restored_database": "tf_verify_20261214033819_restore",
+  "seconds": 1.7469667000113986,
+  "target_seconds": 1800,
+  "counts": "500|5000|5000",
+  "status": "PASS",
+  "method": "Custom pg_dump archive restored into a separately created database on the same local PostgreSQL instance; count/quantity integrity verified. Not a separate-machine disaster recovery drill."
+}

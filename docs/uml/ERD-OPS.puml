@@ -1,0 +1,134 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+entity "identity.users" as identity_users {
+  id : uuid <<PK>>
+  name : varchar(160)
+  email : varchar(200)
+  password : varchar(255)
+  roles : jsonb
+  active : boolean
+  must_change_password : boolean
+  created_at : timestamptz
+}
+entity "identity.tokens" as identity_tokens {
+  id : uuid <<PK>>
+  user_id : uuid
+  token_hash : char(64)
+  expires_at : timestamptz
+  revoked_at : timestamptz
+}
+entity "ops.products" as ops_products {
+  id : uuid <<PK>>
+  sku : varchar(60)
+  name : varchar(160)
+  unit : varchar(30)
+  active : boolean
+}
+entity "ops.partners" as ops_partners {
+  id : uuid <<PK>>
+  name : varchar(160)
+  role : varchar(20)
+  contact : varchar(254)?
+  active : boolean
+}
+entity "ops.locations" as ops_locations {
+  id : uuid <<PK>>
+  name : varchar(100)
+  kind : varchar(16)
+  code : varchar(40) <<UQ>>
+  active : boolean
+}
+entity "ops.batches" as ops_batches {
+  id : uuid <<PK>>
+  product_id : uuid
+  supplier_id : uuid
+  supplier_lot : varchar(100)
+  expiry_date : date
+  received_at : timestamptz
+  version : integer
+}
+entity "ops.positions" as ops_positions {
+  batch_id : uuid
+  location_id : uuid
+  qty : integer
+}
+entity "ops.dispatches" as ops_dispatches {
+  id : uuid <<PK>>
+  product_id : uuid
+  destination_id : uuid
+  qty : integer
+  planned_dispatch_date : date
+  state : varchar(16)
+  version : integer
+}
+entity "ops.allocations" as ops_allocations {
+  id : uuid <<PK>>
+  dispatch_id : uuid
+  batch_id : uuid
+  location_id : uuid
+  qty : integer
+  state : varchar(12)
+  shipped_at : timestamptz
+}
+entity "ops.holds" as ops_holds {
+  case_id : uuid <<PK>>
+  batch_id : uuid
+  reason : text
+  effective_at : timestamptz
+  released_at : timestamptz
+}
+entity "ops.commands" as ops_commands {
+  request_id : uuid <<PK>>
+  operation : varchar(40)
+  actor : uuid
+  payload_hash : char(64)
+  response : jsonb
+  committed_at : timestamptz
+}
+entity "ops.movements" as ops_movements {
+  id : uuid <<PK>>
+  batch_id : uuid
+  kind : varchar(20)
+  from_location : uuid
+  to_location : uuid
+  qty : integer
+  allocation_id : uuid
+  reverses_id : uuid
+  case_id : uuid
+  actor : uuid
+  request_id : uuid
+  reason : text
+  at : timestamptz
+}
+entity "ops.audit" as ops_audit {
+  id : uuid <<PK>>
+  actor : uuid
+  action : varchar(40)
+  subject : uuid
+  request_id : uuid
+  details : jsonb
+  at : timestamptz
+}
+identity_tokens "0..*" --> "1" identity_users : user_id
+ops_batches "0..*" --> "1" ops_products : product_id
+ops_batches "0..*" --> "1" ops_partners : supplier_id
+ops_positions "0..*" --> "1" ops_batches : batch_id
+ops_positions "0..*" --> "1" ops_locations : location_id
+ops_dispatches "0..*" --> "1" ops_products : product_id
+ops_dispatches "0..*" --> "1" ops_partners : destination_id
+ops_allocations "0..*" --> "1" ops_dispatches : dispatch_id
+ops_allocations "0..*" --> "1" ops_batches : batch_id
+ops_allocations "0..*" --> "1" ops_locations : location_id
+ops_holds "0..*" --> "1" ops_batches : batch_id
+ops_movements "0..*" --> "1" ops_batches : batch_id
+ops_movements "0..*" --> "0..1" ops_locations : from_location
+ops_movements "0..*" --> "0..1" ops_locations : to_location
+ops_movements "0..*" --> "0..1" ops_allocations : allocation_id
+ops_movements "0..*" --> "0..1" ops_movements : reverses_id
+ops_movements "0..*" --> "1" identity_users : actor
+@enduml

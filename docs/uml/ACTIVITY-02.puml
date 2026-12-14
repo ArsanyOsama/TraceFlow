@@ -1,0 +1,28 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+skinparam usecaseBackgroundColor #E2F3ED
+skinparam usecaseBorderColor #258F80
+skinparam packageBorderColor #102D36
+start
+:Validate full outbound request;
+:Lock authoritative stock transaction;
+if (Eligible stock sufficient?) then (yes)
+ :Delegate deterministic FEFO selection;
+ :Persist full reservation;
+ :Later dispatch confirmation;
+ if (Version and eligibility still valid?) then (yes)
+  :Post immutable dispatch movement;
+  :Commit quantity + allocation + command + audit;
+ else (no)
+  :Reject without partial mutation;
+ endif
+else (no)
+ :Reject with no partial reservation;
+endif
+stop
+@enduml

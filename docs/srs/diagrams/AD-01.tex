@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,text=ink,>=Stealth,
+box/.style={draw=teal!85!ink,fill=mint,rounded corners=2pt,text width=3cm,minimum height=.8cm,align=center},
+act/.style={draw=teal!85!ink,fill=mint,rounded corners=5pt,text width=3.3cm,minimum height=.7cm,align=center},
+decision/.style={draw=amber!80!ink,fill=sand,diamond,aspect=2.6,text width=2cm,inner sep=1pt,align=center},
+uc/.style={draw=teal,fill=mint,ellipse,text width=3.5cm,minimum height=.8cm,align=center},
+arr/.style={->,draw=ink,thick},ret/.style={->,draw=slate,dashed},assoc/.style={draw=ink},
+lab/.style={font=\scriptsize,fill=white,inner sep=1pt,align=center},
+note/.style={draw=slate,fill=paper,text width=5cm,inner sep=4pt,align=left}]
+\draw[slate!40](-0.2999999999999998,-.2)rectangle(6.3,9.4);\node[font=\bfseries]at(3,9.05){Operator};
+\draw[slate!40](6.7,-.2)rectangle(13.3,9.4);\node[font=\bfseries]at(10,9.05){Operations};
+\draw[slate!40](13.7,-.2)rectangle(20.3,9.4);\node[font=\bfseries]at(17,9.05){Dispatch action};
+
+\fill[ink](3,8.5)circle(.1);\node[act](receipt)at(3,7.4){Enter receipt / batch / expiry / request ID};
+\node[act](post)at(10,7.4){Validate; lock batch; commit receipt + position + audit};
+\node[act](request)at(3,5.3){Request product quantity and destination};\node[decision](enough)at(10,5.3){Eligible FEFO stock enough?};
+\node[act](reject)at(3,3.1){Show shortage/conflict; no partial allocation};
+\node[act](reserve)at(10,3.1){Reserve full quantity under batch locks};
+\node[act](pick)at(17,3.1){Pick / request dispatch};\node[act](check)at(17,1.25){Recheck hold/expiry/version; commit dispatch or reject};
+\draw[arr](3,8.4)--(receipt);\draw[arr](receipt)--(post);\draw[arr](post.south)--(10,6.3)--(3,6.3)--(request.north);
+\draw[arr](request)--(enough);\draw[arr](enough)--node[lab,above]{[no]}(reject);\draw[arr](enough)--node[lab,right]{[yes]}(reserve);\draw[arr](reserve)--(pick);\draw[arr](pick)--(check);
+\draw[ink,fill=white](17,0)circle(.16);\fill[ink](17,0)circle(.09);\draw[arr](check)--(17,.18);
+\draw[ink,fill=white](3,1.6)circle(.16);\fill[ink](3,1.6)circle(.09);\draw[arr](reject)--(3,1.78);
+
+\end{tikzpicture}

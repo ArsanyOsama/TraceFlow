@@ -1,0 +1,48 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+skinparam usecaseBackgroundColor #E2F3ED
+skinparam usecaseBorderColor #258F80
+skinparam packageBorderColor #102D36
+actor "Warehouse / Quality staff" as Staff
+component "Browser\nBlade + Bootstrap" as Web
+component "Flutter Android client\nsource checkpoint; build pending" as Mobile
+package "Operations :8000" {
+ [Routes / Identity / Role middleware] as ORoutes
+ [Controllers + FormRequests] as OC
+ [Stock services / StockCommand] as OS
+ [Eloquent + Query Builder] as OM
+}
+package "Quality :8001" {
+ [Routes / Identity middleware] as QR
+ [CaseController] as QC
+ [CaseService] as QS
+ [OperationsClient] as API
+}
+database "PostgreSQL\nops + identity\nrole tf_ops" as ODB
+database "PostgreSQL\nqrs\nrole tf_quality" as QDB
+Staff --> Web
+Staff --> Mobile
+Web --> ORoutes
+Web --> QR
+Mobile --> ORoutes : REST + opaque user token
+Mobile --> QR : REST + opaque user token
+ORoutes --> OC
+OC --> OS
+OS --> OM
+OM --> ODB
+QR --> QC
+QC --> QS
+QS --> QDB
+QS --> API
+API --> ORoutes : user token + scoped service key
+note bottom of API
+No direct stock SQL from Quality.
+No cross-app transaction.
+Intent first, authoritative O commit, Q confirmation.
+end note
+@enduml

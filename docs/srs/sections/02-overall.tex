@@ -1,0 +1,26 @@
+\section{Overall Description}
+\subsection{Product Perspective}
+Two independently runnable Laravel backend applications expose separate APIs and web workspaces. Operations owns stock and the identity endpoint. Quality owns cases and coordination. One PostgreSQL server contains separate \texttt{ops} and \texttt{qrs} schemas; Operations owns \texttt{identity}. Quality accesses stock only through the Operations API. The two subsystems have distinct business responsibilities and data ownership while sharing infrastructure. Figure \ref{fig:ARCH-01} shows the boundary.
+\subsection{Product Functions}
+Operations provides catalog setup, receipts, location movements, FEFO reservations, dispatch, hold enforcement, verified return receipts and stock reports. Quality provides case creation, confirmed hold orchestration, impact trace, recipient follow-up, closure/release decisions and case reports. Both enforce identity, attribution and retry contracts. Quality cannot directly modify balances even though both schemas use the same database server.
+\subsection{User Classes and Characteristics}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\begin{longtable}{>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.7\linewidth}}
+\toprule\rowcolor{mint}\textbf{Role} & \textbf{Main goals and permitted scope}\\\midrule
+\endfirsthead
+\toprule\rowcolor{mint}\textbf{Role} & \textbf{Main goals and permitted scope}\\\midrule
+\endhead\bottomrule\endfoot
+Warehouse operator & Frequent mobile receiving, lookup, transfer, reserve and dispatch; stock read access; no quality release or account management.\\
+Warehouse manager & Operator capabilities plus product/\allowbreak{}partner/\allowbreak{}location administration, corrections and stock reports.\\
+Quality officer & Case/\allowbreak{}hold/\allowbreak{}release/\allowbreak{}follow-up decisions and trace reports; returns requested through Operations; no direct stock-table edits.\\
+Administrator & Account and role configuration; business actions require the relevant additional role. Retain at least one active administrator.\\
+Subsystem service & Authenticated machine principal allowed only documented hold/\allowbreak{}trace/\allowbreak{}return commands with an attributable acting user. Not a human superuser.\\
+\end{longtable}\endgroup
+
+\subsection{Operating Environment}
+Development uses student laptops, a local PostgreSQL instance, two PHP application processes and Android emulator/phone; no specialist scanner, paid cloud or physical sensor is required. Website baseline: documented Chrome/Edge at desktop and mobile widths. The selected technology families are Laravel, Blade/HTML/Bootstrap, Flutter and PostgreSQL. Supported compatible patch versions will be recorded in dependency lockfiles and the setup guide at the implementation gate. No offline mutation is promised.
+\subsection{Design and Implementation Constraints}
+Each subsystem has its own controllers, services, migrations, tests and database credentials. Quality has no Operations table-write privileges. Operations must serialize hold and dispatch decisions on the same batch lock. Use one transaction per authoritative local stock mutation, idempotent cross-subsystem commands and explicit pending states; no distributed transaction or message broker is required. Separate databases were rejected initially because they add failure/reconciliation work without improving this pilot's requirements.
+\subsection{User Documentation}
+Deliver a short operator receipt/dispatch guide, quality hold/return guide, role matrix and reproducible setup/backup instructions. The companion implementation roadmap contains architecture decisions and delivery gates; it is not part of the normative SRS.
+\subsection{Assumptions and Dependencies}
+Packaged food is the academic prototype category, with the operating policies explicitly fixed by the business-rule table. Adapting the prototype to a real distributor requires validation of its handling policies. Both subsystems depend on Operations identity verification for new protected requests. A Quality outage does not remove existing Operations holds. An Operations outage prevents Quality from confirming new holds. Physical handling, recipient honesty and verified quantities require human evidence. The seven student identities are recorded on the cover. No live customer approval, current implementation deadline or specific Systems Programming requirement is assumed.

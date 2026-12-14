@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,text=ink,>=Stealth,
+box/.style={draw=teal!85!ink,fill=mint,rounded corners=2pt,text width=3cm,minimum height=.8cm,align=center},
+act/.style={draw=teal!85!ink,fill=mint,rounded corners=5pt,text width=3.3cm,minimum height=.7cm,align=center},
+decision/.style={draw=amber!80!ink,fill=sand,diamond,aspect=2.6,text width=2cm,inner sep=1pt,align=center},
+uc/.style={draw=teal,fill=mint,ellipse,text width=3.5cm,minimum height=.8cm,align=center},
+arr/.style={->,draw=ink,thick},ret/.style={->,draw=slate,dashed},assoc/.style={draw=ink},
+lab/.style={font=\scriptsize,fill=white,inner sep=1pt,align=center},
+note/.style={draw=slate,fill=paper,text width=5cm,inner sep=4pt,align=left}]
+\node[draw=teal,fill=paper,text width=5.5cm,align=left,inner sep=4pt](case)at(4,7){\textbf{qrs.cases}\\PK id; external batch\_id\\UQ block\_request\_id; state; hold\_state};
+\node[draw=teal,fill=paper,text width=5.5cm,align=left,inner sep=4pt](follow)at(13,7){\textbf{qrs.followups}\\PK id; FK case\_id\\external allocation/destination IDs\\UQ case+allocation; shipped snapshot};
+\node[draw=teal,fill=paper,text width=5.5cm,align=left,inner sep=4pt](event)at(4,3.2){\textbf{qrs.case\_events}\\PK id; FK case\_id\\UQ request\_id; payload hash/result\\actor; action; details; timestamp};
+
+\node[box,text width=5cm,fill=white](api)at(13,3.2){Operations API references\\Batch / shipped allocation / identity\\No cross-schema stock writes};
+\draw[assoc](case)--node[lab,above]{1 / 0..*}(follow);\draw[assoc](case)--node[lab,left]{1 / 0..*}(event);
+\draw[arr,dashed](follow)--(api);\draw[arr,dashed](case.south)--(4,5)--(13,5)--(api.north);
+\node[note,text width=14cm]at(8.5,.6){Only case\_id is a local Quality FK. External UUIDs are validated through Operations and retained for historical evidence. Returned quantity is read from authoritative Operations movements; it is not an editable second inventory counter.};
+
+\end{tikzpicture}

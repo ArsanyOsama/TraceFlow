@@ -1,0 +1,38 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+skinparam usecaseBackgroundColor #E2F3ED
+skinparam usecaseBorderColor #258F80
+skinparam packageBorderColor #102D36
+object "product:Product" as P {
+ sku = SYN-FOOD
+ unit = box
+}
+object "batch:Batch" as B {
+ supplier_lot = DEMO-LOT
+ expiry_date = 2027-12-31
+}
+object "normal:stdClass" as N {
+ qty = 40 
+}
+object "returned:stdClass" as R {
+ qty = 5
+ location_kind = QUARANTINE
+}
+object "case:stdClass" as C {
+ state = CLOSED
+ hold_state = ACTIVE
+}
+P -- B
+B -- N
+B -- R
+C ..> B : external UUID
+note bottom of C
+Illustrative valid record snapshot before explicit release.\nPositions and cases are Query Builder stdClass records.
+Not an exported database screenshot or measured state.
+end note
+@enduml

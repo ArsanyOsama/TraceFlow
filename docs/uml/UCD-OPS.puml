@@ -1,0 +1,44 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+skinparam usecaseBackgroundColor #E2F3ED
+skinparam usecaseBorderColor #258F80
+skinparam packageBorderColor #102D36
+left to right direction
+actor "Warehouse operator" as Operator
+actor "Warehouse manager" as Manager
+actor Administrator as Admin
+Manager --|> Operator
+rectangle "Warehouse Operations" {
+ usecase "UC-01 Access / setup\n(detailed admin/catalog goals)" as Access
+ usecase "UC-02 Receive batch" as Receive
+ usecase "UC-02.I Identify batch\nextension point: capture identifier" as Identify
+ usecase "UC-02.M Enter ID manually" as Manual
+ usecase "UC-03 Transfer available stock" as Transfer
+ usecase "UC-03.C Compensate movement" as Correct
+ usecase "UC-04.R Reserve full request" as Reserve
+ usecase "UC-04.D Confirm dispatch" as Dispatch
+ usecase "UC-04.E Check stock eligibility" as Eligible
+ usecase "UC-08 Stock report" as Report
+}
+Operator -- Receive
+Operator -- Identify
+Operator -- Transfer
+Operator -- Reserve
+Operator -- Dispatch
+Manager -- Correct
+Manager -- Access
+Admin -- Access
+Operator -- Report
+Reserve ..> Eligible : <<include>>
+Dispatch ..> Eligible : <<include>>
+Manual ..> Identify : <<extend>>\n[manual input chosen / camera unavailable]
+note bottom of Reserve
+FEFO is a step delegated to FefoAllocator.
+Reserve and dispatch are separate actions.
+end note
+@enduml

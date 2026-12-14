@@ -1,0 +1,81 @@
+{
+  "executed_at": "2026-12-14T03:52:49.350891+00:00",
+  "method": "HTTP session + CSRF login + server rendering, no visual/browser interaction claim",
+  "results": [
+    {
+      "workspace": "operations",
+      "page": "dashboard",
+      "status": "PASS"
+    },
+    {
+      "workspace": "operations",
+      "page": "inventory",
+      "status": "PASS"
+    },
+    {
+      "workspace": "operations",
+      "page": "catalog",
+      "status": "PASS"
+    },
+    {
+      "workspace": "operations",
+      "page": "receive",
+      "status": "PASS"
+    },
+    {
+      "workspace": "operations",
+      "page": "transfer",
+      "status": "PASS"
+    },
+    {
+      "workspace": "operations",
+      "page": "dispatch",
+      "status": "PASS"
+    },
+    {
+      "workspace": "operations",
+      "page": "corrections",
+      "status": "PASS"
+    },
+    {
+      "workspace": "operations",
+      "page": "reports",
+      "status": "PASS"
+    },
+    {
+      "workspace": "operations",
+      "page": "password",
+      "status": "PASS"
+    },
+    {
+      "workspace": "quality",
+      "page": "dashboard",
+      "status": "PASS"
+    },
+    {
+      "workspace": "quality",
+      "page": "cases",
+      "status": "PASS"
+    },
+    {
+      "workspace": "quality",
+      "page": "recovery",
+      "status": "PASS"
+    },
+    {
+      "workspace": "quality",
+      "page": "reports",
+      "status": "PASS"
+    },
+    {
+      "workspace": "admin",
+      "page": "accounts",
+      "status": "PASS"
+    },
+    {
+      "workspace": "admin",
+      "page": "password",
+      "status": "PASS"
+    }
+  ]
+}
