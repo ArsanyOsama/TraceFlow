@@ -1,0 +1,15 @@
+{
+  "verified_at": "2026-12-14T12:38:51.065845+00:00",
+  "repository": "https://github.com/ArsanyOsama/TraceFlow",
+  "visibility": "private",
+  "source_commit": "304d81a7ace07e18df05bcd63f492d1f8a763d16",
+  "remote_main_verified": "304d81a7ace07e18df05bcd63f492d1f8a763d16",
+  "push": "PASS",
+  "jira_project": "https://traceflow-ecu.atlassian.net/jira/software/projects/TF/boards/2",
+  "jira_issues_exported": 18,
+  "notes": [
+    "Actual source commit and remote reference matched.",
+    "Offline bundle includes reachable source history; private student information must stay private.",
+    "Jira intended owners are not invented account assignments."
+  ]
+}
