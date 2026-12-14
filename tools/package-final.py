@@ -79,7 +79,7 @@ file(root/'SUBMISSION_CHECKLIST.md',uni/'ACCEPTANCE_MATRIX.md')
 # Final file-level inspection and hash manifest; private synthetic example passwords are intentional.
 manifest=[]
 for path in sorted(delivery.rglob('*')):
- if not path.is_file():continue
+ if not path.is_file() or path == delivery/'FILE_MANIFEST.json':continue
  rel=path.relative_to(delivery)
  assert not any(part in banned for part in rel.parts),str(rel)
  assert not(path.name.startswith('.env')and path.name!='.env.example'),str(rel)
