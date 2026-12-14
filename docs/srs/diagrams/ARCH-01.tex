@@ -1,23 +1,32 @@
-\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,text=ink,>=Stealth,
-box/.style={draw=teal!85!ink,fill=mint,rounded corners=2pt,text width=3cm,minimum height=.8cm,align=center},
-act/.style={draw=teal!85!ink,fill=mint,rounded corners=5pt,text width=3.3cm,minimum height=.7cm,align=center},
-decision/.style={draw=amber!80!ink,fill=sand,diamond,aspect=2.6,text width=2cm,inner sep=1pt,align=center},
-uc/.style={draw=teal,fill=mint,ellipse,text width=3.5cm,minimum height=.8cm,align=center},
-arr/.style={->,draw=ink,thick},ret/.style={->,draw=slate,dashed},assoc/.style={draw=ink},
-lab/.style={font=\scriptsize,fill=white,inner sep=1pt,align=center},
-note/.style={draw=slate,fill=paper,text width=5cm,inner sep=4pt,align=left}]
-
-\node[box](web)at(2,7.1){Website\\Operations / Quality workspaces};
-\node[box](app)at(2,3.2){Flutter Android app\\Warehouse and quality actions};
-\draw[teal,dashed,rounded corners](5,.8)rectangle(12,8.3);\node[font=\bfseries]at(8.5,7.9){Operations backend (O)};
-\node[box](ops)at(8.5,6.5){Identity + stock services\\Receipt / reserve / dispatch};
-\node[box](guard)at(8.5,3){Batch lock + hold enforcement\\Sole stock writer};
-\draw[slate,dashed,rounded corners](13.1,4.9)rectangle(19.5,8.3);\node[font=\bfseries]at(16.3,7.9){Quality backend (Q)};
-\node[box](q)at(16.3,6.5){Case / trace / follow-up\\Own service + schema};
-\node[box,text width=5.3cm,fill=paper](db)at(16.3,1.8){One PostgreSQL server\\identity + ops owned by O\\qrs owned by Q};
-\draw[arr](web)--(ops);\draw[arr](web.north)--(2,8.8)--(16.3,8.8)--(q.north);
-\draw[arr](app)--(guard);\draw[arr](app.south)--(2,.2)--(20,.2)--(20,6.5)--(q.east);
-\draw[arr](q)--node[lab,above]{hold / trace / return API}(ops);\draw[arr](ops)--(guard);
-\draw[arr](guard)--node[lab,above]{ops transactions}(db);\draw[arr](q)--node[lab,right]{qrs only}(db);
-
+\begin{tikzpicture}[font=\small,text=ink,>=Stealth,
+box/.style={draw=teal,fill=mint,rounded corners=2pt,text width=5.2cm,align=center,minimum height=.8cm},
+client/.style={box,fill=paper,text width=5.4cm},arr/.style={->,draw=ink,thick},
+lab/.style={font=\scriptsize,fill=white,inner sep=2pt,align=center}]
+\node[client](web)at(6,13.4){Browser workspaces\\Bootstrap / server-rendered Blade};
+\node[client](mobile)at(18,13.4){Flutter Android companion\\Opaque token / REST v1};
+\draw[teal,dashed](2,4.1)rectangle(10,11.7);
+\draw[slate,dashed](14,4.1)rectangle(22,11.7);
+\node[font=\bfseries]at(6,11.25){Operations backend :8000};
+\node[font=\bfseries]at(18,11.25){Quality backend :8001};
+\node[box](oroute)at(6,10){Routes + identity / role middleware};
+\node[box](oc)at(6,8.55){Controllers + FormRequests};
+\node[box](os)at(6,7.05){Stock services / StockCommand};
+\node[box](om)at(6,5.55){Owned persistence\\Eloquent + Query Builder};
+\node[box](qr)at(18,10){Routes + identity middleware};
+\node[box](qc)at(18,8.55){CaseController / validation};
+\node[box](qs)at(18,7.05){CaseService / case coordination};
+\node[box](api)at(18,5.55){OperationsClient\\Version / response validation};
+\draw[arr](oroute)--(oc);\draw[arr](oc)--(os);\draw[arr](os)--(om);
+\draw[arr](qr)--(qc);\draw[arr](qc)--(qs);\draw[arr](qs)--(api);
+\draw[arr](web)--(oroute);\draw[arr](mobile)--(qr);
+\draw[arr](web.east)--(12,13.4)--(12,12.4)--(18,12.4)--(qr.north);
+\draw[arr](mobile.west)--(12,13.4)--(12,12)--(6,12)--(oroute.north);
+\draw[arr](api.west)--(12,5.55)--(12,10)--node[lab,above]{user token +\\scoped service key}(oroute.east);
+\draw[ink,fill=paper](2,.2)rectangle(22,3.1);
+\node[font=\bfseries]at(12,2.7){One PostgreSQL server :55432};
+\node[box,fill=white](odb)at(6,1.65){ops + identity schemas\\Owned by tf\_ops};
+\node[box,fill=white](qdb)at(18,1.65){qrs schema\\Owned by tf\_quality};
+\draw[arr](om)--node[lab,right]{local transactions}(odb);
+\draw[arr](qs.east)--(22.7,7.05)--(22.7,1.65)--node[lab,below]{qrs only}(qdb.east);
+\node[font=\scriptsize,align=center]at(12,-.35){Independent application transactions. No direct Operations-table access from Quality.};
 \end{tikzpicture}

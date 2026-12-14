@@ -1,0 +1,16 @@
+{
+  "status": "PLANNED; not executed",
+  "session": "20261214-1504",
+  "main_product": "MAIN-20261214-1504",
+  "main_lot": "MAIN-LOT-20261214-1504",
+  "fefo_product": "FEFO-20261214-1504",
+  "retry_product": "RETRY-20261214-1504",
+  "supplier": "Supplier-20261214-1504",
+  "destination_A": "Destination-A-20261214-1504",
+  "destination_B": "Destination-B-20261214-1504",
+  "normal_A": "Normal-A-20261214-1504",
+  "normal_B": "Normal-B-20261214-1504",
+  "quarantine": "Quarantine-20261214-1504",
+  "main_expiry": "2027-06-30",
+  "note": "Create through UI; use product names as unique SKUs. MAIN100/60/40/5 story is isolated. Existing TF-1042 untouched."
+}

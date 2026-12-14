@@ -47,9 +47,12 @@ file(root/'mobile/README.md',folders['05']/'VERIFICATION.md')
 file(root/'docs/testing/android-artifact.json',folders['05']/'android-artifact.json')
 for name in ['android-build.log','android-native-test.log','android-device-results.json','android-device.log','apk-verification.txt']:
  if(root/'docs/testing'/name).exists():file(root/'docs/testing'/name,folders['05']/name)
-file(root/'docs/poster/TraceFlow_V5_Preview.png',folders['06']/'TraceFlow_V5_Preview.png')
-tree(root/'docs/poster/assets',folders['06']/'Institutional and reference assets')
-file(root/'docs/poster/APPROVED_V5_IMPORT.md',folders['06']/'APPROVED_V5_IMPORT.md')
+# Approved current poster is V6.1; historical V5 is never a final print asset.
+old_preview=folders['06']/'TraceFlow_V5_Preview.png'
+if old_preview.exists():old_preview.unlink() # only the previously generated delivery copy; source retained
+for poster_dir in ['approved-v6.1','final-authentic-screenshots','assets']:
+ tree(root/'docs/poster'/poster_dir,folders['06']/poster_dir)
+file(root/'docs/poster/POSTER_FINAL_CONTENT.md',folders['06']/'POSTER_FINAL_CONTENT.md')
 tree(root/'docs/discussion',folders['07'])
 file(root/'CODE_MAP.md',folders['07']/'CODE_MAP.md')
 tree(root/'docs/project-management',folders['08']/'Jira')
@@ -67,12 +70,12 @@ for name in ['run-local.py','router.php','worker-proxy.py','create-demo.py']:
  file(root/'tools'/name,uni/'Source Code/tools'/name)
 file(root/'docs/installation.md',uni/'Source Code/INSTALLATION.md')
 file(root/'README.md',uni/'Source Code/README.md')
-for name in ['CODE_MAP.md','PROJECT_STATE.md','TEST_EVIDENCE.md','SUBMISSION_CHECKLIST.md']:
+for name in ['CODE_MAP.md','TEST_EVIDENCE.md','SUBMISSION_CHECKLIST.md']:
  file(root/name,uni/'Source Code'/name)
 file(root/'docs/installation.md',uni/'Source Code/docs/installation.md')
 file(root/'docs/discussion/READ_THIS_FIRST.md',uni/'Source Code/docs/discussion/READ_THIS_FIRST.md')
 for path in (root/'docs/testing').rglob('*'):
- if path.is_file()and allowed(path,root/'docs/testing'):file(path,uni/'Testing and Evidence'/path.relative_to(root/'docs/testing'))
+ if path.is_file()and allowed(path,root/'docs/testing') and path.suffix.lower()!='.log':file(path,uni/'Testing and Evidence'/path.relative_to(root/'docs/testing'))
 file(root/'docs/project-management/LIVE_PROJECTS.md',uni/'Jira and GitHub links.md')
 file(root/'SUBMISSION_CHECKLIST.md',uni/'ACCEPTANCE_MATRIX.md')
 (uni/'READ_BEFORE_SUBMITTING.md').write_text(blockers,encoding='utf-8')

@@ -17,7 +17,7 @@ package Tests as T
 H --> S
 S --> M
 H ..> V
-S --> D : persisted schema contract
+S ..> D : schema contract
 T ..> H
 T ..> S
 @enduml

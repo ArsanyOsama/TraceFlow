@@ -17,11 +17,12 @@ database PostgreSQL as DB
 Operator -> Controller : transition(request,id,"confirm")
 Controller -> Service : transition(id,action,validated,actor)
 Service -> Command : execute("dispatch.confirm",data,actor,closure)
-Command -> DB : begin; advisory lock; sorted batch locks
-Command -> DB : read command receipt
+Command -> DB : begin; advisory lock
+Command -> DB : read command receipt / validate actor + payload hash
 alt identical committed command
- DB --> Command : original response
+ DB --> Command : original response\n Command -> DB : commit replay transaction
 else new command
+ Command -> DB : lock batches in sorted order
  Command -> Service : execute closure
  Service -> Rules : eligible(batch,location,date)
  Rules -> DB : check hold, expiry, location

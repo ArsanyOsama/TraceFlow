@@ -348,7 +348,7 @@
             }
           },
           "comment": {
-            "total": 1,
+            "total": 2,
             "comments": [
               {
                 "id": "10005",
@@ -358,6 +358,15 @@
                 },
                 "body": "Final documentation acceptance executed: 28-page SRS compiled successfully in desktop compiler and Tectonic; all pages visually inspected, revised evidence pages rechecked, landscape class views reviewed. All seven cover IDs checked. Submitted Phase 1 baseline:28 files byte-identical. 19 UML views, editable/rendered sources supplied. docs/testing/report-qa.json records final PDF SHA-256. Human submission gates remain explicitly documented.",
                 "created": "2026-12-14T14:40+0200"
+              },
+              {
+                "id": "10007",
+                "author": {
+                  "accountId": "712020:e012b4ac-df40-40d5-a6fe-5ef5d1a205cd",
+                  "displayName": "Arsany Osama Armia Kamel"
+                },
+                "body": "Academic correction verified14December2026:35-page edition2.2 compiled in desktop and Tectonic, all35 pages visually inspected.22 embedded diagram figures, original eight general UCs restored with justified include/extend, physical ERDs and actual internal sequences corrected, four actual MVC views and patterns/object/communication/package diagrams embedded. All28 submitted baseline files byte-identical; seven IDs reverified. Full manual template is inside report. docs/testing/report-qa.json records PDF hash. No manual/human outcome claimed.",
+                "created": "2026-12-14T15:18+0200"
               }
             ]
           }
@@ -370,9 +379,9 @@
           "summary": "Execute manual test table and record demonstration video",
           "description": "Intended team owner: Mina. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: Manual testing rubric.\n\nAcceptance criteria:  \nRun documented positive and negative scenarios, record actual outcomes/screens/video, reconcile defects. Clearly distinguish automated checks and human execution.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
           "status": {
-            "name": "To Do",
+            "name": "In Progress",
             "statusCategory": {
-              "name": "To Do"
+              "name": "In Progress"
             }
           },
           "labels": [
@@ -386,7 +395,18 @@
             }
           },
           "comment": {
-            "total": 0
+            "total": 1,
+            "comments": [
+              {
+                "id": "10008",
+                "author": {
+                  "accountId": "712020:e012b4ac-df40-40d5-a6fe-5ef5d1a205cd",
+                  "displayName": "Arsany Osama Armia Kamel"
+                },
+                "body": "Human acceptance kit prepared:24 manageable MT steps map to original MAN-01..10; exact roles/pages/inputs/expectations; observations.csv, video time index, isolated planned MAIN100/60/40/5 data, controlled replay/fault helpers and validated result importer. Current manual results:0 PASS,24 NOT RUN. Actual human observations and recording are required. Web login pages both returned200; begin GroupA(MT01/02/03).",
+                "created": "2026-12-14T15:18+0200"
+              }
+            ]
           }
         }
       },
@@ -509,9 +529,9 @@
           "summary": "Import approved V5 poster and verify print handoff",
           "description": "Intended team owner: Shahd Ashry. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: Printed poster bonus.\n\nAcceptance criteria:  \nImport approved V5 preview and 90\u00d7100 cm print master if accessible. Preserve approved composition; missing print PDF is an import blocker, not a reason to recreate. Proofread dean/instructor and confirm physical printing.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
           "status": {
-            "name": "To Do",
+            "name": "In Progress",
             "statusCategory": {
-              "name": "To Do"
+              "name": "In Progress"
             }
           },
           "labels": [
@@ -525,7 +545,18 @@
             }
           },
           "comment": {
-            "total": 0
+            "total": 1,
+            "comments": [
+              {
+                "id": "10009",
+                "author": {
+                  "accountId": "712020:e012b4ac-df40-40d5-a6fe-5ef5d1a205cd",
+                  "displayName": "Arsany Osama Armia Kamel"
+                },
+                "body": "Approval updated from owner's closure prompt: current poster is V6.1, The Connected Batch,60cm wide x100cm tall. V5/V5.1 are historical and not final print masters. Verified final content/statistics and authentic runtime screenshot provenance prepared in docs/poster. Approved V6.1 native/print files not found locally; import/proof/physical print remains open; creative direction not recreated.",
+                "created": "2026-12-14T15:18+0200"
+              }
+            ]
           }
         }
       },
@@ -536,9 +567,9 @@
           "summary": "Verify clean installation, discussion and final archives",
           "description": "Intended team owner: Arsany. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: Final delivery and individual discussion.\n\nAcceptance criteria:  \nReproduce from clean source; prepare seven-member explanations and demo guide; produce requested eight-folder delivery plus university-only and complete-master ZIPs; verify manifests and secret/cache exclusions.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
           "status": {
-            "name": "To Do",
+            "name": "In Progress",
             "statusCategory": {
-              "name": "To Do"
+              "name": "In Progress"
             }
           },
           "labels": [

@@ -1,0 +1,23 @@
+[
+  {
+    "file": "operations-dashboard-desktop.png",
+    "source": "docs\\testing\\screenshots\\operations-dashboard-desktop.png",
+    "kind": "actual automated Chrome runtime capture",
+    "execution_metadata": "docs/testing/browser-results.json",
+    "not": "illustrative artwork or human manual test"
+  },
+  {
+    "file": "operations-reports-desktop.png",
+    "source": "docs\\testing\\screenshots\\operations-reports-desktop.png",
+    "kind": "actual automated Chrome runtime capture",
+    "execution_metadata": "docs/testing/browser-results.json",
+    "not": "illustrative artwork or human manual test"
+  },
+  {
+    "file": "quality-reports-desktop.png",
+    "source": "docs\\testing\\screenshots\\quality-reports-desktop.png",
+    "kind": "actual automated Chrome runtime capture",
+    "execution_metadata": "docs/testing/browser-results.json",
+    "not": "illustrative artwork or human manual test"
+  }
+]

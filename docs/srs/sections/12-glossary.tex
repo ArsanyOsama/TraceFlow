@@ -1,0 +1,16 @@
+\section{Glossary}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\begin{longtable}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.66\linewidth}}
+\toprule\rowcolor{mint}\textbf{Term} & \textbf{Meaning}\\\midrule
+\endfirsthead
+\toprule\rowcolor{mint}\textbf{Term} & \textbf{Meaning}\\\midrule
+\endhead\bottomrule\endfoot
+Batch /\allowbreak{} lot & Internally unique product-supplier-lot identity with expiry; a supplier lot string alone is not globally unique.\\
+On-hand /\allowbreak{} reserved /\allowbreak{} available & Physically recorded stock; committed allocation; eligible unreserved quantity respectively.\\
+FEFO & First Expiry, First Out; here with deterministic ties and requested-date eligibility.\\
+Hold /\allowbreak{} quarantine & A batch allocation/\allowbreak{}dispatch block; a physical storage-location classification. They are distinct.\\
+Trace cutoff & Effective Operations hold time used to identify earlier shipped allocations; current on-hand is labeled separately.\\
+Idempotency & Same request identity and payload yields one business effect despite retries.\\
+O /\allowbreak{} Q /\allowbreak{} I & Warehouse Operations subsystem; Quality \& Recall subsystem; shared identity capability owned by Operations.\\
+SSD /\allowbreak{} detailed sequence & Actor-to-black-box system events; internal collaboration implementing those events.\\
+\end{longtable}\endgroup
+

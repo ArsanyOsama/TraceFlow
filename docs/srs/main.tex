@@ -23,7 +23,7 @@
 \titlespacing*{\section}{0pt}{12pt}{5pt}\titlespacing*{\subsection}{0pt}{8pt}{3pt}\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
 \arrayrulecolor{teal!55}\AtBeginEnvironment{longtable}{\rowcolors{2}{paper}{white}}
 \pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{ink}{TraceFlow | Phase 2 SRS and implementation}}
-\fancyhead[R]{\small O + Q subsystem design}\fancyfoot[L]{\small 14 December 2026 | Version 2.1}\fancyfoot[R]{\thepage}
+\fancyhead[R]{\small O + Q subsystem design}\fancyfoot[L]{\small 14 December 2026 | Version 2.2}\fancyfoot[R]{\thepage}
 \newsavebox{\diagramBox}
 \newcommand{\model}[3]{%
 \par\medskip\noindent\textbf{\textcolor{teal}{#1}\quad #2}\par\hypertarget{model:#1}{}
@@ -38,7 +38,7 @@
 {\Huge\bfseries TraceFlow\par}\vspace{3mm}
 {\LARGE Batch Inventory and Recall Coordination\par}\vspace{9mm}
 {\Large Software Requirements Specification\\[2mm]and Implementation Report\par}
-{\large Phase 2 verification edition; baseline requirements retained\par}\vspace{8mm}
+{\large Phase 2 project report\par}\vspace{8mm}
 \colorbox{mint}{\parbox{.94\linewidth}{\vspace{3mm}\textbf{Two connected business subsystems}\\[2mm]Warehouse Operations: physical inventory and dispatch authority.\\Quality \& Recall: cases, impact tracing and recovery coordination.\vspace{3mm}}}
 \vspace{8mm}\par
 \textbf{Course:} Software Engineering, CSC3201\\
@@ -55,10 +55,10 @@ Shahd Mohamed Galal & 692400483\\
 Shahd Ashry Saber & 692400460\\
 \bottomrule\end{tabularx}
 \par\medskip
-Prepared using the supplied IEEE-style template. Requirements, implementation, tests and models are cross-referenced. Actual evidence and outstanding human acceptance are distinguished explicitly. Physical poster printing, individual discussion and five-person usability validation are not claimed as completed.
+Prepared using the supplied IEEE-style SRS template. This report specifies the two business subsystems, their implemented design, requirement traceability and verification results.
 \end{titlepage}
 \hypersetup{pageanchor=true}\pagenumbering{arabic}\tableofcontents
-\paragraph{Revision history.} 24 October 2026: v1.0, two-subsystem requirements/design baseline. 12 November 2026: v1.1, Phase 1 discussion edition; verified team names/IDs, explicit methodology selection, course alignment and final design consistency updates.
+\paragraph{Revision history.} 24 October 2026: v1.0, two-subsystem requirements/design baseline. 12 November 2026: v1.1, Phase 1 discussion edition; verified team names/IDs, explicit methodology selection, course alignment and final design consistency updates. 14 December 2026: v2.2, implemented schema and MVC models, restored general use-case diagram, design-pattern and interaction diagrams, and verification results.
 \clearpage
 \input{sections/01-introduction.tex}
 \input{sections/02-overall.tex}
@@ -70,7 +70,10 @@ Prepared using the supplied IEEE-style template. Requirements, implementation, t
 \input{sections/08-models.tex}
 \clearpage
 \input{sections/09-trace.tex}
-\input{sections/10-tbd.tex}
 \clearpage
 \input{sections/11-implementation.tex}
+\clearpage
+\input{sections/10-tbd.tex}
+\appendix
+\input{sections/12-glossary.tex}
 \end{document}

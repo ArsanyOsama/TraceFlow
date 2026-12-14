@@ -1,11 +1,16 @@
-# Submission status — human acceptance still open
-The requested digital delivery packages contain the implemented system and actual evidence. They are **not unconditionally submission-ready** while these actions remain open:
-1. Execute the human manual test table and record the required demonstration/test video. Prepared NOT RUN rows are not replaced with fabricated outcomes.
-2. Run NFR-06 with five representative operators: five-minute introduction, at least four of five completing receipt and batch lookup unaided within three minutes. No participant/time result is invented.
-3. Import the approved V5 print-master PDF (not found locally), proof the older checkpoint metrics/Android label against final evidence, and physically print. The supplied preview is not the print master; the approved poster has not been recreated.
-4. Rehearse/attend the seven-member discussion; arrange actual teammate/TA access to the private Jira/GitHub projects.
-5. Confirm the rubric's 20-point header versus visible 12 core + 6 bonus allocation, and the poster roster requirement (approved V5 omits the roster per the newer preference).
+# What the team must do personally
+1. Arsany + one tester/narrator: execute the manual session in docs/testing/manual/START_HERE.md. Start with Group A only. Record actual screen actions, microphone narration, results and timestamps in observations.csv. All24 steps currently NOT RUN.
+2. Reem/Mina or designated facilitators: recruit five representative operators and run the exact NFR-06 sheet in docs/testing/usability/RUN_STUDY.md. Return the actual CSV; participation alone is not acceptance.
+3. Phone owner: free additional INTERNAL storage using your own chosen personal files/apps; no unrelated data is removed by project tools. Reconnect/unlock/authorize USB. The normal APK is mobile/build/app/outputs/flutter-apk/app-debug.apk. Install with the project's adb, forward8000/8001 and open TraceFlow. Use the prepared TF1042-QR card for actual camera recognition; retain any failure.
+4. Design/print owner: import the approved V6.1 native file and60x100cm print PDF; use POSTER_FINAL_CONTENT.md for final statistics/authentic screenshots. Obtain printer proof/profile/bleed instructions; approve and physically print. No approved V6.1 file was found locally.
+5. Arsany: obtain real GitHub usernames and Jira account emails for the six teammates and TA. Grant only appropriate private access; do not make coursework public. Confirm group number and the rubric's20-versus-listed18 mark discrepancy with TA.
+6. All seven: rehearse FINAL_DISCUSSION_GUIDE.md and individually explain the system and source. Intended review allocations are not fabricated past contributions.
+After actual observations/video/usability/poster files arrive, the report/results/acceptance matrix and both final ZIPs are rebuilt together. The old ZIPs are superseded and must not be submitted unchanged.
 
-The Android 16 native workflow, normal debug build, backend tests and clean setup are recorded separately; a future production HTTPS deployment and camera recognition have not been validated. These limitations are stated rather than represented as tested.
-
-6. Free additional internal phone storage and install the final normal APK. Android blocked the replacement install; the earlier native on-phone workflow passed. Signature, normal entrypoint and archive integrity are verified; final replacement launch is not claimed.
+## Android commands from the D: project root, after USB authorization and freeing internal storage
+    .\.runtime\android-sdk\platform-tools\adb.exe devices
+    .\.runtime\android-sdk\platform-tools\adb.exe install -r .\mobile\build\app\outputs\flutter-apk\app-debug.apk
+    .\.runtime\android-sdk\platform-tools\adb.exe reverse tcp:8000 tcp:8000
+    .\.runtime\android-sdk\platform-tools\adb.exe reverse tcp:8001 tcp:8001
+    .\.runtime\android-sdk\platform-tools\adb.exe shell am start -n edu.ecu.traceflow.traceflow_mobile/.MainActivity
+If installation fails, retain the exact error and do not mark the normal APK installed. Both backends must run. Do not delete unrelated phone data.

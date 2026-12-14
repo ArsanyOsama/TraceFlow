@@ -1,0 +1,46 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F3F7F9
+actor "Quality officer" as User
+participant CaseController as C
+participant CaseService as S
+database "qrs schema" as Q
+participant OperationsClient as Client
+participant "Operations API\nQualityGatewayController / HoldService" as O
+participant StockCommand as Command
+database "ops schema" as DB
+User -> C : confirm(case, expected_version)
+C -> S : confirm(id, version, actor, token)
+S -> Q : lock case; DRAFT -> BLOCKING;\npersist hold.intent; COMMIT
+S -> Client : GET holds/{case}
+Client -> O : user token + service key
+alt no authoritative hold found
+ S -> Client : POST holds(stable request_id, case, batch, reason)
+ Client -> O : apply hold
+ O -> Command : execute("hold", ..., closure)
+ Command -> DB : BEGIN; advisory lock; replay check;\nsorted batch locks
+ Command -> O : execute work closure [new command]
+ O -> DB : insert hold; invalidate whole affected reservations
+ Command -> DB : command receipt + audit; COMMIT
+end
+alt confirmed hold response
+ O --> Client : ACTIVE + effective_at
+ Client --> S : validated contract result
+ S -> Q : lock case; ACTIVE + hold_state ACTIVE;\neffective_at + event; COMMIT
+ S --> C : confirmed case
+ C --> User : success
+else lost response / upstream unavailable
+ Client --> S : boundary error
+ C --> User : error; persisted case remains BLOCKING
+ User -> C : retry confirm after refresh
+ C -> S : confirm(current version)
+ S -> Client : GET holds/{case}
+ Client -> O : query authoritative hold
+ O --> Client : committed ACTIVE + effective_at
+ Client --> S : confirmed result
+ S -> Q : confirm ACTIVE + event; COMMIT
+end
+note over Q,DB
+Separate local transactions. Quality never writes ops tables.
+end note
+@enduml

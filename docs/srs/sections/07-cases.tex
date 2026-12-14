@@ -1,73 +1,49 @@
-\appendix
-\section{Glossary}
-\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\begin{longtable}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.66\linewidth}}
-\toprule\rowcolor{mint}\textbf{Term} & \textbf{Meaning}\\\midrule
-\endfirsthead
-\toprule\rowcolor{mint}\textbf{Term} & \textbf{Meaning}\\\midrule
-\endhead\bottomrule\endfoot
-Batch /\allowbreak{} lot & Internally unique product-supplier-lot identity with expiry; a supplier lot string alone is not globally unique.\\
-On-hand /\allowbreak{} reserved /\allowbreak{} available & Physically recorded stock; committed allocation; eligible unreserved quantity respectively.\\
-FEFO & First Expiry, First Out; here with deterministic ties and requested-date eligibility.\\
-Hold /\allowbreak{} quarantine & A batch allocation/\allowbreak{}dispatch block; a physical storage-location classification. They are distinct.\\
-Trace cutoff & Effective Operations hold time used to identify earlier shipped allocations; current on-hand is labeled separately.\\
-Idempotency & Same request identity and payload yields one business effect despite retries.\\
-O /\allowbreak{} Q /\allowbreak{} I & Warehouse Operations subsystem; Quality \& Recall subsystem; shared identity capability owned by Operations.\\
-SSD /\allowbreak{} detailed sequence & Actor-to-black-box system events; internal collaboration implementing those events.\\
-\end{longtable}\endgroup
-
-\section{Analysis Models}
-\subsection{Phase 1 Coverage and Detailed Use Cases}
-\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}\begin{longtable}{>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.67\linewidth}}
-\toprule\rowcolor{mint}\textbf{Rubric item} & \textbf{Evidence}\\\midrule
-\endfirsthead
-\toprule\rowcolor{mint}\textbf{Rubric item} & \textbf{Evidence}\\\midrule
-\endhead\bottomrule\endfoot
-FR /\allowbreak{} NFR (1 + 1) & Sections 4--5: 30 FRs, 9 measured-target NFRs, business rules and acceptance trace.\\
-Use cases (1) & \hyperlink{model:UCD-01}{UCD-01} and UC-01--08 below, with actor/\allowbreak{}precondition/\allowbreak{}normal/\allowbreak{}exception/\allowbreak{}postcondition.\\
-Activity (1) & \hyperlink{model:AD-01}{AD-01}/\allowbreak{}02: stock lifecycle and cross-subsystem quality coordination.\\
-Database (1) & Section 6 and \hyperlink{model:ERD-01}{ERD-01}/\allowbreak{}02: 15 domain tables, fields/\allowbreak{}types, keys and constraints.\\
-Sequences /\allowbreak{} SSDs (1) & \hyperlink{model:SSD-01}{SSD-01}/\allowbreak{}02 and \hyperlink{model:SD-01}{SD-01}/\allowbreak{}02: external events, internal stock/\allowbreak{}hold coordination and failure paths.\\
-Class diagram (2) & \hyperlink{model:CD-01}{CD-01}/\allowbreak{}02: domain attributes/\allowbreak{}operations, service responsibilities and multiplicities.\\
-Discussion (3) & Worked consistency scenario and traceability link design decisions to requirements.\\
-\end{longtable}\endgroup
-
-The evidence index follows the dedicated Phase 1 evaluation sheet [R1]. This project includes all listed analysis models even though the general template describes its analysis-model appendix as optional.
-\subsubsection{UC-01 Access and maintain setup}\hypertarget{UC-01}{}
+\clearpage
+\begin{landscape}
+\section{Use-Case Model and Descriptions}
+UC-01--UC-08 retain the submitted high-level goals and actors. Supporting behavior refines these goals without renumbering them. The \guillemotleft include\guillemotright\ arrow points from the base goal to behavior required whenever that stock action is performed. The \guillemotleft extend\guillemotright\ arrow points from optional manual input to UC-02 at its existing-batch identification extension point. Receiving a new lot does not require scanning an existing batch ID.
+\subsection*{General use-case diagram}
+\hypertarget{model:UCD-01}{}
+\begin{center}\resizebox{.84\linewidth}{!}{\input{diagrams/UCD-01.tex}}\end{center}
+\refstepcounter{figure}\label{fig:UCD-01}
+{\small\textbf{Figure \thefigure.} UCD-01: original eight goal groups, actors and business boundaries, with required eligibility and optional manual identification. UC-07 groups separate return, closure and release actions; closure has no include/extend relationship to release. Detailed subsystem refinements are supplied in the UML collection.}
+\end{landscape}
+\subsection{UC-01 Access and maintain setup}\hypertarget{UC-01}{}
 \textbf{Actor/goal:} Admin; warehouse manager; any account holder. \textbf{Preconditions:} Valid identity; admin required for accounts, manager for catalog.\par
 \textbf{Trigger and main flow:} User selects login/\allowbreak{}setup action. Verify identity/\allowbreak{}role; validate unique fields and role constraints; save permitted change and return updated view. Logout invalidates the current credential.\par
 \textbf{Alternatives:} Invalid/\allowbreak{}inactive credentials, duplicate SKU/\allowbreak{}email or last-admin removal: reject without business change.\par
 \textbf{Postconditions:} Authorized session or validated setup record; identity retained on deactivation. \textbf{Links:} FR-01--07/\allowbreak{}28; \hyperlink{model:UCD-01}{UCD-01}.\par
-\subsubsection{UC-02 Receive and identify batch stock}\hypertarget{UC-02}{}
+\subsection{UC-02 Receive and identify batch stock}\hypertarget{UC-02}{}
 \textbf{Actor/goal:} Warehouse operator. \textbf{Preconditions:} Active operator; product/\allowbreak{}supplier/\allowbreak{}location exist; fresh request ID.\par
 \textbf{Trigger and main flow:} Scan or enter batch details, expiry and quantity. Operations validates batch identity and location; atomically writes batch/\allowbreak{}position/\allowbreak{}receipt movement/\allowbreak{}audit; returns stable IDs and version.\par
 \textbf{Alternatives:} Conflicting expiry, invalid quantity or storage failure: no receipt. Identical retry returns original receipt; changed payload/\allowbreak{}key is rejected.\par
 \textbf{Postconditions:} One positive receipt and matching position/\allowbreak{}ledger effect, or no effect on rejection. \textbf{Links:} FR-08/\allowbreak{}15/\allowbreak{}26/\allowbreak{}27; \hyperlink{model:AD-01}{AD-01}; \hyperlink{model:SSD-01}{SSD-01}; \hyperlink{model:SD-01}{SD-01}.\par
-\subsubsection{UC-03 Transfer or correct stock}\hypertarget{UC-03}{}
+\subsection{UC-03 Transfer or correct stock}\hypertarget{UC-03}{}
 \textbf{Actor/goal:} Operator transfers; manager corrects. \textbf{Preconditions:} Known batch/\allowbreak{}positions; unreserved available quantity; correction reason where required.\par
 \textbf{Trigger and main flow:} Select source/\allowbreak{}destination or referenced receipt/\allowbreak{}transfer. Operations locks batch/\allowbreak{}positions, validates eligibility and sufficient unreserved stock, posts transfer/\allowbreak{}compensation and audit, then returns balances.\par
 \textbf{Alternatives:} Same source/\allowbreak{}target, negative consequence, stale version or unsupported correction: reject.\par
 \textbf{Postconditions:} Movement retained; transfer preserves total on-hand; compensation links original. \textbf{Links:} FR-09/\allowbreak{}14/\allowbreak{}26/\allowbreak{}29; \hyperlink{model:CD-01}{CD-01}; \hyperlink{model:ERD-01}{ERD-01}.\par
-\subsubsection{UC-04 Reserve and dispatch an outbound request}\hypertarget{UC-04}{}
+\subsection{UC-04 Reserve and dispatch an outbound request}\hypertarget{UC-04}{}
 \textbf{Actor/goal:} Warehouse operator/\allowbreak{}manager. \textbf{Preconditions:} Destination/\allowbreak{}product/\allowbreak{}requested quantity exist; manager/\allowbreak{}operator authorized.\par
 \textbf{Trigger and main flow:} Submit request. Operations locks candidate batches in deterministic order, allocates the full quantity by FEFO and confirms RESERVED. At dispatch, recheck eligibility under the same batch locks; atomically ship allocations, post outbound movements and mark DISPATCHED.\par
 \textbf{Alternatives:} Insufficient stock: no reservation. Cancel before dispatch: release allocations. New hold/\allowbreak{}expiry/\allowbreak{}stale version: dispatch fails; refresh and re-reserve as appropriate.\par
 \textbf{Postconditions:} One conserved stock reduction and auditable destination trace, or no partial dispatch. \textbf{Links:} FR-11--13/\allowbreak{}29; \hyperlink{model:AD-01}{AD-01}; \hyperlink{model:SSD-01}{SSD-01}; \hyperlink{model:SD-01}{SD-01}; \hyperlink{model:STATE-01}{STATE-01}.\par
-\subsubsection{UC-05 Create and enforce a batch hold}\hypertarget{UC-05}{}
+\subsection{UC-05 Create and enforce a batch hold}\hypertarget{UC-05}{}
 \textbf{Actor/goal:} Quality officer; Operations service. \textbf{Preconditions:} Authorized quality officer; validated batch; case/\allowbreak{}request IDs generated.\par
-\textbf{Trigger and main flow:} Create case/\allowbreak{}reason; set BLOCKING. Quality sends authenticated applyHold(case,batch,requestId). Operations serializes with stock actions, records hold, releases affected reservations and commits. Quality marks ACTIVE only after acknowledgment or successful status reconciliation.\par
+\textbf{Trigger and main flow:} Create a DRAFT case/\allowbreak{}reason. On explicit confirmation, persist BLOCKING. Quality sends authenticated applyHold(case,batch,requestId). Operations serializes with stock actions, records hold, releases affected reservations and commits. Quality marks ACTIVE only after acknowledgment or successful status reconciliation.\par
 \textbf{Alternatives:} Timeout/\allowbreak{}unavailable Operations: retain BLOCKING and retry same command; never show ACTIVE merely because request was sent. Duplicate command creates no second hold.\par
 \textbf{Postconditions:} Committed hold prevents subsequent dispatch; case reflects confirmed state or explicit pending state. \textbf{Links:} FR-16--18/\allowbreak{}26/\allowbreak{}28/\allowbreak{}29; \hyperlink{model:AD-02}{AD-02}; \hyperlink{model:SSD-02}{SSD-02}; \hyperlink{model:SD-02}{SD-02}.\par
-\subsubsection{UC-06 Trace impact and coordinate recipients}\hypertarget{UC-06}{}
+\subsection{UC-06 Trace impact and coordinate recipients}\hypertarget{UC-06}{}
 \textbf{Actor/goal:} Quality officer. \textbf{Preconditions:} Case ACTIVE; effective hold time available.\par
 \textbf{Trigger and main flow:} Query Operations trace as of hold time; display current on-hand separately. Create one follow-up per affected shipped allocation/\allowbreak{}destination. Record contact, acknowledgment and resolution evidence.\par
 \textbf{Alternatives:} Unreachable trace endpoint: preserve case and show retry. Unknown recipient quantity is not treated as recovered. Repeated import does not duplicate follow-ups.\par
 \textbf{Postconditions:} Historical impact snapshot and attributable coordination records. \textbf{Links:} FR-19/\allowbreak{}20; \hyperlink{model:AD-02}{AD-02}; \hyperlink{model:SSD-02}{SSD-02}; \hyperlink{model:ERD-02}{ERD-02}.\par
-\subsubsection{UC-07 Verify returns, close case or release hold}\hypertarget{UC-07}{}
+\subsection{UC-07 Verify returns, close case or release hold}\hypertarget{UC-07}{}
 \textbf{Actor/goal:} Quality officer; Operations service. \textbf{Preconditions:} Active case/\allowbreak{}follow-up; shipped allocation exists for return; explicit reason for closure/\allowbreak{}release.\par
 \textbf{Trigger and main flow:} For a verified return, Quality sends an idempotent Operations command; Operations validates remaining returnable quantity and posts QUARANTINE receipt. Resolve follow-ups with evidence; close only when all resolved. A separate release command removes only this case hold after Operations acknowledgment.\par
 \textbf{Alternatives:} Excess return or duplicate payload conflict: reject. Unconfirmed release remains pending. Other case hold, expiry or quarantine continues to prevent eligibility.\par
 \textbf{Postconditions:} Returns are physical stock records; closure and release remain distinct and auditable. \textbf{Links:} FR-21--23; \hyperlink{model:AD-02}{AD-02}; \hyperlink{model:SD-02}{SD-02}; \hyperlink{model:STATE-01}{STATE-01}.\par
-\subsubsection{UC-08 Inspect stock and case reports}\hypertarget{UC-08}{}
+\subsection{UC-08 Inspect stock and case reports}\hypertarget{UC-08}{}
 \textbf{Actor/goal:} Manager/\allowbreak{}operator stock views; quality officer case views. \textbf{Preconditions:} Authenticated role permits requested view.\par
 \textbf{Trigger and main flow:} Choose stock/\allowbreak{}expiry or case report and filters. Owning subsystem queries its authoritative data or the Operations trace API; label generation time, quantity definitions and synchronization status; show printable output.\par
 \textbf{Alternatives:} No rows: valid empty result. Unauthorized view or unavailable upstream: explicit denial/\allowbreak{}error, not misleading zero stock.\par

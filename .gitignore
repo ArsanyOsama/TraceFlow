@@ -31,3 +31,8 @@
 *.bundle
 
 /FINAL_DELIVERY_AUDIT.json
+
+# Human recordings are private delivery evidence, not repository source
+*.mp4
+*.mkv
+*.mov

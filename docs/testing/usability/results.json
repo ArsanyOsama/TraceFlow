@@ -1,0 +1,6 @@
+{
+  "criterion": "NFR-06/AC-36: at least4/5, five-minute intro, both receipt+lookup unaided within180seconds",
+  "observed_complete": 0,
+  "met_criterion": 0,
+  "status": "PENDING"
+}

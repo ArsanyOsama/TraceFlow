@@ -13,8 +13,8 @@ start
 :Lock authoritative stock transaction;
 if (Eligible stock sufficient?) then (yes)
  :Delegate deterministic FEFO selection;
- :Persist full reservation;
- :Later dispatch confirmation;
+ :Persist allocations + RESERVED + command/audit;\n:Commit reservation transaction;
+ :Later: separate dispatch confirmation request;\n:Begin transaction; replay check + locks;
  if (Version and eligibility still valid?) then (yes)
   :Post immutable dispatch movement;
   :Commit quantity + allocation + command + audit;

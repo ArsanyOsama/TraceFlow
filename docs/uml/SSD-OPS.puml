@@ -7,14 +7,14 @@ skinparam classBackgroundColor #E2F3ED
 skinparam classBorderColor #258F80
 actor "Warehouse operator" as User
 participant ":Operations system" as O
-User -> O : POST /api/receipts(request_id, batch details, qty)
+User -> O : POST /api/v1/receipts(request_id, batch details, qty)
 O --> User : confirmed batch + movement ID
-User -> O : POST /api/dispatches(request_id, destination, qty, planned date)
+User -> O : POST /api/v1/dispatches(request_id, destination, qty, planned date)
 O --> User : NEW request + version
-User -> O : POST /api/dispatches/{id}/reserve(request_id, expected_version)
+User -> O : POST /api/v1/dispatches/{id}/reserve(request_id, expected_version)
 alt sufficient eligible stock
  O --> User : RESERVED + new version
- User -> O : POST /api/dispatches/{id}/confirm(request_id, expected_version)
+ User -> O : POST /api/v1/dispatches/{id}/confirm(request_id, expected_version)
  O --> User : DISPATCHED or explicit conflict
 else insufficient eligible stock
  O --> User : 409; no partial reservation

@@ -1,0 +1,27 @@
+{
+  "updated_at": "2026-12-14T13:18:09.872816+00:00",
+  "walkthrough_counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT RUN": 24
+  },
+  "official_statuses": {
+    "MAN-01": "NOT RUN",
+    "MAN-02": "NOT RUN",
+    "MAN-03": "NOT RUN",
+    "MAN-04": "NOT RUN",
+    "MAN-05": "NOT RUN",
+    "MAN-06": "NOT RUN",
+    "MAN-07": "NOT RUN",
+    "MAN-08": "NOT RUN",
+    "MAN-09": "NOT RUN",
+    "MAN-10": "NOT RUN"
+  },
+  "usability": {
+    "criterion": "NFR-06/AC-36: at least4/5, five-minute intro, both receipt+lookup unaided within180seconds",
+    "observed_complete": 0,
+    "met_criterion": 0,
+    "status": "PENDING"
+  }
+}

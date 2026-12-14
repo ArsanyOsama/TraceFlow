@@ -9,7 +9,7 @@ Counts below are executed checks, not requirement-coverage percentages.
 - Workload: exact 500 batches / 5,000 movements / 20 concurrent users / 100 reads; p95 1.5213 seconds with four PHP workers/OPcache after four warmups. Preserve 10.9288/3.9828-second failed single-worker baselines.
 - Restore: separate empty PostgreSQL cluster, ownership roles, seeded backup and count/quantity checks in 8.415 seconds including initialization (clean-instance-restore-results.json). Earlier same-instance database restore: 1.747 seconds.
 - Fresh installation: both Composer installs from lockfiles in clean source folders, new random keys, empty database migrations, receipt/replay and cross-subsystem hold passed (reproducibility-results.json).
-- Report: 28 pages, compiled in desktop and direct Tectonic; all pages inspected, seven cover IDs verified, 28 preserved Phase 1 files byte-verified. Landscape implementation-class views reviewed.
+- Report: 35 pages, compiled in desktop and direct Tectonic; all pages inspected, seven cover IDs verified, 28 preserved Phase 1 files byte-verified. Landscape implementation-class views reviewed.
 Initial test-harness failures and non-fatal native logcat retrieval limitations are preserved. The delivered normal APK is rebuilt from lib/main.dart; its hash/signature checks are recorded separately.
 
 ## Human acceptance still missing

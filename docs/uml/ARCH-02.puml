@@ -1,4 +1,5 @@
 @startuml
+left to right direction
 !pragma layout smetana
 skinparam backgroundColor #F2F5F4
 skinparam defaultFontName Arial
@@ -9,7 +10,7 @@ skinparam usecaseBackgroundColor #E2F3ED
 skinparam usecaseBorderColor #258F80
 skinparam packageBorderColor #102D36
 actor "Warehouse / Quality staff" as Staff
-component "Browser\nBlade + Bootstrap" as Web
+component "Browser\nBootstrap UI / server-rendered Blade" as Web
 component "Flutter Android client\nAndroid companion / REST v1" as Mobile
 package "Operations :8000" {
  [Routes / Identity / Role middleware] as ORoutes
@@ -23,8 +24,10 @@ package "Quality :8001" {
  [CaseService] as QS
  [OperationsClient] as API
 }
-database "PostgreSQL\nops + identity\nrole tf_ops" as ODB
-database "PostgreSQL\nqrs\nrole tf_quality" as QDB
+node "One PostgreSQL server :55432" {
+ database "ops + identity schemas\nrole tf_ops" as ODB
+ database "qrs schema\nrole tf_quality" as QDB
+}
 Staff --> Web
 Staff --> Mobile
 Web --> ORoutes

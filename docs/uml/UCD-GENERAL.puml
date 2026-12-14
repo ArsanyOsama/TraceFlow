@@ -1,56 +1,44 @@
 @startuml
 !pragma layout smetana
-skinparam backgroundColor #F2F5F4
-skinparam defaultFontName Arial
-skinparam ArrowColor #102D36
-skinparam classBackgroundColor #E2F3ED
-skinparam classBorderColor #258F80
 left to right direction
-actor "Warehouse operator" as Operator
-actor "Warehouse manager" as Manager
+skinparam backgroundColor #F3F7F9
+skinparam usecaseBackgroundColor #E1F3EB
+skinparam usecaseBorderColor #258F80
+actor "Operator / manager" as Operator
 actor Administrator as Admin
 actor "Quality officer" as Quality
-Manager --|> Operator
 rectangle TraceFlow {
- rectangle "Warehouse Operations" {
-  usecase "UC-01 Access / setup trace group" as U1
-  usecase "UC-02 Receive / identify trace group" as U2
-  usecase "UC-03 Transfer / compensate trace group" as U3
-  usecase "UC-04.R Reserve request" as Reserve
-  usecase "UC-04.D Confirm dispatch" as Dispatch
-  usecase "UC-04.E Check eligibility" as Eligible
-  usecase "UC-02.I Identify batch" as Identify
-  usecase "UC-02.M Manual identification" as Manual
+ rectangle "Operations + identity" {
+  usecase "UC-01 Access / setup" as U1
+  usecase "UC-02 Receive / identify" as U2
+  usecase "UC-03 Transfer / correct" as U3
+  usecase "UC-04 Reserve / dispatch" as U4
+  usecase "Check stock eligibility" as E
+  usecase "Enter batch ID manually" as M
  }
- rectangle "Quality & Recall" {
-  usecase "UC-05 Confirm / reconcile hold" as U5
-  usecase "UC-06 Trace / follow up" as U6
-  usecase "UC-07.R Verified return" as Return
-  usecase "UC-07.C Close coordination" as Close
-  usecase "UC-07.L Explicit release" as Release
+ rectangle "Quality and Recall" {
+  usecase "UC-05 Confirm hold" as U5
+  usecase "UC-06 Trace / follow-up" as U6
+  usecase "UC-07 Return / close / release" as U7
  }
- usecase "UC-08 Reports" as Reports
+ usecase "UC-08 Stock / case reports" as U8
 }
+Operator -- U1
 Operator -- U2
 Operator -- U3
-Operator -- Reserve
-Operator -- Dispatch
-Operator -- Identify
-Manager -- U1
+Operator -- U4
+Operator -- U8
 Admin -- U1
+Quality -- U1
 Quality -- U5
 Quality -- U6
-Quality -- Return
-Quality -- Close
-Quality -- Release
-Operator -- Reports
-Quality -- Reports
-Reserve ..> Eligible : <<include>>
-Dispatch ..> Eligible : <<include>>
-Manual ..> Identify : <<extend>>\n[manual input at capture identifier]
-note bottom of Close
-General view retains original trace-group IDs.
-Detailed subsystem views split independent goals.
-Closure never includes release.
+Quality -- U7
+Quality -- U8
+U4 ..> E : <<include>>
+M ..> U2 : <<extend>>\n[manual identification selected]
+note bottom of U2
+Extension point: identify existing batch.
+The eight original UCs are high-level goal groups.
+Subsystem diagrams refine their individual actions.
 end note
 @enduml

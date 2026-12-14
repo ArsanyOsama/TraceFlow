@@ -1,10 +1,15 @@
 {
-  "pages": 28,
+  "verified_at": "2026-12-14T13:18:08.759892+00:00",
+  "edition": "2.2 academic correction",
+  "pages": 35,
+  "embedded_diagram_figures": 22,
   "cover_seven_ids_verified": true,
   "phase1_files_byte_verified": 28,
-  "sha256": "6e24d79b1cdc0c679c66ca11284ae199d87bde22a59e078fea97d40054c74d90",
-  "rendered_all_pages": true,
-  "visual_review": "PASS: all original pages inspected; final changed evidence and human-gate pages inspected; implementation class views landscape and legible",
+  "sha256": "a7848c5d7855f22986348276f94ce748f82cd8e139880bf578caf902e3208d3f",
+  "rendered_all_pages": 35,
+  "visual_review": "PASS: all35 pages inspected in contact sheets; use-case and architecture pages separately inspected at1600px; caption spill and architecture overflow corrected",
   "desktop_compile": "success",
-  "tectonic_compile": "success; underfull warnings only"
+  "tectonic_compile": "success; only underfull paragraph warnings",
+  "manual_execution": "NOT RUN;24 walkthrough steps",
+  "disclosures": "No fabricated human results, authorship claims or team contribution history"
 }

@@ -1,16 +1,37 @@
-\begin{tikzpicture}[font=\small,>=Stealth,
-uc/.style={ellipse,draw=teal,fill=mint,text width=3.2cm,align=center,minimum height=1cm},
-arr/.style={->,dashed,draw=ink},note/.style={align=center,text width=4cm,font=\scriptsize}]
-\draw[ink](-1,-1) rectangle (16,7.5);
-\node[font=\bfseries] at (7.5,7.1){TraceFlow: corrected goal relationships};
-\node[uc](reserve) at (2,5.7){UC-04.R\\Reserve full\\request};
-\node[uc](dispatch) at (2,2.7){UC-04.D\\Confirm dispatch};
-\node[uc](eligible) at (7.4,4.2){UC-04.E\\Check stock\\eligibility};
-\draw[arr](reserve)--node[above,sloped,font=\scriptsize]{\guillemotleft include\guillemotright}(eligible);
-\draw[arr](dispatch)--node[below,sloped,font=\scriptsize]{\guillemotleft include\guillemotright}(eligible);
-\node[uc](identify)at(12.6,5.7){UC-02.I\\Identify batch};
-\node[uc](manual)at(12.6,2.7){UC-02.M\\Enter ID manually};
-\draw[arr](manual)--node[right,font=\scriptsize]{\guillemotleft extend\guillemotright}(identify);
-\node[note]at(12.6,.6){Extension point: capture identifier.\\Condition: manual input selected or camera unavailable.};
-\node[note]at(4,.2){O and Q retain independent subsystem boundaries. Full actors and goals appear in editable subsystem views.};
+\begin{tikzpicture}[font=\small,text=ink,>=Stealth,
+uc/.style={ellipse,draw=teal,fill=mint,text width=3.0cm,align=center,minimum height=.9cm},
+helper/.style={uc,text width=2.7cm,fill=paper},
+rel/.style={->,dashed,draw=ink},assoc/.style={draw=slate},
+lab/.style={font=\small,fill=white,inner sep=2pt,align=center}]
+\draw[ink] (1.5,.2) rectangle (20,12.1);
+\node[font=\bfseries] at (10.75,11.7){TraceFlow};
+\draw[teal,dashed](1.9,1.9)rectangle(12.8,11.25);
+\node[font=\bfseries]at(7.3,10.9){Operations + identity};
+\draw[slate,dashed](13.2,1.9)rectangle(19.6,11.25);
+\node[font=\bfseries]at(16.4,10.9){Quality and Recall};
+\node[uc](u1)at(5,9.9){UC-01\\Access / setup};
+\node[uc](u2)at(5,7.6){UC-02\\Receive / identify};
+\node[uc](u3)at(5,5.3){UC-03\\Transfer / correct};
+\node[uc](u4)at(5,3){UC-04\\Reserve / dispatch};
+\node[uc](u5)at(16.4,9.9){UC-05 Confirm hold};
+\node[uc](u6)at(16.4,7){UC-06 Trace / follow-up};
+\node[uc](u7)at(16.4,4){UC-07 Return / close / release};
+\node[uc,text width=4cm](u8)at(10.75,1){UC-08 Stock / case reports};
+\node[helper](manual)at(10,7.6){Enter batch ID manually};
+\node[helper](eligible)at(10,3){Check stock eligibility};
+\draw[rel](manual.west)--(u2.east);\node[lab,font=\scriptsize]at(7.6,8.5){\guillemotleft extend\guillemotright};
+\draw[rel](u4.east)--(eligible.west);\node[lab,font=\scriptsize]at(7.6,3.8){\guillemotleft include\guillemotright};
+\node[font=\scriptsize,align=center,text width=4.2cm]at(10,6.1){Extension point: identify existing batch.\\Condition: manual identification selected.};
+\draw(0,8.9)circle(.15);\draw(0,8.75)--(0,8.2)(-.3,8.55)--(.3,8.55)(0,8.2)--(-.25,7.85)(0,8.2)--(.25,7.85);
+\node[align=center,font=\small]at(0,7.3){Operator /\\manager};
+\draw(0,3.8)circle(.15);\draw(0,3.65)--(0,3.1)(-.3,3.45)--(.3,3.45)(0,3.1)--(-.25,2.75)(0,3.1)--(.25,2.75);
+\node[font=\small]at(0,2.3){Administrator};
+\draw(21.5,8.9)circle(.15);\draw(21.5,8.75)--(21.5,8.2)(21.2,8.55)--(21.8,8.55)(21.5,8.2)--(21.25,7.85)(21.5,8.2)--(21.75,7.85);
+\node[align=center,font=\small]at(21.5,7.3){Quality\\officer};
+\foreach \n in {u1,u2,u3,u4}{\draw[assoc](.3,8.5)--(\n.west);}
+\draw[assoc](.3,3.4)--(u1.west);
+\draw[assoc](.3,8.5)--(1.65,8.5)--(1.65,1)--(u8.west);
+\foreach \n in {u5,u6,u7}{\draw[assoc](21.2,8.5)--(\n.east);}
+\draw[assoc](21.2,8.5)--(19.85,8.5)--(19.85,1)--(u8.east);
+\draw[assoc](21.2,8.5)--(20.4,8.5)--(20.4,12.45)--(1.65,12.45)--(1.65,9.9)--(u1.west);
 \end{tikzpicture}

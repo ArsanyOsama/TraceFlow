@@ -1,4 +1,4 @@
-# TraceFlow project state — 14 December 2026
+# TraceFlow project state â€” 14 December 2026
 
 Primary workspace: D:/ECUjourney/ECU/Year 3/Sem 5/Software Engineering/Project/Traceflow. The C: copy is a backup; all new work is on D: using explicit filesystem approval. All 20,972 copied files initially matched SHA-256. The submitted Phase 1 baseline remains byte-identical (28 files verified).
 
@@ -14,7 +14,7 @@ Primary workspace: D:/ECUjourney/ECU/Year 3/Sem 5/Software Engineering/Project/T
 
 ## Live projects and demonstration
 Private GitHub source published: https://github.com/ArsanyOsama/TraceFlow (initial source merge commit 0c50d2263b0671ae8de67480942c6a9b6bc9e334). Final source commit/push is recorded in docs/audit/git-final-evidence.json; the offline bundle accompanies delivery.
-Private Jira: https://traceflow-ecu.atlassian.net/jira/software/projects/TF/boards/2. Epic TF-1, 17 linked tasks TF-2–TF-18, actual progress comments. Intended team owners are not fabricated account assignments.
+Private Jira: https://traceflow-ecu.atlassian.net/jira/software/projects/TF/boards/2. Epic TF-1, 17 linked tasks TF-2â€“TF-18, actual progress comments. Intended team owners are not fabricated account assignments.
 A separate traceflow_demo database was seeded via real migrations/APIs. TF-1042: received100, shipped60, held normal40, returned quarantine5, on-hand45, available0. Additional near-expiry/quarantine batches and a draft case are deliberate. Original test database was preserved. See docs/testing/demo-scenario.json.
 
 ## Current delivery gate
@@ -26,3 +26,8 @@ Manual test table and actual human demonstration video; five-operator usability 
 
 ## Final delivery handoff
 Root outputs: TraceFlow_Final_Submission.zip and TraceFlow_Complete_Master_Package.zip; organized folder TraceFlow Final Delivery. The final archive audit is separate to avoid circular hashes. Source excludes private environments, dependency/runtime caches and signing keys. Final normal APK installation still needs phone storage; manual video/table, usability, print master/printing, discussion and private account access remain human gates.
+
+## Academic closure revision (14 December2026)
+Current report/source corrections supersede the previous ZIP contents for university submission. Original eight general UCs restored with justified include/extend; implemented ERDs/internal interactions, all four MVC views, patterns/object/communication/package models and full manual template embedded. Current human MT observations are NOT RUN. Approved poster is V6.1 The Connected Batch,60x100cm; V5 historical. Final archives will be rebuilt after genuine human results and approved final assets arrive. See docs/testing/manual/START_HERE.md, docs/testing/usability/RUN_STUDY.md and docs/poster/POSTER_FINAL_CONTENT.md.
+
+Verified academic increment:35-page edition2.2 compiled in desktop/Tectonic; all35 pages visually inspected;22 diagram figures embedded; original28 baseline files and seven IDs reverified. Full official MAN template is in the report.24 guided steps remain NOT RUN; no manual video or five-person result has arrived. Both login pages returned200. Phone is currently disconnected (adb lists no device). New final poster approval is V6.1,60x100cm; approved print/native assets are still missing. Previous ZIPs remain superseded pending these human evidence gates.
