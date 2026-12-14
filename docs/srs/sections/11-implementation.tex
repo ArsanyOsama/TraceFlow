@@ -1,0 +1,90 @@
+\section{Phase 2 Implementation and Verification}
+\subsection{Executable architecture and course application}
+Operations and Quality are independently runnable Laravel 12 applications. Blade/Bootstrap web adapters retain opaque user tokens in separate server sessions with CSRF protection. Flutter is a connected Android companion, using the same authenticated APIs rather than direct SQL. Operations alone owns stock/identity; Quality owns qrs and calls Operations with both acting-user identity and scoped service authentication.
+
+The code follows layered MVC: routes/middleware establish the boundary, FormRequests/controllers validate and dispatch, services implement domain rules, and Query Builder/Eloquent access owned data. StockCommand serializes writes and commits projections, history, receipt and audit together. No database transaction spans the two backends. A lost reply therefore remains an explicit pending outcome rather than an inferred success.
+
+Product/Batch implement Abstraction--Occurrence; DispatchService delegates selection to FefoAllocator; TraceSnapshot is a final readonly scalar JSON value. Tests verify its immutability through both input and output references. The focused implementation views below show actual PHP public operations and declared/promoted attributes; framework internals are omitted, and the ERDs define persisted fields. Identity/catalog and stock-safety companion class views are supplied at full size.
+
+\subsection{Verified evidence and limits}
+\begin{longtable}{p{.25\linewidth}p{.66\linewidth}}
+\toprule\rowcolor{mint}\textbf{Evidence} & \textbf{Observed result / interpretation}\\\midrule\endfirsthead
+\toprule\textbf{Evidence} & \textbf{Observed result / interpretation}\\\midrule\endhead\bottomrule\endfoot
+Backend feature/unit & 28 PHPUnit tests; 115 assertions; zero failures/errors. Includes catalog archival, role/temporary-password guards, non-sensitive identity audit, FEFO, expiry, replay, immutable history and five actual post-write fault scenarios.\\
+HTTP integration & 21 checks passed, including a dropped committed-hold reply, BLOCKING reconciliation, verified-return limits and separate-process hold/dispatch serialization. One observed race is not an exhaustive concurrency proof.\\
+Consumer contracts & 12 checks passed using Laravel HTTP fakes for actual OperationsClient: version mismatch, malformed data, identity envelopes and connection failure. This complements rather than replaces live integration.\\
+Web clients & 19 web/session/security checks passed (15 authenticated pages plus anonymous browser redirects and JSON denials). Chrome and Edge route/form/viewport evidence is supplied separately; automated checks are not a substitute for the rubric's manual execution/video.\\
+Flutter & Dependencies locked; Flutter 3.50.3/Dart 3.14.3; no analyzer issues; five widget/client tests passed. Named pickers, role-aware navigation, case lookup, password onboarding and exact pending-command retry are implemented. An arm64 debug APK was built and installed on an Android 16 phone; one native phone integration test passed with zero failures/skips, covering login, held/quarantine lookup, receipt, new-batch lookup and Quality case lookup. Camera recognition was not exercised.\\
+Workload / NFR-01 & Exactly 500 batches, 5,000 movements, 20 concurrent synthetic users and 100 stock/trace reads: p95 1.5213 seconds on the documented four-worker OPcache setup, after four explicit unmeasured warmups. Default single-worker operation does not meet this target.\\
+Restore / NFR-05 & A separate empty PostgreSQL 17.6 cluster was initialized, seeded backup restored and 500 batches/5,000 movements/5,000 units verified in 8.415 seconds including initialization. The earlier same-instance restore took 1.747 seconds. These are local, not separate-machine, recovery checks.\\
+Validation / NFR-06 & Five representative operators have not completed the specified timed usability study. This remains open; no interviews or stakeholder approval are invented.\\
+\end{longtable}
+
+\begin{center}
+\begin{tikzpicture}[x=.65cm,y=.85cm,font=\small]
+\foreach \x in {0,2,4,6,8,10,12} {
+ \draw[slate!20] (\x,.5)--(\x,3.4);
+ \node[below] at (\x,.5) {\x};
+}
+\fill[amber!70] (0,2.7) rectangle (10.9288,3.15);
+\fill[amber!45] (0,1.7) rectangle (3.9828,2.15);
+\fill[teal] (0,.7) rectangle (1.5213,1.15);
+\node[left,align=right] at (0,2.925) {1 worker\\no OPcache};
+\node[left,align=right] at (0,1.925) {1 worker\\OPcache};
+\node[left,align=right] at (0,.925) {4 workers\\OPcache + warmup};
+\node[right] at (10.9288,2.925) {10.93 s};
+\node[right] at (3.9828,1.925) {3.98 s};
+\node[right] at (1.5213,.925) {1.52 s};
+\draw[teal,dashed,thick] (2,.5)--(2,3.5);
+\node[above,teal] at (2,3.5) {2 s target};
+\node[below] at (6,0) {p95 response time (seconds)};
+\end{tikzpicture}
+\end{center}
+{\small Workload configuration comparison. The four-worker run includes an explicitly documented warmup; the runs are not a controlled estimate of one isolated optimization. Raw timings and both failed single-worker baselines are preserved. Use the scaled launch profile to reproduce the accepted condition.}
+
+\subsection{Schema, boundary and model reconciliation}
+Catalog active state, partner contact and unique location code are restored by an additive migration. Archiving retains history and cannot strand stock or pending outbound requests. Current inventory is shown separately from historical shipments in case reports; a verified return remains quarantined. Account creation, role changes, password changes and credential events have attributable, non-sensitive audit records. Password/token writes and audit commit atomically.
+
+Both owning APIs expose /api/v1 and an explicit contract-version header. Quality checks response shape/version and retains uncertainty on incompatible or unavailable responses. User identity is introspected independently of service identity; an ordinary quality token cannot impersonate the subsystem. The camera handles internal batch identifiers; it does not certify origin or GS1 compliance.
+
+The submitted Phase 1 directory remains unchanged. The current dictionary, ERD-OPS and source-derived implementation views reflect the additive metadata/contract changes. Use-case include/extend remains semantic: shared eligibility is included, optional manual identification extends capture, and closure never includes release.
+
+\subsection{Rubric acceptance record}
+\begin{longtable}{p{.35\linewidth}p{.09\linewidth}p{.47\linewidth}}
+\toprule\rowcolor{mint}\textbf{Criterion} & \textbf{Marks} & \textbf{Evidence / remaining acceptance}\\\midrule\endfirsthead
+\toprule\textbf{Criterion} & \textbf{Marks} & \textbf{Evidence / remaining acceptance}\\\midrule\endhead\bottomrule\endfoot
+Updated IEEE SRS/models & update & Requirements IDs retained, dictionary and implementation evidence aligned; baseline preserved.\\
+SSDs / detailed sequences & 1 & Black-box SSDs and internal/cross-system message views; editable sources and rendered models supplied.\\
+Architecture & 1 & Two independent MVC backends, schema ownership, authenticated API boundary and actual role denial.\\
+Implementation class diagrams & 2 & Source-derived MVC-OPS, MVC-QRS plus identity/catalog and stock-safety companion views.\\
+HTML/Bootstrap functions & 0; -1 if absent & Functional web workspaces; automated route/form evidence. Final manual acceptance remains required.\\
+At least five tested modules & 3 & Eight domain modules exercised across API/unit/web checks; module evidence map supplied.\\
+Manual test table/video & 2 & Prepared cases and demo script; team must execute, record actual outcomes and provide the required video.\\
+Individual discussion & 3 & Code map and seven-member discussion guide supplied; actual rehearsal/discussion is a team action.\\
+Two or more patterns & +2 & Three implemented patterns with code and test evidence; examiner judges applicability.\\
+Object/communication/documentation & +1 & Editable/rendered object, communication and package models plus aligned SRS.\\
+GitHub use & +1 & Actual private repository, source commits and push; evidence references real activity.\\
+Responsive web & +1 & Desktop and 390-pixel Chrome checks; the Android client is verified separately.\\
+Printed poster & +1 & Approved V5 preview imported. Import the approved print master if missing; proof and physical printing remain human actions.\\
+Jira mandatory & -- & Private TF project, epic TF-1, 17 linked tasks and actual progress comments. Intended owners are not fabricated account assignments.\\
+\end{longtable}
+The visible rubric allocation is 12 core marks plus six listed bonus marks, while its header states 20. This discrepancy requires TA clarification; no missing allocation or grade guarantee is invented.
+
+\subsection{Reproduction and final human acceptance}
+Use the dependency lockfiles and installation guide. The ordinary local profile serves ports 8000/8001; the scaled profile runs four PHP workers per backend behind a non-retrying local proxy. The development database remains bound to loopback. Android USB forwarding reaches the APIs without exposing the database to the LAN. No secret environment files, dependency caches, database clusters or signing keys belong in the archives.
+
+The delivery evidence must distinguish what has executed from what remains human: manual table/video, five-person usability validation, individual discussion, approved V5 print-master import and physical printing. Private-project access for teammates/TA also needs their actual accounts. The normal APK was rebuilt and signature-verified after the passing native phone test; its final replacement installation was blocked by insufficient phone storage. Free storage and install the supplied normal build before demonstration. These open actions prevent an unconditional submission-ready claim.
+
+\clearpage
+\begin{landscape}
+\subsection{Operations implementation class view}
+\begin{center}\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{../uml/MVC-OPS.png}\end{center}
+{\small Actual Operations controller/request/service/domain mappings. Constructor attributes and public signatures are extracted from PHP. Query Builder performs authoritative writes; domain mappings do not imply that every conceptual association is an Eloquent method. See MVC-OPS-SAFETY and MVC-IDENTITY for the remaining stock, recovery, catalog and account classes.}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\subsection{Quality implementation class view}
+\begin{center}\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{../uml/MVC-QRS.png}\end{center}
+{\small Quality controllers, CaseService, OperationsClient and boundary middleware. Persistence uses qrs Query Builder records; no nonexistent Case Eloquent class is invented. OperationsClient is an API collaborator and does not grant Quality direct stock-table access.}
+
+\end{landscape}

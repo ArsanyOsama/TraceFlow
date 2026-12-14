@@ -20,3 +20,7 @@
 | Mobile | mobile/lib/services/api_client.dart | mutate, resume | FR-27/30 | unbuilt source | Preserve persisted command payload and ID across uncertain retries |
 
 Examples: expiry warning threshold is operations/config/traceflow.php → expiry_warning_days. Add a table column by exposing the field in the query and adding its header key in WorkspaceController; Blade already escapes values. Input constraints belong in Http/Requests and domain constraints in Services. A report filter currently filters rendered rows in public/assets/workspace.js; server-side reporting filters/pagination remain a follow-up. Add an API test alongside the affected rule. Follow a route, then its controller, request class and service before editing. Use Git diff to review changes; do not run generator scripts to make small edits.
+
+
+## Final client and verification additions
+mobile/lib/screens/case_lookup.dart: Quality list/detail via owning API. mobile/lib/widgets/command_form.dart: named selectors and original-payload mutation handling. ApiClient: version checks, role identity, pending actor protection and password onboarding. MainActivity.kt: foreground debug-only screen-awake behavior; native JUnit runner is under androidTest. tools/worker-proxy.py preserves redirects/cookies and never retries mutations. tools/verify-clean-install.py and verify-clean-instance-restore.py use isolated databases/clusters. tools/package-final.py produces the two requested archives and manifests.

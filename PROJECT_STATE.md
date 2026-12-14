@@ -1,30 +1,28 @@
-# Project state — 14 December 2026
-Current gate: integrated engineering checkpoint across Gates1–5. Final acceptance is NOT complete.
-Last verified source fingerprint: `f035edb6aa9bd76fc7617c3999ae28ca5644c4f6ac5c5ad3e27585a2e85a675f` (docs/audit/source-checkpoint.json). Private GitHub scaffold created at https://github.com/ArsanyOsama/TraceFlow; actual source publication remains pending. No public publication.
+# TraceFlow project state — 14 December 2026
 
-## Verified results
-- Final post-format regression: **21 API checks PASS**, **20 PHPUnit tests / 81 assertions** (latest D: unit run; 21 API checks also passed before the catalog increment), zero errors/failures.
-- Actual Chrome: 16 recorded route/form/viewport checks; server-rendered session/CSRF checks: 15 pages. Counts overlap and are not requirement coverage percentages.
-- Real dropped committed-hold response + BLOCKING/status reconciliation, two-process PostgreSQL hold/dispatch race with state/timestamp ordering, role/schema denial, receipts/replay, FEFO/expiry, transfer/compensation, cancellation, whole-request hold invalidation, immutable history/snapshot and identity/catalog protections.
-- Laravel Pint formatted60 PHP files; no vendor sources patched. Raw evidence is under docs/testing.
-- Working Phase2 SRS compiles with the built-in editor and direct Tectonic, exported24-page PDF; rendered page layouts reviewed. 17 editable/rendered UML views and browsable gallery supplied.
+Primary workspace: D:/ECUjourney/ECU/Year 3/Sem 5/Software Engineering/Project/Traceflow. The C: copy is a backup; all new work is on D: using explicit filesystem approval. All 20,972 copied files initially matched SHA-256. The submitted Phase 1 baseline remains byte-identical (28 files verified).
 
-## Implemented system
-Operations and Quality are independent Laravel12 apps with distinct PostgreSQL roles/schemas. Browser clients use Blade/Bootstrap and protected sessions. Identity, catalog maintenance, inventory, FEFO/dispatch, hold/reconciliation, trace/follow-up, verified quarantine recovery, separate closure/release and basic reporting/audit execute. Flutter client source is prepared, not built or device-verified.
+## Actual verified increments
+- 28 PostgreSQL/PHPUnit tests / 115 assertions passed, including five real post-write command-failure rollback scenarios and non-sensitive identity audit.
+- 21 live API checks passed, including lost committed-hold response, status reconciliation, verified-return limits and a separate-process hold/dispatch race.
+- 12 OperationsClient contract checks passed; canonical /api/v1 routes and version/shape validation execute.
+- 19 web/session/security checks, 16 real Chrome and 16 real Edge route/form/responsive checks passed after correcting Quality's anonymous-browser redirect and the scaled proxy's redirect/cookie handling.
+- Workload: exactly 500 batches, 5,000 movements, 20 concurrent users, 100 reads; p95 1.5213 s on four PHP workers/OPcache after four explicit warmups. Retain failed single-worker baselines (10.9288 s / 3.9828 s). Default single-worker mode does not meet the 2 s target.
+- Same-instance isolated backup restore: 1.747 s; 500 batches / 5,000 movements / 5,000 units verified.
+- Flutter 3.50.3 / Dart 3.14.3 installed on D:, dependencies locked, no analyzer issues; five widget/client tests passed. Real arm64 debug APK built and successfully installed/launched on the authorized Android 16 DNY_NX9 phone. Native on-device integration passed: 1 test, zero failed/skipped, covering manager login, held/quarantine lookup, receipt, new-batch lookup and Quality case lookup. JUnit and actual build/test logs are retained.
+- 28-page updated Phase 2 SRS compiled with both the desktop compiler and direct Tectonic. All pages inspected; implementation-class pages improved to landscape. Seven cover IDs verified. Final PDF SHA-256/layout QA passed; final changed evidence/limitation pages inspected.
 
-## Workspace and live project update
-Primary workspace: D:/ECUjourney/ECU/Year 3/Sem 5/Software Engineering/Project/Traceflow. Before new edits, all 20,972 source files matched SHA-256 against the C: copy. C: is now a backup and must not be used for new edits. D: writes currently use explicit command approvals because this chat's sandbox still names C:.
+## Live projects and demonstration
+Private GitHub source published: https://github.com/ArsanyOsama/TraceFlow (initial source merge commit 0c50d2263b0671ae8de67480942c6a9b6bc9e334). Final source commit/push is recorded in docs/audit/git-final-evidence.json; the offline bundle accompanies delivery.
+Private Jira: https://traceflow-ecu.atlassian.net/jira/software/projects/TF/boards/2. Epic TF-1, 17 linked tasks TF-2–TF-18, actual progress comments. Intended team owners are not fabricated account assignments.
+A separate traceflow_demo database was seeded via real migrations/APIs. TF-1042: received100, shipped60, held normal40, returned quarantine5, on-hand45, available0. Additional near-expiry/quarantine batches and a draft case are deliberate. Original test database was preserved. See docs/testing/demo-scenario.json.
 
-Jira is connected: https://traceflow-ecu.atlassian.net/jira/software/projects/TF/boards/2. Private project TF, epic TF-1 and 17 linked tasks TF-2 through TF-18 created on 14 December 2026. TF-15 is In Progress; teammate account mapping remains pending. See docs/project-management/LIVE_PROJECTS.md and jira-live-evidence.json.
+## Current delivery gate
+Clean-install verification passed for both backends. A separate fresh PostgreSQL-instance restore passed in 8.415 seconds. Normal lib/main.dart arm64 debug APK rebuilt; Android signature, ZIP integrity and entrypoint verification passed. Final replacement installation is BLOCKED by insufficient internal phone storage, after the earlier native physical workflow passed. No unrelated phone data was removed. The eight-folder delivery and both requested final ZIPs are generated and checked by tools/package-final.py; FINAL_DELIVERY_AUDIT.json records actual completed archive hashes, sizes and CRC results. Do not treat filenames as unconditional submission acceptance.
 
-Stock balances now use one aggregate query, regression-tested against multiple holds, reservations and quarantine. Catalog active/contact/code metadata and safe archival guards are restored by migration 2026_12_14_000002. Full post-catalog integration/browser checks are pending. Flutter SDK download is in progress on D:; no Android build is claimed.
+## Human acceptance still required
+Manual test table and actual human demonstration video; five-operator usability study; individual discussion/rehearsal; approved V5 print-master import and physical printing; actual teammate/TA private-project access. No human execution or printing is fabricated. Approved V5 preview is imported; the print PDF has not been found locally. Do not recreate the approved poster or label an incomplete package submission-ready.
 
-## Poster handoff
-User confirmed **Dean Prof. Soha Safwat** and **Instructor Dr. Heba Hamdy**. Approved V5 preview imported as docs/poster/TraceFlow_V5_Preview.png. Approved V5 print PDF is not locally available yet; import it rather than recreating. V5 omits the roster per the newer user preference; confirm printed-poster requirements with the TA. Older poster alternatives are not the approved V5. Complete brief, exact team names/IDs, supplied institutional logos, actual screenshots, layout reference and13-file materials ZIP are in docs/poster. Existing typeset90×100cm PDF is an alternative. No generated image or physical print is claimed.
 
-## Remaining work / blockers
-Full FR/AC and model audit, baseline metadata/report/contract gaps, NFR workload/backup/usability checks, Android tooling/build/device execution, real manual test/video, real Jira activity, confirmed private GitHub destination, final poster proof/print and clean installation. See REQUIREMENTS_TRACEABILITY.md, SUBMISSION_CHECKLIST.md and docs/implementation-roadmap.md.
-GitHub connector works for ArsanyOsama; a TraceFlow repo search returned no match. Jira destination unconfirmed. Flutter/Android SDK absent; C: space constrained and earlier D: tool-folder permission was not granted. Do not remove unrelated user files or silently substitute responsive web for Flutter.
-
-## Next action
-Close documented P0 acceptance gaps from docs/implementation-roadmap.md, then finish Android and actual human/external-service evidence. Run only relevant new checks before the final whole-system gate. Do not rerun construction generators; they are archived in ignored .runtime/construction-archive. Start the current environment with `python tools/run-local.py`; stop it with Ctrl+C. API/test launchers append synthetic records; they are not destructive reset commands.
+## Final delivery handoff
+Root outputs: TraceFlow_Final_Submission.zip and TraceFlow_Complete_Master_Package.zip; organized folder TraceFlow Final Delivery. The final archive audit is separate to avoid circular hashes. Source excludes private environments, dependency/runtime caches and signing keys. Final normal APK installation still needs phone storage; manual video/table, usability, print master/printing, discussion and private account access remain human gates.

@@ -1,0 +1,24 @@
+{
+  "executed_at": "2026-12-14T12:28:29.028056+00:00",
+  "status": "PASS",
+  "device_model": "DNY_NX9 / DNY-NX9",
+  "android": "16 / API 36",
+  "architecture": "arm64-v8a",
+  "tests": 1,
+  "failures": 0,
+  "skipped": 0,
+  "method": "Native AndroidJUnitRunner + FlutterTestRunner on the actual USB-authorized phone, live Operations/Quality APIs and synthetic demo data; automated, not human manual acceptance.",
+  "checks": [
+    "manager login",
+    "TF-1042 held/quarantine lookup",
+    "named catalog selection and confirmed two-unit receipt",
+    "new receipt batch lookup",
+    "logout and quality-officer login",
+    "Quality subsystem case lookup"
+  ],
+  "junit": "docs/testing/android/physical-device-junit.xml",
+  "limitations": [
+    "Camera/QR recognition not exercised; manual UUID lookup was tested.",
+    "Native runner could not retrieve logcat; JUnit verdict and Gradle success are retained."
+  ]
+}

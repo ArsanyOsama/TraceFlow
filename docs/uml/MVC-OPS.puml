@@ -5,65 +5,86 @@ skinparam defaultFontName Arial
 skinparam ArrowColor #102D36
 skinparam classBackgroundColor #E2F3ED
 skinparam classBorderColor #258F80
-skinparam usecaseBackgroundColor #E2F3ED
-skinparam usecaseBorderColor #258F80
 skinparam packageBorderColor #102D36
-package Presentation {
- class "workspace.blade.php" as View <<Blade>>
- class InventoryController {
- +receive(r:ReceiptRequest,service:ReceiptService) 
+skinparam shadowing false
+title Operations implementation / MVC-OPS
+package "Presentation" {
+class InventoryController {
+  +receive(r:ReceiptRequest, service:ReceiptService)
+  +index(query:StockQuery)
 }
- class ReceiptRequest {
- +rules():array 
+class DispatchController {
+  +index()
+  +store(r:DispatchRequest, service:DispatchService)
+  +transition(r:DispatchRequest, service:DispatchService, id:string, action:string)
 }
- class DispatchController {
- +store(r,service)
-+transition(r,service,id,action) 
+class ReceiptRequest {
+  +authorize() : bool
+  +rules() : array
 }
-}
-package Business {
- class ReceiptService {
- +receive(data,actor):array 
-}
- class DispatchService {
- +create(data,actor):array
-+transition(id,action,data,actor):array 
-}
- class FefoAllocator {
- +allocate(product,quantity,date):array 
-}
- class StockQuery {
- +eligible(batch,location,date):bool
-+balances():array
-+reserved(batch,location):int 
-}
- class StockCommand {
- +execute(operation,data,actor,work):array 
+class DispatchRequest {
+  +authorize() : bool
+  +rules() : array
 }
 }
-package Domain {
- class Product {
- +batches() 
+package "Business" {
+class ReceiptService {
+  -commands : StockCommand
+  +__construct(commands:StockCommand)
+  +receive(data:array, actor:string) : array
 }
- class Batch {
- +product() 
+class DispatchService {
+  -commands : StockCommand
+  -allocator : FefoAllocator
+  -stock : StockQuery
+  +__construct(commands:StockCommand, allocator:FefoAllocator, stock:StockQuery)
+  +create(data:array, actor:string) : array
+  +transition(id:string, action:string, data:array, actor:string) : array
 }
- class Movement
- class Dispatch
+class FefoAllocator {
+  -stock : StockQuery
+  +__construct(stock:StockQuery)
+  +allocate(product:string, quantity:int, date:string) : array
+}
+class StockQuery {
+  +reserved(batch:string, location:string) : int
+  +eligible(batch:object, location:object, date:?string) : bool
+  +balances() : array
+}
+class StockCommand {
+  +execute(operation:string, data:array, actor:string, work:callable) : array
+}
+}
+package "Domain mappings" {
+class Product {
+  #table = 'ops.products'
+  +incrementing = false
+  #keyType = 'string'
+  +timestamps = false
+  #guarded = []
+  +batches()
+}
+class Batch {
+  #table = 'ops.batches'
+  +incrementing = false
+  #keyType = 'string'
+  +timestamps = false
+  #guarded = []
+  +product()
+}
 }
 InventoryController --> ReceiptRequest
 InventoryController --> ReceiptService
+DispatchController --> DispatchRequest
 DispatchController --> DispatchService
 DispatchService --> FefoAllocator : delegates
 FefoAllocator --> StockQuery
-DispatchService --> StockCommand
 ReceiptService --> StockCommand
+DispatchService --> StockCommand
 Product "1" -- "0..*" Batch : abstraction / occurrence
-Batch "1" -- "0..*" Movement
-View ..> InventoryController : web adapter routes
-note bottom of Movement
-Stock persistence currently uses Query Builder services.
-These Eloquent models are domain mappings;
-not every domain association is an Eloquent method.
-end note
+legend bottom
+Actual public operations and declared/promoted attributes from PHP.
+Framework internals omitted; ERDs define persisted fields.
+Companion views cover the remaining modules.
+endlegend
 @enduml

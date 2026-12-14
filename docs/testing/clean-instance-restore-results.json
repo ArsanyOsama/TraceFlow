@@ -1,0 +1,8 @@
+{
+  "executed_at": "2026-12-14T12:27:37.475010+00:00",
+  "status": "PASS",
+  "seconds_including_new_cluster_initialization": 8.415041100000053,
+  "target_seconds": 1800,
+  "counts": "500|5000|5000",
+  "method": "Initialize a separate empty PostgreSQL 17.6 cluster on a separate loopback port; create ownership roles; restore the seeded custom-format backup; verify batch/movement/quantity counts. Same computer, genuinely separate clean instance. Source instance untouched."
+}

@@ -18,7 +18,7 @@ The Codex sandbox makes PHP is_readable/is_writable checks on workspace paths un
 
 Browser verification uses Playwright and installed Chrome. Set TRACEFLOW_NODE to your Node executable, TRACEFLOW_PLAYWRIGHT to the installed Playwright module path, and TRACEFLOW_CHROME to the browser executable if the bundled defaults differ. In an ordinary environment install Playwright as a development dependency and use its supported browser installation. Browser screenshots are automated evidence, not the manual video required by the rubric.
 
-Flutter/Android installation is separate and needs substantially more free disk space. Follow mobile/README.md; source-only status must remain visible until pub resolution, analysis, tests and Android execution succeed.
+Flutter/Android installation is separate. See mobile/README.md for the actual passing native phone test and signed debug artifact. The final normal replacement install is blocked by internal phone storage; do not confuse this with a failed native workflow.
 
 
 ## Four-worker local profile and measured limits
@@ -26,3 +26,5 @@ Use python tools/run-local.py --scaled for four PHP processes per backend behind
 
 ## Isolated workload and restore verification
 python tools/verify-nfr.py creates separately named tf_verify_* databases, imports only the current schema, seeds exactly 500 synthetic batches and 5000 synthetic movements, creates 20 load users and preserves raw per-read times. It restores a custom-format backup to another new database and verifies counts/quantities. It never deletes/reset the existing traceflow database. Verification databases and backups contain only local synthetic data but stay outside source archives. The latest restore took 1.747 seconds on the same local PostgreSQL instance; this is not a separate-machine disaster drill.
+
+Fresh independent PostgreSQL cluster recovery was also executed: initialization, roles, backup restore and 500/5000/5000 count/quantity checks completed in 8.415 seconds. See docs/testing/clean-instance-restore-results.json. Fresh clean-source Composer installs and end-to-end setup passed; see reproducibility-results.json.

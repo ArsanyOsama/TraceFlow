@@ -1,0 +1,10 @@
+{
+  "pages": 28,
+  "cover_seven_ids_verified": true,
+  "phase1_files_byte_verified": 28,
+  "sha256": "6e24d79b1cdc0c679c66ca11284ae199d87bde22a59e078fea97d40054c74d90",
+  "rendered_all_pages": true,
+  "visual_review": "PASS: all original pages inspected; final changed evidence and human-gate pages inspected; implementation class views landscape and legible",
+  "desktop_compile": "success",
+  "tectonic_compile": "success; underfull warnings only"
+}

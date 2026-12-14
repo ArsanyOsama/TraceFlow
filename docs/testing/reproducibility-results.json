@@ -1,0 +1,18 @@
+{
+  "executed_at": "2026-12-14T12:11:07.038514+00:00",
+  "status": "PASS",
+  "method": "Separate source copies excluding vendor/caches/private environments; real fresh Composer installs; new random app/service keys; empty new database; migrations and live API smoke. External PHP/PostgreSQL tools reused. Android rebuild and full acceptance are separate.",
+  "database": "tf_repro_20261214120727",
+  "checks": [
+    "operations: fresh Composer install from lockfile",
+    "quality: fresh Composer install from lockfile",
+    "fresh schema migrations and local account seed",
+    "authentication/catalog/receipt/replay: one seven-unit effect",
+    "independent Quality identity introspection",
+    "cross-subsystem hold protection on fresh source/database"
+  ],
+  "source_lockfiles": {
+    "operations": "a9066d90b842bb88d41a347039b8bc734cfce9614e20de23433772b54224d282",
+    "quality": "ef1eb5ee374a0ecacc7d0f3196c9d0120c34a862d91903c66c01daea610c816c"
+  }
+}

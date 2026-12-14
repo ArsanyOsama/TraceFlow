@@ -10,7 +10,7 @@ skinparam usecaseBorderColor #258F80
 skinparam packageBorderColor #102D36
 actor "Warehouse / Quality staff" as Staff
 component "Browser\nBlade + Bootstrap" as Web
-component "Flutter Android client\nsource checkpoint; build pending" as Mobile
+component "Flutter Android client\nAndroid companion / REST v1" as Mobile
 package "Operations :8000" {
  [Routes / Identity / Role middleware] as ORoutes
  [Controllers + FormRequests] as OC

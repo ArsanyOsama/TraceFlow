@@ -1,6 +1,6 @@
 \section{Other Requirements}
 \subsection{Database Specification}
-The table below documents the executable PostgreSQL checkpoint. A question mark means nullable; PK/FK/UQ identify primary, foreign and unique keys. Positions use a composite key. The migration SQL files are authoritative for CHECK constraints, indexes and defaults. Operations owns ops and identity; Quality owns qrs and uses API-validated external UUIDs rather than direct stock foreign keys.
+The table below documents the implemented PostgreSQL schema. A question mark means nullable; PK/FK/UQ identify primary, foreign and unique keys. Positions use a composite key. The migration SQL files are authoritative for CHECK constraints, indexes and defaults. Operations owns ops and identity; Quality owns qrs and uses API-validated external UUIDs rather than direct stock foreign keys.
 
 \textbf{Baseline reconciliation.} Physical names were refined (for example supplier\_lot, expiry\_date and qty). Tokens and release intent support were added. Catalog active state, partner contact and unique location code were restored by migration 2026\_12\_14\_000002; existing location codes are generated without discarding records. Archive guards preserve stock and pending requests; historical references remain readable. No business requirement is removed by this dictionary update.
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}

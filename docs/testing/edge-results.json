@@ -1,0 +1,89 @@
+{
+  "browserName": "Edge",
+  "executedAt": "2026-12-14T12:27:54.133Z",
+  "browser": "159.0.4402.55",
+  "results": [
+    {
+      "app": "operations",
+      "route": "dashboard",
+      "status": "PASS"
+    },
+    {
+      "app": "operations",
+      "route": "inventory",
+      "status": "PASS"
+    },
+    {
+      "app": "operations",
+      "route": "catalog",
+      "status": "PASS"
+    },
+    {
+      "app": "operations",
+      "route": "receive",
+      "status": "PASS"
+    },
+    {
+      "app": "operations",
+      "route": "transfer",
+      "status": "PASS"
+    },
+    {
+      "app": "operations",
+      "route": "dispatch",
+      "status": "PASS"
+    },
+    {
+      "app": "operations",
+      "route": "corrections",
+      "status": "PASS"
+    },
+    {
+      "app": "operations",
+      "route": "reports",
+      "status": "PASS"
+    },
+    {
+      "app": "operations",
+      "route": "password",
+      "status": "PASS"
+    },
+    {
+      "app": "operations",
+      "workflow": "Catalog create through Blade form, CSRF and fetch adapter",
+      "status": "PASS"
+    },
+    {
+      "app": "operations",
+      "viewport": "390x844",
+      "status": "PASS",
+      "check": "No page overflow; screenshot captured. Does not prove every function usable."
+    },
+    {
+      "app": "quality",
+      "route": "dashboard",
+      "status": "PASS"
+    },
+    {
+      "app": "quality",
+      "route": "cases",
+      "status": "PASS"
+    },
+    {
+      "app": "quality",
+      "route": "recovery",
+      "status": "PASS"
+    },
+    {
+      "app": "quality",
+      "route": "reports",
+      "status": "PASS"
+    },
+    {
+      "app": "quality",
+      "viewport": "390x844",
+      "status": "PASS",
+      "check": "No page overflow; screenshot captured. Does not prove every function usable."
+    }
+  ]
+}

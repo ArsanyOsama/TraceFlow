@@ -1,0 +1,94 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+skinparam packageBorderColor #102D36
+skinparam shadowing false
+title Operations implementation / MVC-IDENTITY
+package "Web and API" {
+class WorkspaceController {
+  +show(r:Request, stock:StockQuery, page:string)
+}
+class SessionController {
+  +show()
+  +login(r:Request)
+  +logout(r:Request)
+}
+class IdentityController {
+  +login(request:IdentityRequest, identity:IdentityService)
+  +me(request:Request)
+  +logout(request:Request, identity:IdentityService)
+  +password(request:Request)
+  +users()
+  +createUser(request:Request)
+  +updateUser(request:Request, id:string)
+}
+class CatalogController {
+  +index(service:CatalogService, kind:string)
+  +store(r:CatalogRequest, service:CatalogService, kind:string)
+  +update(r:CatalogRequest, service:CatalogService, kind:string, id:string)
+  +destroy(r:CatalogRequest, service:CatalogService, kind:string, id:string)
+}
+class IdentityRequest {
+  +authorize() : bool
+  +rules() : array
+}
+class CatalogRequest {
+  +authorize() : bool
+  +rules() : array
+}
+}
+package "Business and identity" {
+class IdentityService {
+  +login(email:string, password:string) : array
+  +verify(token:?string) : array
+  +logout(token:string) : void
+  +audit(action:string, actor:string, subject:string, details:array) : void
+}
+class CatalogService {
+  -commands : StockCommand
+  +__construct(commands:StockCommand)
+  +table(kind:string) : string
+  +save(kind:string, data:array, actor:string, id:?string) : array
+  +remove(kind:string, id:string, data:array, actor:string) : array
+}
+class User {
+  #table = 'identity.users'
+  +incrementing = false
+  #keyType = 'string'
+  +timestamps = false
+  #guarded = []
+  #hidden = ['password']
+  +claims() : array
+}
+}
+package "Boundary protection" {
+class VerifyIdentity {
+  +handle(request, next:Closure)
+}
+class RequireRole {
+  +handle(request, next:Closure, roles)
+}
+class VerifyService {
+  +handle(request, next:Closure)
+}
+class ContractVersion {
+  +handle(request, next:Closure)
+}
+}
+SessionController --> IdentityService
+IdentityController --> IdentityService
+IdentityController --> User
+CatalogController --> CatalogRequest
+CatalogController --> CatalogService
+IdentityService --> User
+VerifyIdentity --> IdentityService
+legend bottom
+Actual public operations and declared/promoted attributes from PHP.
+Framework internals omitted; ERDs define persisted fields.
+Companion views cover the remaining modules.
+endlegend
+@enduml

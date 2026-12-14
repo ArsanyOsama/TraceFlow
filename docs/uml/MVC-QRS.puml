@@ -5,40 +5,65 @@ skinparam defaultFontName Arial
 skinparam ArrowColor #102D36
 skinparam classBackgroundColor #E2F3ED
 skinparam classBorderColor #258F80
-skinparam usecaseBackgroundColor #E2F3ED
-skinparam usecaseBorderColor #258F80
 skinparam packageBorderColor #102D36
-class "workspace.blade.php" as View <<Blade>>
+skinparam shadowing false
+title Quality implementation / MVC-QRS
+package "Presentation" {
 class WorkspaceController {
- +show(r,ops,cases,page) 
+  +show(r:Request, ops:OperationsClient, cases:CaseService, page:string)
+}
+class SessionController {
+  +show()
+  +login(r:Request)
+  +logout(r:Request)
 }
 class CaseController {
- +store(r,s)
-+confirm(r,s,id)
-+impact(r,s,id)
-+returned(r,s,id)
-+close(r,s,id)
-+release(r,s,id) 
+  +index()
+  +show(id:string)
+  +store(r:Request, s:CaseService)
+  +confirm(r:Request, s:CaseService, id:string)
+  +impact(r:Request, s:CaseService, id:string)
+  +followup(r:Request, s:CaseService, id:string)
+  +returned(r:Request, s:CaseService, id:string)
+  +close(r:Request, s:CaseService, id:string)
+  +release(r:Request, s:CaseService, id:string)
 }
+}
+package "Business and integration" {
 class CaseService {
- +create(data,actor,token):array
-+confirm(id,version,actor,token):array
-+impact(id,actor,token):array
-+returned(id,data,actor,token):array
-+close(id,data,actor,token):array
-+release(id,data,actor,token):array 
+  -ops : OperationsClient
+  +__construct(ops:OperationsClient)
+  +create(data:array, actor:string, token:string) : array
+  +confirm(id:string, version:int, actor:string, token:string) : array
+  +impact(id:string, actor:string, token:string) : array
+  +followup(id:string, data:array, actor:string) : array
+  +close(id:string, data:array, actor:string, token:string) : array
+  +release(id:string, data:array, actor:string, token:string) : array
+  +returned(id:string, data:array, actor:string, token:string) : array
 }
 class OperationsClient {
- +call(method,path,data,token):array 
+  +call(method:string, path:string, data:array, token:?string, allowMissing:bool) : array
 }
-class "qrs Query Builder" as Persistence <<persistence>>
-View ..> WorkspaceController
+}
+package "Boundary protection" {
+class VerifyIdentity {
+  +handle(request, next:Closure)
+}
+class RequireRole {
+  +handle(request, next:Closure, roles)
+}
+class ContractVersion {
+  +handle(request, next:Closure)
+}
+}
 CaseController --> CaseService
 CaseService --> OperationsClient
-CaseService --> Persistence
-WorkspaceController --> Persistence
-note bottom of Persistence
-Quality currently uses Query Builder records.
-No fabricated Case Eloquent model is shown.
-end note
+WorkspaceController --> OperationsClient
+SessionController --> OperationsClient
+VerifyIdentity --> OperationsClient
+legend bottom
+Actual public operations and declared/promoted attributes from PHP.
+Framework internals omitted; ERDs define persisted fields.
+Companion views cover the remaining modules.
+endlegend
 @enduml

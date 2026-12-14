@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use App\Services\IdentityService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -45,5 +46,24 @@ class IdentityRulesTest extends TestCase
         $headers = $this->headers('manager');
         $this->postJson('/api/identity/logout', [], $headers)->assertOk();
         $this->getJson('/api/identity/me', $headers)->assertUnauthorized();
+    }
+
+    public function test_successful_identity_changes_have_non_sensitive_audit_attribution(): void
+    {
+        $admin = $this->headers('admin');
+        $email = 'audit-'.Str::uuid().'@traceflow.test';
+        $created = $this->postJson('/api/users', ['name' => 'Audit fixture', 'email' => $email, 'password' => 'Temporary-test-2026!', 'roles' => ['operator']], $admin)->assertCreated()->json('id');
+        $event = DB::table('ops.audit')->where(['subject' => $created, 'action' => 'identity.account.create'])->first();
+        $this->assertNotNull($event);
+        $this->assertNotSame($created, $event->actor);
+        $login = app(IdentityService::class)->login($email, 'Temporary-test-2026!');
+        $this->postJson('/api/v1/identity/password', ['current_password' => 'Temporary-test-2026!', 'password' => 'Changed-test-2026!', 'password_confirmation' => 'Changed-test-2026!'], ['Authorization' => 'Bearer '.$login['token']])->assertOk();
+        $events = DB::table('ops.audit')->where('subject', $created)->get();
+        $this->assertTrue($events->contains('action', 'identity.login'));
+        $this->assertTrue($events->contains('action', 'identity.password.change'));
+        $details = $events->pluck('details')->join(' ');
+        $this->assertStringNotContainsString('Temporary-test-2026!', $details);
+        $this->assertStringNotContainsString('Changed-test-2026!', $details);
+        $this->assertStringNotContainsString($login['token'], $details);
     }
 }

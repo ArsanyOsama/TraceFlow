@@ -13,6 +13,8 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   mobile_scanner: ^7.5.1
 dev_dependencies:
+  integration_test:
+    sdk: flutter
   flutter_test:
     sdk: flutter
 flutter:

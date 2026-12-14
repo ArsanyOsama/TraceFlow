@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="23.017" timestamp="2026-12-14T12:26:06" hostname="localhost">
+  <testsuite name="edu.ecu.traceflow.traceflow_mobile.MainActivityTest" tests="1" failures="0" errors="0" skipped="0" time="0.919" timestamp="2026-12-14T12:26:06" hostname="localhost">
+    <properties>
+      <property name="device" value="DNY-NX9 - 16" />
+      <property name="flavor" value="" />
+      <property name="project" value=":app" />
+    </properties>
+    <testcase name="Physical Android login, known batch, receipt and new-batch lookup" classname="edu.ecu.traceflow.traceflow_mobile.MainActivityTest" time="0.919" />
+  </testsuite>
+</testsuites>

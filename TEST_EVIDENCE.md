@@ -1,18 +1,16 @@
-# Executed test evidence — 14 December 2026
-| Check | Executed result | Artifact |
-|---|---|---|
-| Two-app HTTP + deliberately lost committed-hold reply | 21 checks PASS | docs/testing/api-failure-results.json |
-| PostgreSQL PHPUnit after formatting | 18 tests / 59 assertions; zero failures/errors | docs/testing/phpunit.xml |
-| Chrome representative routes, catalog form and viewports | 16 recorded checks PASS | docs/testing/browser-results.json + screenshots |
-| Session/CSRF login and server-rendered pages | 15 page checks PASS | docs/testing/web-results.json |
-| Hold/dispatch race | Two actual PHP processes and PostgreSQL connections; observed serialized outcome | docs/testing/concurrency-results.json |
-| SRS | Built-in compiler and direct Tectonic success; exported24-page PDF; all page layouts reviewed in rendered contact sheets | docs/srs/TraceFlow-Phase2-Checkpoint.pdf |
-| UML | 17 PlantUML sources rendered as SVG without syntax errors; selected views inspected | docs/uml/ |
+# TraceFlow actual verification evidence
+Counts below are executed checks, not requirement-coverage percentages.
+- PostgreSQL PHPUnit: 28 tests / 115 assertions, zero failed/errors (phpunit.xml).
+- Live API/failure scenario: 21 PASS (api-failure-results.json); includes lost committed-hold reply and two-process hold/dispatch ordering.
+- OperationsClient contract examples: 12 PASS (contract-results.json), including malformed/version/identity/connection cases.
+- Web/session/security: 19 PASS (web-results.json); anonymous HTML redirects, JSON denials and 15 authenticated pages.
+- Chrome: 16 PASS (browser-results.json). Edge: 16 PASS (edge-results.json). Representative routes, real catalog form, desktop and 390-pixel viewport; not every UI path is covered.
+- Flutter: no analyzer issues and five widget/client tests passed; actual native Android 16 phone integration: one test, zero failed/skipped. Covers manager login, TF-1042 held/quarantine lookup, named receipt posting, new-batch lookup and Quality case lookup. Camera/QR recognition was not exercised.
+- Workload: exact 500 batches / 5,000 movements / 20 concurrent users / 100 reads; p95 1.5213 seconds with four PHP workers/OPcache after four warmups. Preserve 10.9288/3.9828-second failed single-worker baselines.
+- Restore: separate empty PostgreSQL cluster, ownership roles, seeded backup and count/quantity checks in 8.415 seconds including initialization (clean-instance-restore-results.json). Earlier same-instance database restore: 1.747 seconds.
+- Fresh installation: both Composer installs from lockfiles in clean source folders, new random keys, empty database migrations, receipt/replay and cross-subsystem hold passed (reproducibility-results.json).
+- Report: 28 pages, compiled in desktop and direct Tectonic; all pages inspected, seven cover IDs verified, 28 preserved Phase 1 files byte-verified. Landscape implementation-class views reviewed.
+Initial test-harness failures and non-fatal native logcat retrieval limitations are preserved. The delivered normal APK is rebuilt from lib/main.dart; its hash/signature checks are recorded separately.
 
-Commands: `python tools/run-local.py --failure`, `--unit`, `--browser`, `--web`. Runtime: PHP8.4.28, Laravel12.77.0, PostgreSQL17.6, PHPUnit11.5.58; Chrome version is recorded in browser-results.json. Laravel Pint1.32.3 formatted60 PHP sources before the final regression. Both Composer manifests/locks were validated; Quality's content hash was refreshed without changing dependency versions.
-
-The API result count is **21**, correcting an earlier progress estimate of20. The normal16-check file is an earlier run, not another independent set to add to21. Browser/page checks overlap; counts are not unique requirement coverage. No statement/branch coverage percentage is claimed.
-
-Verified examples: receipt replay and changed-payload conflict; invalid quantity and role/service denials; FEFO; Cairo expiry-day policy; whole-request hold invalidation; transfer conservation and linked compensation; cancellation; immutable database history and readonly snapshots; rollback; twenty-command replay; lost acknowledgment/BLOCKING/status reconciliation; historical shipment tracing; duplicate/excess return rejection; quarantine; closure without release; last-admin/temporary-password rules; reference-protected catalog changes.
-
-Manual test CSV is **NOT RUN**. No actual manual video, five-operator usability study, Android execution, 500-batch performance measurement, timed backup restore, final clean installation, real Jira board activity or project GitHub publication has been verified. Read REQUIREMENTS_TRACEABILITY.md for partial acceptance gaps. Passing these automated checks does not declare the project submission-ready.
+## Human acceptance still missing
+manual-cases.csv remains a prepared manual table until humans execute it. Automated tests/screenshots do not replace the rubric's manual video or five-operator usability study. Physical poster printing and individual discussion are team actions. No interviews, ceremonies, participation, grade, printed artifact or human usability result is fabricated.

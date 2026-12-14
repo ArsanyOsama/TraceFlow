@@ -1,7 +1,17 @@
 {
-  "executed_at": "2026-12-14T03:52:49.350891+00:00",
-  "method": "HTTP session + CSRF login + server rendering, no visual/browser interaction claim",
+  "executed_at": "2026-12-14T11:53:01.709612+00:00",
+  "method": "Anonymous HTML redirect and JSON denial, HTTP session + CSRF login and 15 server pages; no visual/browser interaction claim",
   "results": [
+    {
+      "workspace": "operations",
+      "check": "Anonymous HTML root redirects to sign-in",
+      "status": "PASS"
+    },
+    {
+      "workspace": "operations",
+      "check": "Anonymous JSON API remains 401",
+      "status": "PASS"
+    },
     {
       "workspace": "operations",
       "page": "dashboard",
@@ -45,6 +55,16 @@
     {
       "workspace": "operations",
       "page": "password",
+      "status": "PASS"
+    },
+    {
+      "workspace": "quality",
+      "check": "Anonymous HTML root redirects to sign-in",
+      "status": "PASS"
+    },
+    {
+      "workspace": "quality",
+      "check": "Anonymous JSON API remains 401",
       "status": "PASS"
     },
     {

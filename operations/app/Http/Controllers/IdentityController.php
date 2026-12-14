@@ -35,8 +35,11 @@ class IdentityController extends Controller
         $data = $request->validate(['current_password' => 'required|string', 'password' => 'required|string|min:12|max:200|confirmed']);
         $user = User::findOrFail($request->attributes->get('identity')['id']);
         abort_unless(Hash::check($data['current_password'], $user->password), 422, 'Current password is incorrect.');
-        $user->update(['password' => Hash::make($data['password']), 'must_change_password' => false]);
-        DB::table('identity.tokens')->where('user_id', $user->id)->update(['revoked_at' => now()]);
+        DB::transaction(function () use ($user, $data) {
+            $user->update(['password' => Hash::make($data['password']), 'must_change_password' => false]);
+            DB::table('identity.tokens')->where('user_id', $user->id)->update(['revoked_at' => now()]);
+            app(IdentityService::class)->audit('identity.password.change', $user->id, $user->id, ['result' => 'Credentials replaced and sessions revoked']);
+        });
 
         return ['message' => 'Password replaced. Sign in again.'];
     }
@@ -51,14 +54,19 @@ class IdentityController extends Controller
         $request->merge(['email' => strtolower(trim((string) $request->input('email')))]);
         $data = $request->validate(['name' => 'required|string|max:160', 'email' => 'required|email|max:200|unique:pgsql.identity.users,email', 'password' => 'required|string|min:12|max:200', 'roles' => 'required|array|min:1', 'roles.*' => Rule::in(['operator', 'manager', 'quality', 'admin'])]);
 
-        return User::create([...$data, 'id' => (string) Str::uuid(), 'password' => Hash::make($data['password']), 'active' => true, 'must_change_password' => true]);
+        return DB::transaction(function () use ($data, $request) {
+            $user = User::create([...$data, 'id' => (string) Str::uuid(), 'password' => Hash::make($data['password']), 'active' => true, 'must_change_password' => true]);
+            app(IdentityService::class)->audit('identity.account.create', $request->attributes->get('identity')['id'], $user->id, ['roles' => $data['roles'], 'active' => true]);
+
+            return $user;
+        });
     }
 
     public function updateUser(Request $request, string $id)
     {
         $data = $request->validate(['roles' => 'required|array|min:1', 'roles.*' => Rule::in(['operator', 'manager', 'quality', 'admin']), 'active' => 'required|boolean']);
 
-        return DB::transaction(function () use ($data, $id) {
+        return DB::transaction(function () use ($data, $id, $request) {
             // Serialize role edits to protect the last active administrator.
             DB::select('SELECT pg_advisory_xact_lock(71001)');
             $users = User::orderBy('id')->lockForUpdate()->get();
@@ -67,6 +75,7 @@ class IdentityController extends Controller
             $remaining = $users->filter(fn ($u) => $u->id !== $id && $u->active && in_array('admin', $u->roles))->count();
             abort_if($remaining === 0 && (! $data['active'] || ! in_array('admin', $data['roles'])), 409, 'At least one active administrator is required.');
             $user->update($data);
+            app(IdentityService::class)->audit('identity.account.update', $request->attributes->get('identity')['id'], $user->id, $data);
 
             return $user;
         });

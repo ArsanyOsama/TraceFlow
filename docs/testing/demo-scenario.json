@@ -1,0 +1,26 @@
+{
+  "executed_at": "2026-12-14T11:48:35.493927+00:00",
+  "database": "traceflow_demo",
+  "synthetic_only": true,
+  "product": "df1b9770-c79a-4159-aeca-43dd9caf5428",
+  "supplier": "cc39c1e8-fd2d-4efd-8984-55d90931e8c8",
+  "normal": "b5f096fc-97a6-4904-b63c-bbdd90a2f6fa",
+  "quarantine": "34a22551-c7a8-449f-b7f7-fbf0dc0026d5",
+  "batch": "fc01b57f-4bd3-43c9-81a5-c35d448683ad",
+  "lot": "TF-1042",
+  "case": "f15a263d-2792-4164-9126-cdf5268117fb",
+  "draft_case": "3bb14db6-f4dc-48f7-a33d-108f3e9e14a8",
+  "orders": [
+    "d82bcade-d114-4480-99a1-dfd8d7871f4e",
+    "bf0c7234-a0e4-4e87-a801-45b0690dd2f1"
+  ],
+  "summary": {
+    "received": 100,
+    "historically_shipped": 60,
+    "held_normal": 40,
+    "returned_quarantine": 5,
+    "on_hand": 45,
+    "available": 0
+  },
+  "note": "Totals above apply only to TF-1042; two additional batches demonstrate near-expiry and quarantine status. Closure and release have deliberately not been performed."
+}

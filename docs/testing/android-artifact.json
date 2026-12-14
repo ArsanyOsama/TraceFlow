@@ -1,0 +1,21 @@
+{
+  "created_at": "2026-12-14T12:35:56.414934+00:00",
+  "build": "PASS",
+  "signature_verification": "PASS",
+  "normal_entrypoint": "lib/main.dart",
+  "architecture": "arm64-v8a",
+  "variant": "debug; local classroom demonstration",
+  "bytes": 145813580,
+  "sha256": "634b7fe3aaace2cee4c2e24d09dde22713825f021a8184164f17ffdf7005561e",
+  "physical_workflow_test": "PASS; native instrumentation:1 test,0 failures,0 skipped",
+  "normal_replacement_install": "BLOCKED: Android insufficient internal storage on final reinstall; no unrelated phone data removed",
+  "api_urls": [
+    "http://127.0.0.1:8000",
+    "http://127.0.0.1:8001"
+  ],
+  "limitations": [
+    "Camera recognition not exercised",
+    "Requires running backend and USB adb reverse on both ports",
+    "Debug signature, not a production store release"
+  ]
+}

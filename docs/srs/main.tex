@@ -11,9 +11,10 @@
 \definecolor{amber}{HTML}{BD7E1C}
 \definecolor{sand}{HTML}{FFF2D8}
 \usepackage{tikz}
+\usepackage{pdflscape}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
 \usepackage{longtable,booktabs,array,tabularx,graphicx,hyperref,enumitem,fancyhdr,titlesec,etoolbox}
-\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={TraceFlow Phase 2 Engineering Checkpoint SRS},pdfauthor={TraceFlow project team}}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={TraceFlow Phase 2 SRS and Engineering Report},pdfauthor={TraceFlow project team}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}
 \setlist{nosep,leftmargin=*}\setcounter{tocdepth}{1}\setcounter{secnumdepth}{3}
 \titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.7em}{}
@@ -21,8 +22,8 @@
 \titleformat{\subsubsection}{\normalsize\bfseries\color{ink}}{\thesubsubsection}{.6em}{}
 \titlespacing*{\section}{0pt}{12pt}{5pt}\titlespacing*{\subsection}{0pt}{8pt}{3pt}\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
 \arrayrulecolor{teal!55}\AtBeginEnvironment{longtable}{\rowcolors{2}{paper}{white}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{ink}{TraceFlow | Phase 2 SRS draft}}
-\fancyhead[R]{\small O + Q subsystem design}\fancyfoot[L]{\small 14 December 2026 | Version 2.0 draft}\fancyfoot[R]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{ink}{TraceFlow | Phase 2 SRS and implementation}}
+\fancyhead[R]{\small O + Q subsystem design}\fancyfoot[L]{\small 14 December 2026 | Version 2.1}\fancyfoot[R]{\thepage}
 \newsavebox{\diagramBox}
 \newcommand{\model}[3]{%
 \par\medskip\noindent\textbf{\textcolor{teal}{#1}\quad #2}\par\hypertarget{model:#1}{}
@@ -36,8 +37,8 @@
 \vspace{8mm}
 {\Huge\bfseries TraceFlow\par}\vspace{3mm}
 {\LARGE Batch Inventory and Recall Coordination\par}\vspace{9mm}
-{\Large Software Requirements Specification\par}
-{\large Phase 2 working revision; baseline requirements retained\par}\vspace{8mm}
+{\Large Software Requirements Specification\\[2mm]and Implementation Report\par}
+{\large Phase 2 verification edition; baseline requirements retained\par}\vspace{8mm}
 \colorbox{mint}{\parbox{.94\linewidth}{\vspace{3mm}\textbf{Two connected business subsystems}\\[2mm]Warehouse Operations: physical inventory and dispatch authority.\\Quality \& Recall: cases, impact tracing and recovery coordination.\vspace{3mm}}}
 \vspace{8mm}\par
 \textbf{Course:} Software Engineering, CSC3201\\
@@ -54,7 +55,7 @@ Shahd Mohamed Galal & 692400483\\
 Shahd Ashry Saber & 692400460\\
 \bottomrule\end{tabularx}
 \par\medskip
-Prepared as a Phase 2 engineering checkpoint using the supplied IEEE-style template. The approved requirements are retained; implemented schema refinements and actual verification are documented separately from remaining acceptance gaps. This working copy is not a final submission-readiness claim.
+Prepared using the supplied IEEE-style template. Requirements, implementation, tests and models are cross-referenced. Actual evidence and outstanding human acceptance are distinguished explicitly. Physical poster printing, individual discussion and five-person usability validation are not claimed as completed.
 \end{titlepage}
 \hypersetup{pageanchor=true}\pagenumbering{arabic}\tableofcontents
 \paragraph{Revision history.} 24 October 2026: v1.0, two-subsystem requirements/design baseline. 12 November 2026: v1.1, Phase 1 discussion edition; verified team names/IDs, explicit methodology selection, course alignment and final design consistency updates.
@@ -71,26 +72,5 @@ Prepared as a Phase 2 engineering checkpoint using the supplied IEEE-style templ
 \input{sections/09-trace.tex}
 \input{sections/10-tbd.tex}
 \clearpage
-\section{Phase 2 Implementation Checkpoint}
-\textbf{Architecture.} Two independently runnable Laravel 12 applications use Blade/Bootstrap and PostgreSQL schemas with distinct roles. Operations owns stock and identity; Quality calls authenticated Operations APIs. The conservative stock-write implementation uses a transaction advisory lock followed by sorted batch locks. Performance targets remain unmeasured.
-
-\textbf{Actual verification.} A 21-check HTTP integration/failure scenario exercised receipt, dispatch, hold, historical trace, follow-up, return, close and release. PostgreSQL PHPUnit checks cover catalog, identity, FEFO, expiry, rollback, replay, transfer, cancellation, hold invalidation and immutable history. Exact counts and execution timestamps are recorded in the raw evidence, not inferred from source presence. Evidence is stored outside this report in docs/testing. Passing API checks do not verify all requirements, manual UI execution, Android behavior or NFR performance.
-
-\textbf{Patterns.} Product/Batch represent Abstraction--Occurrence. DispatchService delegates allocation to FefoAllocator. TraceSnapshot is a final readonly class holding a scalar JSON representation. Tests verify the snapshot cannot be modified through input or output references.
-
-\textbf{Use-case correction.} UC-04 reserve and dispatch include shared eligibility checking. UC-02 manual entry extends batch identification at the capture-identifier extension point when manual input is selected. Reconciliation is an independent goal after an uncertain response. Closure never includes release. Full editable subsystem views and code-aligned implementation classes are in docs/uml; editable and rendered versions accompany the report in docs/uml.
-
-\textbf{Schema changes.} Added identity.tokens for hashed opaque credentials. Added qrs.cases.release\_request\_id to preserve release intent across uncertainty. PostgreSQL triggers reject updates/deletes of posted movements, audit and case events. The migration SQL is authoritative for implemented storage; the working dictionary is synchronized to migration SQL; remaining baseline metadata and acceptance gaps are recorded explicitly.
-
-\textbf{Rubric status.} The expanded Phase 2 rubric specifies five worked/tested modules, Jira and six listed bonus marks. Visible allocation is 12 core plus 6 bonus; the header states 20. Clarification is pending. Actual manual video, Jira/GitHub service evidence and a printed institutional poster must be collected.
-\par\medskip\textbf{Implementation evidence index.}
-\begin{itemize}
-\item ARCH-02: two applications, clients, layers and schema ownership.
-\item MVC-OPS / MVC-QRS: actual controller, service and persistence dependencies. Domain models CD-01/02 remain conceptual; they are not presented as exact PHP implementation classes.
-\item SSD-OPS / SSD-HOLD: black-box events and externally visible uncertainty. SEQ-DISPATCH: internal messages and transaction boundaries.
-\item UCD-GENERAL / UCD-OPS / UCD-QRS: actors, subsystem goals and justified include/extend correction; detailed correction log accompanies the sources.
-\item ERD-OPS / ERD-QRS: current migration schema. OBJECT-01 / COMM-01 / PACKAGE-01 / PATTERNS-01: supplementary design evidence.
-\item REQUIREMENTS\_TRACEABILITY.md and TEST\_EVIDENCE.md: implementation status and executed checks. Manual tests remain NOT RUN until the team performs them.
-\end{itemize}
-All diagram sources and SVG renderings are supplied in the separate UML collection, allowing full-size inspection without shrinking dense models into the report. Final end-system synchronization, NFR acceptance, Android execution and manual submission evidence remain mandatory open work.
+\input{sections/11-implementation.tex}
 \end{document}

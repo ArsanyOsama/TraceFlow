@@ -1,0 +1,85 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F2F5F4
+skinparam defaultFontName Arial
+skinparam ArrowColor #102D36
+skinparam classBackgroundColor #E2F3ED
+skinparam classBorderColor #258F80
+skinparam packageBorderColor #102D36
+skinparam shadowing false
+title Operations implementation / MVC-OPS-SAFETY
+package "Presentation" {
+class MovementController {
+  +transfer(r:TransferRequest, s:TransferService)
+  +compensate(r:Request, s:TransferService)
+  +index()
+}
+class QualityGatewayController {
+  +hold(r:Request, service:HoldService)
+  +status(id:string)
+  +release(r:Request, service:HoldService, id:string)
+  +trace(r:Request, service:TraceService, batch:string)
+  +verifyReturn(r:Request, service:ReturnService)
+}
+class TransferRequest {
+  +authorize() : bool
+  +rules() : array
+}
+}
+package "Business" {
+class TransferService {
+  -commands : StockCommand
+  -stock : StockQuery
+  +__construct(commands:StockCommand, stock:StockQuery)
+  +transfer(data:array, actor:string) : array
+  +compensate(data:array, actor:string) : array
+}
+class HoldService {
+  -commands : StockCommand
+  +__construct(commands:StockCommand)
+  +apply(data:array, actor:string) : array
+  +release(case:string, data:array, actor:string) : array
+}
+class ReturnService {
+  -commands : StockCommand
+  +__construct(commands:StockCommand)
+  +verify(data:array, actor:string) : array
+}
+class TraceService {
+  -stock : StockQuery
+  +__construct(stock:StockQuery)
+  +snapshot(batch:string, asOf:string) : TraceSnapshot
+}
+class TraceSnapshot {
+  +json : string
+  +batchId : string
+  +asOf : string
+  +__construct(batchId:string, asOf:string, shipments:array, currentStock:array)
+  +toArray() : array
+}
+class StockCommand {
+  +execute(operation:string, data:array, actor:string, work:callable) : array
+}
+class StockQuery {
+  +reserved(batch:string, location:string) : int
+  +eligible(batch:object, location:object, date:?string) : bool
+  +balances() : array
+}
+}
+MovementController --> TransferService
+MovementController --> TransferRequest
+QualityGatewayController --> HoldService
+QualityGatewayController --> ReturnService
+QualityGatewayController --> TraceService
+TransferService --> StockCommand
+TransferService --> StockQuery
+HoldService --> StockCommand
+ReturnService --> StockCommand
+TraceService --> StockQuery
+TraceService --> TraceSnapshot : constructs immutable value
+legend bottom
+Actual public operations and declared/promoted attributes from PHP.
+Framework internals omitted; ERDs define persisted fields.
+Companion views cover the remaining modules.
+endlegend
+@enduml

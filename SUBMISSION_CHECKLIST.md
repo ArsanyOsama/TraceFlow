@@ -1,22 +1,26 @@
-# Phase2 acceptance matrix
-Visible rubric marks:12 core +6 listed bonus; header says20. TA clarification pending; do not invent allocation or guarantee marks.
+# TraceFlow Phase 2 — rubric acceptance matrix
+Status: final digital packages produced by tools/package-final.py; human acceptance remains open. No grade is guaranteed.
+Visible marks are 12 core plus six listed bonuses; the rubric header says 20. Ask the TA to resolve the discrepancy.
 
-| Criterion | Marks | Current status | Artifact/evidence | Remaining action |
-|---|---:|---|---|---|
-| Updated IEEE SRS + corrected Phase1 requirements/models | recovery/update | Partial | 24-page compiled working SRS, baseline, traceability | Resolve all open end-system gaps and final synchronization |
-| Updated sequences/SSDs |1| Implemented; review pending | SSD-OPS/HOLD, SEQ-DISPATCH, baseline interactions | Final consistency review |
-| Architecture/patterns |1| Implemented | ARCH-02, independent apps, role/schema denial evidence | Team explanation/final review |
-| Implementation MVC class diagram |2| Partial collection prepared | MVC-OPS/QRS + actual code map | Complete any remaining class/attribute coverage |
-| HTML/Bootstrap for all functions |0 (-1 if absent)| Partial | Actual web clients; Chrome checks | Complete report/remaining UX functions and manual verification |
-| At least5 working tested modules, target8 |3| Core functions across8 exercised automatically | API/PHPUnit/web evidence | Complete FR coverage; manual end-to-end acceptance |
-| Test table + actual manual execution/video |2| Table prepared; human execution pending | manual-cases.csv, recording script | Perform, fill actual results and record video |
-| Individual discussion |3| Preparation supplied | discussion brief, code map, demo guide | All7 members rehearse and demonstrate |
-| Two+ design patterns |+2|3 implemented and documented | Product/Batch, delegation, readonly snapshot tests, PATTERNS-01 | Team defense; examiner decides marks |
-| Documentation + object/communication diagrams |+1| Prepared | Object/communication sources + SVGs; docs | Final review/synchronization |
-| GitHub usage |+1| Pending actual project publication | Connected account verified; no destination found/confirmed | Confirm private repo, push agreed source, capture real evidence |
-| Responsive mobile/desktop web |+1| Representative checks pass | Chrome desktop/390px pages and screenshot evidence | Complete all required workflow checks; Flutter is separate |
-| Professional printed poster |+1| Materials/layout prepared; user chose image generation elsewhere | Full prompt/assets ZIP, existing typeset alternative | Generate/proof approved image; confirm printing; physically print |
-| Jira (mandatory)|—| Import-ready only | CSV and workflow guide | Real authorized project/board and actual activity |
-| Mobile baseline / NFRs / clean setup |—| Partial or unverified | Flutter source, NFR status, installation guide | Android build/device; workload/restore/usability; isolated install |
+| Criterion | Marks | Evidence supplied | Acceptance status / remaining action |
+|---|---:|---|---|
+| Updated IEEE-style SRS, retained Phase 1 requirements/models | update/recovery | 28-page compiled report; preserved 28-file baseline; FR/NFR/BR/UC/AC traceability | Compiled and visually inspected; baseline byte-verified |
+| SSDs and detailed sequences | 1 | Black-box SSDs, internal/cross-subsystem sequences; editable and rendered UML | Supplied; team must explain |
+| Architecture | 1 | Two independent layered MVC backends, schema roles and API boundary | Executed; database-role denial evidence |
+| Implementation class diagram | 2 | Source-derived MVC-OPS/QRS, MVC-IDENTITY and MVC-OPS-SAFETY, public signatures/attributes | Supplied; landscape report views reviewed |
+| HTML/Bootstrap interfaces for all functions | 0 (-1 if absent) | Two working web workspaces; 19 web/security checks and 16 Chrome and 16 Edge checks | Automated representative checks pass; complete human acceptance still required |
+| At least five working/tested modules; target eight | 3 | Identity, catalog, inventory, dispatch, quality/holds, tracing, recovery, reporting/audit | API/unit/web evidence across eight; manual table/video remains open |
+| Manual test table, actual execution and video | 2 | manual-cases.csv, test plan, demonstration script | HUMAN BLOCKER: fill actual results and record video |
+| Individual discussion | 3 | Seven-member briefing, code map and discussion questions | HUMAN ACTION: rehearse and attend discussion |
+| At least two design patterns | +2 | Abstraction–Occurrence, Delegation, Immutable; code and immutability tests | Implemented; examiner judges applicability |
+| Documentation/object/communication diagrams | +1 | Updated report, object, communication and package diagrams | Supplied |
+| GitHub use | +1 | Private repository, actual source commits/push and evidence | Published; final source commit and offline Git bundle supplied |
+| Responsive web | +1 | Chrome 1366×768 and 390×844 checks/screenshots | Representative checks pass; not a percentage of UI coverage |
+| Professional printed poster | +1 | Approved V5 preview and identity assets; approved Figma link | HUMAN/ASSET BLOCKER: approved print-master PDF not found locally; import, proof and print |
+| Jira mandatory | — | Private TF Kanban project, epic TF-1, 17 linked tasks and real activity | Live project exists; teammate/TA account access remains a human action |
+| Android baseline | — | Real debug APK build/install, unit/widget tests and device-test logs | Native physical workflow PASS; normal replacement install blocked by phone storage; see APK verification |
+| Measurable NFRs | — | Raw workload/restore/contract/fault/race results | Measured targets documented; five-person usability and production HTTPS acceptance remain unverified |
+| Reproducibility | — | Fresh source, fresh Composer install, random keys, empty database, migrations and live smoke | PASS; external PHP/PostgreSQL tools reused; Android build is separate |
 
-This is an engineering checkpoint, not final acceptance. No manual result, video, Jira activity, contribution, performance number or Android build is fabricated.
+The file name TraceFlow_Final_Submission.zip is the requested delivery name. It does not override the open human acceptance items above. Do not submit it as fully accepted until the manual evidence and required physical hand-in are complete.
+

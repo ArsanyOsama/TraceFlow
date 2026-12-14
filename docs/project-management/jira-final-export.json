@@ -1,0 +1,539 @@
+{
+  "data": {
+    "isLast": true,
+    "appliedContentFormat": "markdown",
+    "issues": [
+      {
+        "id": "10003",
+        "key": "TF-1",
+        "fields": {
+          "summary": "TraceFlow Phase 2 \u2014 verified final university delivery",
+          "description": "Deliver the approved two-subsystem TraceFlow application: Operations and Quality (Laravel, Blade, Bootstrap, PostgreSQL) with a connected Flutter Android client. Preserve the submitted Phase 1 baseline. Final acceptance requires aligned SRS/UML, real test evidence, reproducible setup, private GitHub source, Jira activity, approved V5 poster assets and the two final delivery archives.\n\nBaseline evidence: 21 API checks, 18 PHPUnit tests/59 assertions, 16 Chrome checks, 15 server page checks; these are checkpoint results, not complete acceptance. No backdated activity or unexecuted Android/manual/usability evidence may be claimed.\n\nRepository: https://github.com/ArsanyOsama/TraceFlow  \nPrimary workspace requested: D:\\\\ECUjourney\\\\ECU\\\\Year 3\\\\Sem 5\\\\Software Engineering\\\\Project\\\\Traceflow  \nDefinition of Done: all rubric acceptance rows have evidence or an explicit human blocker, final report compiles and is inspected, both ZIPs verified and secrets/caches excluded.",
+          "status": {
+            "name": "In Progress",
+            "statusCategory": {
+              "name": "In Progress"
+            }
+          },
+          "labels": [
+            "final-delivery",
+            "phase-2"
+          ],
+          "comment": {
+            "total": 0
+          }
+        }
+      },
+      {
+        "id": "10004",
+        "key": "TF-2",
+        "fields": {
+          "summary": "M01 \u2014 Verify identity and foundation",
+          "description": "Intended team owner: Arsany. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: FR-01\u201304/28.\n\nAcceptance criteria:  \nRole restrictions, active accounts, password protection, last-active-admin guard, server session/CSRF and API authorization evidence.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "To Do",
+            "statusCategory": {
+              "name": "To Do"
+            }
+          },
+          "labels": [
+            "M01",
+            "phase-2"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 0
+          }
+        }
+      },
+      {
+        "id": "10005",
+        "key": "TF-3",
+        "fields": {
+          "summary": "M02 \u2014 Complete and verify catalog maintenance",
+          "description": "Intended team owner: Philopateer. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: FR-05\u201307.\n\nAcceptance criteria:  \nClose active/archive and contact/location metadata gaps. Validate duplicate SKU, protected deletion and referenced-record edits in API and web UI.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "In Progress",
+            "statusCategory": {
+              "name": "In Progress"
+            }
+          },
+          "labels": [
+            "M02",
+            "phase-2"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 1,
+            "comments": [
+              {
+                "id": "10001",
+                "author": {
+                  "accountId": "712020:e012b4ac-df40-40d5-a6fe-5ef5d1a205cd",
+                  "displayName": "Arsany Osama Armia Kamel"
+                },
+                "body": "Catalog baseline metadata restored by migration 2026_12_14_000002: active state for products/partners/locations, partner contact, unique location code. Archival protects existing stock/pending outbound work; inactive catalog records are rejected in relevant mutations. The expanded PostgreSQL suite passes 26 tests/100 assertions, including archival/metadata and five post-write fault scenarios. Report/model synchronization and final manual review remain open.",
+                "created": "2026-12-14T05:40+0200"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "10006",
+        "key": "TF-4",
+        "fields": {
+          "summary": "M03 \u2014 Verify inventory and corrections",
+          "description": "Intended team owner: Philopateer. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: FR-08\u201310/14/15.\n\nAcceptance criteria:  \nReceipts, immutable movements, transfers and reasoned compensation must preserve nonnegative stock and reservations; include fault rollback and replay evidence.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "To Do",
+            "statusCategory": {
+              "name": "To Do"
+            }
+          },
+          "labels": [
+            "M03",
+            "phase-2"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 0
+          }
+        }
+      },
+      {
+        "id": "10007",
+        "key": "TF-5",
+        "fields": {
+          "summary": "M04 \u2014 Verify FEFO dispatch and allocation",
+          "description": "Intended team owner: Mina. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: FR-11\u201313/29.\n\nAcceptance criteria:  \nAll-or-nothing FEFO with stable tie breaks, expiry/hold exclusion, cancellation and serialized dispatch-versus-hold race; link actual results.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "To Do",
+            "statusCategory": {
+              "name": "To Do"
+            }
+          },
+          "labels": [
+            "M04",
+            "phase-2"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 0
+          }
+        }
+      },
+      {
+        "id": "10008",
+        "key": "TF-6",
+        "fields": {
+          "summary": "M05 \u2014 Verify quality cases and hold reconciliation",
+          "description": "Intended team owner: Kerolos. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: FR-16\u201318.\n\nAcceptance criteria:  \nPersist BLOCKING intent before network call, acknowledge only committed holds, lost-reply/status reconciliation and unavailable Operations tests.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "To Do",
+            "statusCategory": {
+              "name": "To Do"
+            }
+          },
+          "labels": [
+            "M05",
+            "phase-2"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 0
+          }
+        }
+      },
+      {
+        "id": "10009",
+        "key": "TF-7",
+        "fields": {
+          "summary": "M06 \u2014 Verify historical batch tracing",
+          "description": "Intended team owner: Kerolos. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: FR-19/20.\n\nAcceptance criteria:  \nSeparate historical shipments from current held stock; immutable trace snapshot and destination follow-up evidence.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "To Do",
+            "statusCategory": {
+              "name": "To Do"
+            }
+          },
+          "labels": [
+            "M06",
+            "phase-2"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 0
+          }
+        }
+      },
+      {
+        "id": "10010",
+        "key": "TF-8",
+        "fields": {
+          "summary": "M07 \u2014 Verify quarantine recovery and closure",
+          "description": "Intended team owner: Kerolos. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: FR-21\u201323.\n\nAcceptance criteria:  \nVerified returns bounded by original shipped allocations, cumulative limits, immutable replay after closure; multi-hold release and close-without-release tests.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "To Do",
+            "statusCategory": {
+              "name": "To Do"
+            }
+          },
+          "labels": [
+            "M07",
+            "phase-2"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 0
+          }
+        }
+      },
+      {
+        "id": "10011",
+        "key": "TF-9",
+        "fields": {
+          "summary": "M08 \u2014 Complete and verify reports and audit",
+          "description": "Intended team owner: Reem. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: FR-24\u201326.\n\nAcceptance criteria:  \nShow current stock, held/quarantine quantities and historical shipped/returned totals with clear labels and usable filters; audit evidence.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "To Do",
+            "statusCategory": {
+              "name": "To Do"
+            }
+          },
+          "labels": [
+            "M08",
+            "phase-2"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 0
+          }
+        }
+      },
+      {
+        "id": "10012",
+        "key": "TF-10",
+        "fields": {
+          "summary": "Close cross-cutting FR and API-contract acceptance gaps",
+          "description": "Intended team owner: Arsany. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: FR-27\u201330 and all remaining ACs.\n\nAcceptance criteria:  \nAudit REQUIREMENTS_TRACEABILITY.md against code and models; validate contract versions, timeout, duplicate and malformed response behavior.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "To Do",
+            "statusCategory": {
+              "name": "To Do"
+            }
+          },
+          "labels": [
+            "acceptance",
+            "phase-2"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 0
+          }
+        }
+      },
+      {
+        "id": "10013",
+        "key": "TF-11",
+        "fields": {
+          "summary": "Build and execute the Flutter Android client",
+          "description": "Intended team owner: Shahd Mohamed. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: Android and NFR-08.\n\nAcceptance criteria:  \nInstall official tools on D:, analyze/test/build actual APK, verify receipt and batch lookup against both backends, record device/emulator results. No source-only substitute.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "In Progress",
+            "statusCategory": {
+              "name": "In Progress"
+            }
+          },
+          "labels": [
+            "android",
+            "phase-2"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 2,
+            "comments": [
+              {
+                "id": "10002",
+                "author": {
+                  "accountId": "712020:e012b4ac-df40-40d5-a6fe-5ef5d1a205cd",
+                  "displayName": "Arsany Osama Armia Kamel"
+                },
+                "body": "Flutter 3.50.3/Dart 3.14.3 installed under the D: workspace; existing app preserved while Android platform files were generated. Dependencies resolved with pubspec.lock. Official Material UI migration applied: analyzer now reports no issues. Five actual Flutter tests pass (sign-in widget, UUIDs, identical uncertain retry, malformed response preservation, definitive rejection clearing). Android SDK packages are installing; no APK/device run is claimed yet.",
+                "created": "2026-12-14T05:40+0200"
+              },
+              {
+                "id": "10003",
+                "author": {
+                  "accountId": "712020:e012b4ac-df40-40d5-a6fe-5ef5d1a205cd",
+                  "displayName": "Arsany Osama Armia Kamel"
+                },
+                "body": "Verified 14 December 2026: physical Android 16 DNY_NX9 native integration completed: 1 test, 0 failures, 0 skips. Exercised manager login, TF-1042 held/quarantine lookup, 2-unit receipt, new batch lookup, logout and Quality case lookup. Native JUnit XML and raw Gradle log retained in docs/testing/android. Five Flutter widget/client tests and analysis also passed. Camera recognition was not exercised. Normal lib/main.dart debug APK rebuilt and signature verified; replacement install currently hit phone storage limit, being resolved using only TraceFlow test artifacts. Human video/manual and usability acceptance remain open.",
+                "created": "2026-12-14T14:34+0200"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "10014",
+        "key": "TF-12",
+        "fields": {
+          "summary": "Synchronize and compile the final IEEE SRS and UML",
+          "description": "Intended team owner: Reem. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: Phase 2 documentation rubric.\n\nAcceptance criteria:  \nUpdate SRS to actual final behavior, include domain and MVC implementation models plus interaction and architecture diagrams. Compile and inspect every page; preserve Phase 1 baseline.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "To Do",
+            "statusCategory": {
+              "name": "To Do"
+            }
+          },
+          "labels": [
+            "documentation",
+            "phase-2"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 0
+          }
+        }
+      },
+      {
+        "id": "10015",
+        "key": "TF-13",
+        "fields": {
+          "summary": "Execute manual test table and record demonstration video",
+          "description": "Intended team owner: Mina. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: Manual testing rubric.\n\nAcceptance criteria:  \nRun documented positive and negative scenarios, record actual outcomes/screens/video, reconcile defects. Clearly distinguish automated checks and human execution.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "To Do",
+            "statusCategory": {
+              "name": "To Do"
+            }
+          },
+          "labels": [
+            "phase-2",
+            "testing"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 0
+          }
+        }
+      },
+      {
+        "id": "10016",
+        "key": "TF-14",
+        "fields": {
+          "summary": "Measure workload, fault recovery and database restore",
+          "description": "Intended team owner: Arsany. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: NFR-01\u201309.\n\nAcceptance criteria:  \nMeasure specified workload/p95, receipt/reserve/dispatch/hold/return failure points, replay and timed isolated backup restore. Five-operator usability requires actual participants.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "To Do",
+            "statusCategory": {
+              "name": "To Do"
+            }
+          },
+          "labels": [
+            "nfr",
+            "phase-2"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 2,
+            "comments": [
+              {
+                "id": "10000",
+                "author": {
+                  "accountId": "712020:e012b4ac-df40-40d5-a6fe-5ef5d1a205cd",
+                  "displayName": "Arsany Osama Armia Kamel"
+                },
+                "body": "Actual verification on 14 December 2026: isolated PostgreSQL dataset of exactly 500 batches/5,000 movements, 20 concurrent synthetic users, 100 stock/trace reads. Single-worker p95 failed (10.9288 s without OPcache; 3.9828 s with OPcache). Four-worker PHP/OPcache setup behind a non-retrying local proxy passed at p95 1.5213 s after four explicitly excluded warmup reads. All raw timings retained under docs/testing. Backup restored into another new database in 1.747 s with 500 batches/5,000 movements/5,000 units verified. Same-instance restore only. Five-person usability validation still requires actual participants; task remains open.",
+                "created": "2026-12-14T05:40+0200"
+              },
+              {
+                "id": "10004",
+                "author": {
+                  "accountId": "712020:e012b4ac-df40-40d5-a6fe-5ef5d1a205cd",
+                  "displayName": "Arsany Osama Armia Kamel"
+                },
+                "body": "Final executed results: 28 PostgreSQL PHPUnit tests/115 assertions; 21 live API checks; 12 client contract checks; 19 web/session checks; 16 Chrome + 16 Edge checks. Workload 500 batches/5000 movements,20 users/100 reads: p95 1.5213 s using four workers + OPcache after four warmups. Failed single-worker baselines retained. Fresh separate PostgreSQL cluster restore/setup/count validation: 8.415 s (same computer, distinct instance). Fresh Composer installs/new keys/new empty database/migrations and live cross-system smoke PASS. Native physical Android: 1 test,0 failures,0 skips. Raw evidence included. Manual execution/video, five-operator usability, camera recognition and production HTTPS acceptance are not claimed.",
+                "created": "2026-12-14T14:35+0200"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "10017",
+        "key": "TF-15",
+        "fields": {
+          "summary": "Verify Jira board activity and seven-member ownership",
+          "description": "Intended team owner: Arsany. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: Jira rubric.\n\nAcceptance criteria:  \nCreate linked tasks, preserve honest status history, map named owners to accounts only when available, capture actual project/board/issues evidence. Invite members only with supplied addresses and authorization.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "In Progress",
+            "statusCategory": {
+              "name": "In Progress"
+            }
+          },
+          "labels": [
+            "jira",
+            "phase-2"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 0
+          }
+        }
+      },
+      {
+        "id": "10018",
+        "key": "TF-16",
+        "fields": {
+          "summary": "Publish safe source to the private GitHub repository",
+          "description": "Intended team owner: Arsany. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: GitHub bonus.\n\nAcceptance criteria:  \nPush actual source to https://github.com/ArsanyOsama/TraceFlow; exclude secrets, runtime, caches and dependency trees. Record real commits and repository evidence.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "To Do",
+            "statusCategory": {
+              "name": "To Do"
+            }
+          },
+          "labels": [
+            "github",
+            "phase-2"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 0
+          }
+        }
+      },
+      {
+        "id": "10019",
+        "key": "TF-17",
+        "fields": {
+          "summary": "Import approved V5 poster and verify print handoff",
+          "description": "Intended team owner: Shahd Ashry. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: Printed poster bonus.\n\nAcceptance criteria:  \nImport approved V5 preview and 90\u00d7100 cm print master if accessible. Preserve approved composition; missing print PDF is an import blocker, not a reason to recreate. Proofread dean/instructor and confirm physical printing.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "To Do",
+            "statusCategory": {
+              "name": "To Do"
+            }
+          },
+          "labels": [
+            "phase-2",
+            "poster"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 0
+          }
+        }
+      },
+      {
+        "id": "10020",
+        "key": "TF-18",
+        "fields": {
+          "summary": "Verify clean installation, discussion and final archives",
+          "description": "Intended team owner: Arsany. This is a proposed work allocation, not a claimed Jira account assignment.  \nRequirements/rubric: Final delivery and individual discussion.\n\nAcceptance criteria:  \nReproduce from clean source; prepare seven-member explanations and demo guide; produce requested eight-folder delivery plus university-only and complete-master ZIPs; verify manifests and secret/cache exclusions.\n\nEvidence: link relevant code, UML, test output and reviewed documentation from the D: workspace. Existing checkpoint results do not automatically complete this task. Record current activity honestly; do not backdate.  \nDependencies: final integration follows module verification; final archives follow report, tests and Android checks.",
+          "status": {
+            "name": "To Do",
+            "statusCategory": {
+              "name": "To Do"
+            }
+          },
+          "labels": [
+            "delivery",
+            "phase-2"
+          ],
+          "parent": {
+            "key": "TF-1",
+            "fields": {
+              "summary": "TraceFlow Phase 2 \u2014 verified final university delivery"
+            }
+          },
+          "comment": {
+            "total": 0
+          }
+        }
+      }
+    ]
+  }
+}

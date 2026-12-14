@@ -27,3 +27,7 @@
 **/*.jks
 **/*.keystore
 **/.flutter-plugins*
+
+*.bundle
+
+/FINAL_DELIVERY_AUDIT.json
